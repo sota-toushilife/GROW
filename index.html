@@ -418,8 +418,9 @@
   .page-dive.go{opacity:1;transform:scale(2.6);}
 
   /* ===== GROWロゴ回転ギミック ===== */
-  .logo-frame{cursor:pointer;transition:transform .8s cubic-bezier(.3,.1,.2,1);transform-style:preserve-3d;}
-  .logo-frame.spin{transform:rotateY(360deg) scale(1.04);}
+  @keyframes spinAnim{0%{transform:rotateY(0deg) scale(1);}50%{transform:rotateY(180deg) scale(1.04);}100%{transform:rotateY(360deg) scale(1);}}
+  .logo-frame{cursor:pointer;transform-style:preserve-3d;}
+  .logo-frame.spin{animation:spinAnim .8s cubic-bezier(.3,.1,.2,1) forwards;}
 
   /* ===== 上に戻るボタン ===== */
   .scroll-top-btn{
@@ -544,10 +545,12 @@
       <img src="images/grow-logo.png" alt="GROW program - Get Rich Own Way">
     </div>
     <div class="hero-row">
-      <div class="badge">🔒 有料プログラム限定ページ</div>
       <button class="howto-btn" onclick="openHowto()">
         <span class="howto-icon">？</span>使い方
       </button>
+      <a href="susume.html" class="howto-btn" onclick="event.preventDefault();diveTo('susume.html')">
+        <span class="howto-icon">📋</span>進め方
+      </a>
     </div>
     <h1>自動でお金が増え続ける<br>仕組みを作る<span class="h1-quote">"GROW"</span>プログラム</h1>
   </div>
