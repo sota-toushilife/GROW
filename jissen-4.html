@@ -42,24 +42,6 @@
   .compare-item .ci-label{font-size:11px;font-weight:900;display:block;margin-bottom:5px;}
   .compare-item b{display:block;margin-bottom:3px;}
 
-  /* ポイント投資シミュレーター */
-  .sim-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 4px 16px rgba(30,45,77,.08);}
-  .sim-card .sc-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:3px;}
-  .sim-card .sc-sub{font-size:11px;color:#9a9282;margin-bottom:14px;}
-  .sim-input-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f7f3ea;margin-bottom:14px;}
-  .sim-label{font-size:12.5px;font-weight:700;color:#1e2d4d;flex:1;}
-  .sim-num{width:100px;border:none;border-bottom:1.5px solid #c9a250;background:transparent;font-size:14px;font-weight:900;color:#1e2d4d;font-family:'Hiragino Sans',sans-serif;text-align:right;padding:3px 4px;outline:none;-moz-appearance:textfield;}
-  .sim-num::-webkit-inner-spin-button,.sim-num::-webkit-outer-spin-button{-webkit-appearance:none;}
-  .sim-num::placeholder{color:#c9b88a;font-size:12px;font-weight:400;}
-  .sim-results{display:flex;gap:8px;margin-bottom:10px;}
-  .sim-result-box{flex:1;border-radius:12px;padding:12px 8px;text-align:center;border:1px solid #e3d4ad;background:#f7f3ea;}
-  .sim-result-box .srb-year{font-size:11px;color:#9a9282;margin-bottom:4px;}
-  .sim-result-box .srb-val{font-size:16px;font-weight:900;color:#1e2d4d;}
-  .sim-result-box .srb-unit{font-size:11px;color:#9a9282;}
-  .sim-result-box.gold{background:#fffcf4;border-color:#c9a250;}
-  .sim-result-box.gold .srb-val{color:#a5791f;}
-  .sim-detail{background:#f0f2f8;border-radius:8px;padding:10px 12px;font-size:11.5px;color:#4a4536;line-height:1.7;}
-  .sim-detail span{color:#1e2d4d;font-weight:700;}
 
   /* 楽天SPU */
   .spu-table{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin:12px 0;}
@@ -146,6 +128,38 @@
     </div>
   </div>
 
+
+  <!-- 1b. スーパーの使い分け -->
+  <div class="section-title"><span class="num">1b</span>スーパーの使い分けで食費を年3〜5万円削る</div>
+  <div class="info-card">
+    <div class="ic-head">
+      <div class="ic-title">🛒 「近いから」でスーパーを選ぶのは損</div>
+      <div class="ic-sub">週1回の買い物先を変えるだけで年間3〜5万円の差が出る</div>
+    </div>
+    <div class="ic-body">
+      <p>食料品は毎週必ず買うもの。だからこそ「どこで買うか」の差が1年・5年・10年でボディーブローのように効いてきます。同じ品質の食材でも、スーパーによって価格は20〜40%異なることがザラにあります。</p>
+      <div class="insight-box">
+        <b>📊 スーパー比較の目安（同じ食材カテゴリで）</b>
+        コンビニ：定価の110〜120%。急ぎ以外は使わない<br>
+        百貨店・高級スーパー：プレミアム価格。品質は高いが日常使いには非効率<br>
+        イオン・イトーヨーカドー：標準価格帯。ポイント還元あり<br>
+        業務スーパー・ドン・キホーテ：同品質で20〜40%安いことが多い<br>
+        生協・ネットスーパー：まとめ買い割引＆送料無料条件を活用で安くなる
+      </div>
+    </div>
+  </div>
+  <div class="compare-row">
+    <div class="compare-item bad">
+      <span class="ci-label">❌ NG行動</span>
+      <b>職場帰りに毎日コンビニで食材購入</b>
+      月食費4〜5万円。同じ内容でも割高。積み重ねると年間15〜20万円オーバー。
+    </div>
+    <div class="compare-item good">
+      <span class="ci-label">✅ OK行動</span>
+      <b>週1〜2回まとめ買いで業務スーパー活用</b>
+      月食費2〜3万円に。浮いた1〜2万円を積立に回すと30年で数百万円の差に。
+    </div>
+  </div>
   <!-- 2. 中古ファースト -->
   <div class="section-title"><span class="num">2</span>中古ファーストで価値の下落を避ける</div>
   <div class="info-card">
@@ -191,38 +205,9 @@
     <div class="spu-row"><span class="spu-service">楽天市場での買い物</span><span class="spu-pt">基本3倍〜</span><span class="spu-note">SPU適用で上乗せ</span></div>
   </div>
 
-  <!-- ポイント投資シミュレーター -->
-  <div class="section-title"><span class="num">4</span>ポイント投資シミュレーター</div>
-  <div class="sim-card">
-    <div class="sc-title">📊 毎月のポイント投資額を入力してください</div>
-    <div class="sc-sub">年利5%で複利運用した場合の将来資産を自動計算します</div>
-    <div class="sim-input-row">
-      <span class="sim-label">月のポイント投資額</span>
-      <input class="sim-num" type="number" id="sim-pt" placeholder="3000" oninput="calcSim()">
-      <span style="font-size:12px;color:#9a9282;">P/月</span>
-    </div>
-    <div class="sim-results">
-      <div class="sim-result-box">
-        <div class="srb-year">10年後</div>
-        <div class="srb-val" id="sim-10">—</div>
-        <div class="srb-unit">万円</div>
-      </div>
-      <div class="sim-result-box">
-        <div class="srb-year">20年後</div>
-        <div class="srb-val" id="sim-20">—</div>
-        <div class="srb-unit">万円</div>
-      </div>
-      <div class="sim-result-box gold">
-        <div class="srb-year">30年後</div>
-        <div class="srb-val" id="sim-30">—</div>
-        <div class="srb-unit">万円</div>
-      </div>
-    </div>
-    <div class="sim-detail" id="sim-detail">例：月3,000P投資 → 30年後 約249万円（元本108万円・利益141万円）</div>
-  </div>
 
   <!-- インタラクティブチェック -->
-  <div class="section-title"><span class="num">5</span>「買い方最適化」チェックリスト</div>
+  <div class="section-title"><span class="num">4</span>「買い方最適化」チェックリスト</div>
   <div class="check-wrap">
     <div class="cw-title">📋 タップしてチェック（全5項目）</div>
     <div class="prog-wrap"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
@@ -259,71 +244,6 @@
 <a href="index.html?open=jissen" class="nav-btn">👆 実践編に戻る</a>
 
 <script>
-  function fmt(n){ return Math.round(n).toLocaleString(); }
-  function fv(pmt, r, n){ return pmt * ((Math.pow(1+r, n)-1) / r); }
-  function calcSim(){
-    const pt = parseFloat(document.getElementById('sim-pt').value)||0;
-    if(pt<=0){
-      document.getElementById('sim-10').textContent='—';
-      document.getElementById('sim-20').textContent='—';
-      document.getElementById('sim-30').textContent='—';
-      document.getElementById('sim-detail').textContent='例：月3,000P投資 → 30年後 約249万円（元本108万円・利益141万円）';
-      return;
-    }
-    const r = 0.05/12;
-    const v10 = Math.round(fv(pt, r, 120)/10000);
-    const v20 = Math.round(fv(pt, r, 240)/10000);
-    const v30 = Math.round(fv(pt, r, 360)/10000);
-    const principal = Math.round(pt * 360 / 10000);
-    const gain = v30 - principal;
-    document.getElementById('sim-10').textContent = fmt(v10);
-    document.getElementById('sim-20').textContent = fmt(v20);
-    document.getElementById('sim-30').textContent = fmt(v30);
-    document.getElementById('sim-detail').textContent = '月'+fmt(pt)+'P投資 → 30年後 約'+fmt(v30)+'万円（元本'+fmt(principal)+'万円・利益'+fmt(gain)+'万円）';
-  }
-
-  const total = 5;
-  function toggle(el){ el.classList.toggle('checked'); update(); }
-  function update(){
-    const checked = document.querySelectorAll('.wc-item.checked').length;
-    document.getElementById('prog-fill').style.width = (checked/total*100)+'%';
-    document.getElementById('prog-txt').textContent = checked+' / '+total;
-    const done = document.getElementById('result-done');
-    const partial = document.getElementById('result-partial');
-    done.classList.remove('show'); partial.classList.remove('show');
-    if(checked===0) return;
-    if(checked===total) done.classList.add('show');
-    else partial.classList.add('show');
-  }
-</script>
-
-<script>
-(function(){
-  var PAGE_KEY = 'grow_' + location.pathname.split('/').pop().replace('.html','');
-  function saveAll(){
-    var data = {};
-    document.querySelectorAll('input,select,textarea').forEach(function(el){
-      if(!el.id && !el.name) return;
-      var k = el.id || el.name;
-      if(el.type==='checkbox'||el.type==='radio') data[k]=el.checked;
-      else data[k]=el.value;
-    });
-    // チェックボックス系クラス（ev-card の active 状態）
-    var activeEvs = [];
-    document.querySelectorAll('.ev-card.active').forEach(function(c){
-      var ev = c.dataset.ev;
-      var inp = c.querySelector('.ev-age-input');
-      activeEvs.push({ev:ev, age: inp?inp.value:''});
-    });
-    if(activeEvs.length>0) data['__activeEvs__']=JSON.stringify(activeEvs);
-    // チェック済みカード（.checked クラス）
-    var checked = [];
-    document.querySelectorAll('[data-idx].checked,[data-id].checked').forEach(function(el){
-      checked.push(el.dataset.idx||el.dataset.id);
-    });
-    if(checked.length>0) data['__checked__']=JSON.stringify(checked);
-    try{ localStorage.setItem(PAGE_KEY, JSON.stringify(data)); }catch(e){}
-  }
   function restoreAll(){
     var raw;
     try{ raw=localStorage.getItem(PAGE_KEY); }catch(e){ return; }
