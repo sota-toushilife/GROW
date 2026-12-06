@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GROWの進め方</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Hiragino Sans',sans-serif;color:#f3ead0;min-height:100vh;padding-bottom:60px;overflow-x:hidden;}
+  .bg-fixed{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0a0e1a;}
+  .bg-base{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% -10%, #263a66 0%, transparent 55%),linear-gradient(175deg, #161f3c 0%, #0c1121 55%, #0a0e1a 100%);}
+  .bg-orb{position:absolute;border-radius:50%;filter:blur(50px);mix-blend-mode:screen;}
+  .bg-orb1{width:85vw;height:85vw;max-width:560px;max-height:560px;top:-18%;left:-22%;background:radial-gradient(circle, rgba(201,162,80,.7) 0%, transparent 70%);animation:orbFloat 15s ease-in-out infinite;}
+  .bg-orb2{width:95vw;height:95vw;max-width:620px;max-height:620px;top:30%;right:-30%;background:radial-gradient(circle, rgba(94,128,201,.7) 0%, transparent 70%);animation:orbFloat 19s ease-in-out infinite reverse;}
+  @keyframes orbFloat{0%,100%{transform:translate(0,0);}50%{transform:translate(6vw,8vh);}}
+  .page{position:relative;z-index:1;}
+
+  .back-nav{padding:14px 16px;display:flex;align-items:center;}
+  .back-nav a{color:#c9a250;font-size:13px;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:6px;}
+
+  .hero{padding:28px 20px 24px;text-align:center;}
+  .hero-label{display:inline-block;font-size:11px;font-weight:900;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;letter-spacing:.08em;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;color:#f3ead0;}
+  .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;margin-top:10px;}
+
+  .section-wrap{padding:0 16px;max-width:460px;margin:0 auto;}
+
+  .step-card{
+    background:linear-gradient(145deg,rgba(26,38,70,.9),rgba(14,22,38,.95));
+    border:1px solid rgba(201,162,80,.5);
+    border-radius:16px;padding:20px;margin-bottom:16px;
+    box-shadow:0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07);
+    position:relative;overflow:hidden;
+  }
+  .step-card::before{
+    content:'';position:absolute;top:0;bottom:0;width:35%;left:-50%;
+    background:linear-gradient(100deg,transparent,rgba(243,217,138,.08),transparent);
+    animation:cardSweep 8s ease-in-out infinite;pointer-events:none;
+  }
+  @keyframes cardSweep{0%{left:-50%;}55%{left:120%;}100%{left:120%;}}
+
+  .step-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:32px;height:32px;border-radius:50%;
+    background:linear-gradient(135deg,#c9a250,#e9d9ad);
+    color:#1e2d4d;font-size:14px;font-weight:900;
+    margin-bottom:12px;flex-shrink:0;
+  }
+  .step-title{font-size:16px;font-weight:900;color:#f3d98a;margin-bottom:8px;line-height:1.5;}
+  .step-desc{font-size:13px;color:#cdd3e0;line-height:1.85;}
+  .step-desc b{color:#f3ead0;font-weight:700;}
+
+  .note-box{
+    background:rgba(201,162,80,.12);border:1px solid rgba(201,162,80,.35);
+    border-radius:12px;padding:14px 16px;margin-top:10px;
+    font-size:12px;color:#e9d9ad;line-height:1.75;
+  }
+  .note-box::before{content:'💡 ';font-size:13px;}
+
+  .arrow{text-align:center;padding:6px 0;color:rgba(201,162,80,.5);font-size:20px;}
+
+  .section-title{font-size:13px;font-weight:900;color:#f3ead0;letter-spacing:.08em;margin:28px 0 16px;display:flex;align-items:center;gap:10px;}
+  .section-title .dot{width:7px;height:7px;border-radius:50%;background:#c9a250;flex-shrink:0;}
+  .section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#c9a250,transparent);}
+
+  .line-btn{
+    display:block;position:relative;overflow:hidden;
+    margin:28px 16px 0;max-width:460px;margin-left:auto;margin-right:auto;
+    color:#fff;font-size:15px;font-weight:900;text-align:center;padding:17px;border-radius:14px;
+    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
+    border:1px solid #c9a250;
+    animation:linePulse 1.8s ease-in-out infinite;
+  }
+  @keyframes linePulse{0%,100%{box-shadow:0 6px 20px rgba(30,45,77,.3);}50%{box-shadow:0 8px 30px rgba(30,45,77,.45), 0 0 28px rgba(243,217,138,.5);}}
+
+  .footer-note{text-align:center;font-size:10.5px;color:#b3ab9a;margin-top:26px;padding:0 20px;line-height:1.8;}
+  .page-dive{position:fixed;inset:0;z-index:2000;pointer-events:none;background:radial-gradient(circle at 50% 50%, rgba(243,217,138,.95) 0%, rgba(201,162,80,.7) 30%, rgba(10,14,26,0) 72%);opacity:0;transform:scale(.05);transition:opacity .15s ease,transform .55s cubic-bezier(.3,0,.2,1);}
+  .page-dive.go{opacity:1;transform:scale(2.6);}
+</style>
+</head>
+<body>
+<div class="bg-fixed">
+  <div class="bg-base"></div>
+  <div class="bg-orb bg-orb1"></div>
+  <div class="bg-orb bg-orb2"></div>
+</div>
+<div class="page">
+
+<div class="back-nav">
+  <a href="index.html" onclick="event.preventDefault();diveTo('index.html')">← ホームに戻る</a>
+</div>
+
+<div class="hero">
+  <div class="hero-label">GROW の進め方</div>
+  <h1>サポートの流れと<br>学習ロードマップ</h1>
+  <p>まずは安心してください。<br>読まなくてもサポートを受けながら一緒に進められます。</p>
+</div>
+
+<div class="section-wrap">
+
+  <div class="section-title"><span class="dot"></span>サポートの流れ</div>
+
+  <!-- STEP 1 -->
+  <div class="step-card">
+    <div class="step-num">1</div>
+    <div class="step-title">ヒアリング通話（初回）</div>
+    <div class="step-desc">
+      決済後、まずそうたから<b>ご連絡</b>します。<br>
+      30〜60分ほどの通話で、現状・悩み・目標をヒアリングします。<br>
+      あなたに合った進め方を一緒に設計して、<b>サポート開始日を決定</b>します。
+    </div>
+    <div class="note-box">この通話は「月4回のZOOMサポート」には含まれません。こちらから無料でご提案する初回ミーティングです。</div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <!-- STEP 2 -->
+  <div class="step-card">
+    <div class="step-num">2</div>
+    <div class="step-title">サポート開始日までの準備</div>
+    <div class="step-desc">
+      開始日までに<b>やることリスト</b>を渡します。<br>
+      教材（基礎編・実践編・応用編）はいつでも読めます。<br>
+      <b>読まなくてもOK</b>ですが、読むと理解が深まって学習効果が上がります。
+    </div>
+  </div>
+
+  <div class="arrow">↓</div>
+
+  <!-- STEP 3 -->
+  <div class="step-card">
+    <div class="step-num">3</div>
+    <div class="step-title">サポート期間スタート</div>
+    <div class="step-desc">
+      開始日から本格スタートです。以下が毎月のルーティンになります：<br><br>
+      <b>📆 週1回 進捗確認ZOOM</b><br>
+      先週の振り返り・来週やることを決める30分セッション<br><br>
+      <b>💬 毎日 LINEで質問OK</b><br>
+      疑問・不安はいつでも相談してください<br><br>
+      <b>📊 家計簿の振り返り・添削</b><br>
+      支出の見直しや節約アドバイスを定期的に行います
+    </div>
+    <div class="note-box">月4回のZOOMサポートはこのサポート期間から開始します。</div>
+  </div>
+
+  <div class="section-title"><span class="dot"></span>教材について</div>
+
+  <div class="step-card">
+    <div class="step-num" style="background:linear-gradient(135deg,#5e80c9,#8aabff);color:#fff;">📖</div>
+    <div class="step-title">読む・読まないはどちらでもOK</div>
+    <div class="step-desc">
+      教材はサポートをより深く受けるための<b>補助ツール</b>です。<br>
+      資料を見ながらサポートを受けるスタイルなので、<b>事前に全部読む必要はありません</b>。<br><br>
+      もちろん読んでも読まなくても、サポートは同じように受けられます。<br>
+      興味のある章から自由に読んでください。
+    </div>
+  </div>
+
+</div>
+
+<a href="https://lin.ee/tXRnQHW" class="line-btn">💬 そうたに聞いてみる</a>
+
+<div class="footer-note">GROW program — Get Rich Own Way<br>本ページの内容の無断転載・再配布を禁じます</div>
+
+</div>
+
+<div class="page-dive" id="pageDive"></div>
+
+<script>
+  function diveTo(url){
+    const dive = document.getElementById('pageDive');
+    dive.classList.add('go');
+    setTimeout(function(){ window.location.href = url; }, 480);
+  }
+  window.addEventListener('pageshow', function(event) {
+    if (event.persisted) {
+      var dive = document.getElementById('pageDive');
+      if (dive) { dive.classList.remove('go'); dive.style.opacity='0'; dive.style.transform='scale(.05)'; }
+    }
+  });
+</script>
+</body>
+</html>
