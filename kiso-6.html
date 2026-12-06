@@ -84,6 +84,13 @@
   .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
   .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
+
+  /* 支出項目 非表示・追加 */
+  .hide-btn{background:none;border:none;color:#ccc;cursor:pointer;font-size:13px;padding:0 6px;line-height:1;flex-shrink:0;}
+  .hide-btn:hover{color:#e55;}
+  .exp-item{display:flex;align-items:center;gap:0;}
+  .exp-item .sr-label{flex:1;}
+  .add-row-form{display:flex;gap:8px;margin:10px 0 4px;}
 </style>
 </head>
 <body>
@@ -142,47 +149,113 @@
       <span class="sr-label">副業・その他</span>
       <input class="sr-num" type="number" id="inc-sub" placeholder="0" oninput="calcAll()"><span class="sr-unit">円</span>
     </div>
+    <div class="sheet-row">
+      <span class="sr-label">ボーナス（年間合計）</span>
+      <input class="sr-num" type="number" id="inc-bonus" placeholder="0" oninput="calcAll()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">　　↑ ボーナス月換算</span>
+      <span class="calc-val" id="inc-bonus-monthly" style="color:#666;font-size:13px;">（÷12 で計算）— 円/月</span>
+    </div>
     <div class="sheet-row calc-row">
-      <span class="sr-label"><b>月収入合計</b></span>
+      <span class="sr-label"><b>月収入合計（ボーナス含む）</b></span>
       <span class="calc-val gold" id="inc-total">— 円</span>
     </div>
   </div>
 
   <!-- 3. 支出シート -->
-  <div class="section-title"><span class="num">3</span>支出シート（固定費・変動費）</div>
+  <div class="section-title"><span class="num">3</span>支出シート</div>
   <div class="sheet-card">
-    <div class="sc-title">📋 支出（月）</div>
-    <div class="sheet-row">
-      <span class="sr-label">家賃・住宅ローン</span>
-      <input class="sr-num" type="number" id="exp-rent" placeholder="80000" oninput="calcAll()"><span class="sr-unit">円</span>
+    <div class="sc-title">📋 支出（月）<span style="font-size:12px;font-weight:400;color:#9a9282;margin-left:8px;">非表示ボタンで使わない項目を隠せます</span></div>
+    <div id="exp-rows">
+      <!-- 各行: data-id=識別子 -->
+      <div class="sheet-row exp-item" data-id="e0">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">食費</span>
+        <input class="sr-num" type="number" placeholder="30000" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e1">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">嗜好品費</span>
+        <input class="sr-num" type="number" placeholder="5000" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e2">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">交際費</span>
+        <input class="sr-num" type="number" placeholder="10000" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e3">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">ライブ関係費</span>
+        <input class="sr-num" type="number" placeholder="0" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e4">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">ファッション費</span>
+        <input class="sr-num" type="number" placeholder="5000" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e5">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">美容費</span>
+        <input class="sr-num" type="number" placeholder="5000" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e6">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">生活用品費（消耗品）</span>
+        <input class="sr-num" type="number" placeholder="3000" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e7">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">生活用品費（非消耗品）</span>
+        <input class="sr-num" type="number" placeholder="2000" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e8">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">勉強関係費</span>
+        <input class="sr-num" type="number" placeholder="3000" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e9">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">娯楽費</span>
+        <input class="sr-num" type="number" placeholder="5000" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e10">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">医療費</span>
+        <input class="sr-num" type="number" placeholder="2000" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e11">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">通信費</span>
+        <input class="sr-num" type="number" placeholder="5000" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e12">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">家費（家賃・光熱費等）</span>
+        <input class="sr-num" type="number" placeholder="80000" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e13">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">サブスク費</span>
+        <input class="sr-num" type="number" placeholder="3000" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e14">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">保険費</span>
+        <input class="sr-num" type="number" placeholder="10000" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <div class="sheet-row exp-item" data-id="e15">
+        <button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>
+        <span class="sr-label">車関係費</span>
+        <input class="sr-num" type="number" placeholder="0" oninput="calcAll()"><span class="sr-unit">円</span>
+      </div>
+      <!-- 追加項目エリア -->
+      <div id="custom-rows"></div>
     </div>
-    <div class="sheet-row">
-      <span class="sr-label">光熱費（電気・ガス・水道）</span>
-      <input class="sr-num" type="number" id="exp-util" placeholder="12000" oninput="calcAll()"><span class="sr-unit">円</span>
-    </div>
-    <div class="sheet-row">
-      <span class="sr-label">通信費（スマホ・ネット）</span>
-      <input class="sr-num" type="number" id="exp-tel" placeholder="5000" oninput="calcAll()"><span class="sr-unit">円</span>
-    </div>
-    <div class="sheet-row">
-      <span class="sr-label">保険料（生命・医療・火災等）</span>
-      <input class="sr-num" type="number" id="exp-ins" placeholder="10000" oninput="calcAll()"><span class="sr-unit">円</span>
-    </div>
-    <div class="sheet-row">
-      <span class="sr-label">サブスク（動画・音楽・ジム等）</span>
-      <input class="sr-num" type="number" id="exp-sub" placeholder="5000" oninput="calcAll()"><span class="sr-unit">円</span>
-    </div>
-    <div class="sheet-row">
-      <span class="sr-label">食費（食材・外食）</span>
-      <input class="sr-num" type="number" id="exp-food" placeholder="40000" oninput="calcAll()"><span class="sr-unit">円</span>
-    </div>
-    <div class="sheet-row">
-      <span class="sr-label">交際費・娯楽費</span>
-      <input class="sr-num" type="number" id="exp-misc" placeholder="20000" oninput="calcAll()"><span class="sr-unit">円</span>
-    </div>
-    <div class="sheet-row">
-      <span class="sr-label">その他</span>
-      <input class="sr-num" type="number" id="exp-other" placeholder="0" oninput="calcAll()"><span class="sr-unit">円</span>
+    <!-- 項目追加フォーム -->
+    <div class="add-row-form">
+      <input type="text" id="new-label" placeholder="カテゴリ名を入力" style="flex:1;padding:7px 10px;border:1px solid #ddd;border-radius:8px;font-size:13px;">
+      <button onclick="addRow()" style="background:#1e2d4d;color:#e9d9ad;border:none;padding:7px 14px;border-radius:8px;font-size:13px;cursor:pointer;">＋ 追加</button>
     </div>
     <div class="sheet-row calc-row">
       <span class="sr-label"><b>月支出合計</b></span>
@@ -303,11 +376,23 @@
   }
 
   function calcAll(){
-    const inc = v('inc-main') + v('inc-sub');
-    const exp = v('exp-rent')+v('exp-util')+v('exp-tel')+v('exp-ins')+v('exp-sub')+v('exp-food')+v('exp-misc')+v('exp-other');
+    const bonusYear = v('inc-bonus');
+    const bonusMonthly = bonusYear / 12;
+    const bonusEl = document.getElementById('inc-bonus-monthly');
+    if(bonusEl) bonusEl.textContent = '（÷12 で計算）' + (bonusYear>0 ? fmt(Math.round(bonusMonthly))+' 円/月' : '— 円/月');
+
+    const inc = v('inc-main') + v('inc-sub') + bonusMonthly;
+
+    // 支出: 表示中の全inputを集計
+    let exp = 0;
+    document.querySelectorAll('#exp-rows .sr-num').forEach(function(el){
+      if(el.closest('.exp-item') && el.closest('.exp-item').style.display==='none') return;
+      const val = parseFloat(el.value)||0;
+      exp += val;
+    });
     const sur = inc - exp;
 
-    document.getElementById('inc-total').textContent = inc>0 ? fmt(inc)+' 円' : '— 円';
+    document.getElementById('inc-total').textContent = inc>0 ? fmt(Math.round(inc))+' 円' : '— 円';
     const expEl = document.getElementById('exp-total');
     expEl.textContent = exp>0 ? fmt(exp)+' 円' : '— 円';
     expEl.className = 'calc-val';
@@ -361,6 +446,108 @@
       el.className = 'calc-val ' + (net>=0?'green':'red');
     } else { el.textContent='— 円'; el.className='calc-val'; }
   }
+
+  function hideRow(btn){
+    var row = btn.closest('.exp-item');
+    if(row){ row.style.display='none'; calcAll(); }
+  }
+  var customCount = 100;
+  function addRow(){
+    var label = document.getElementById('new-label').value.trim();
+    if(!label) return;
+    var id = 'ec'+customCount++;
+    var div = document.createElement('div');
+    div.className='sheet-row exp-item';
+    div.dataset.id=id;
+    div.innerHTML = '<button class="hide-btn" onclick="hideRow(this)" title="非表示">✕</button>'
+      +'<span class="sr-label">'+label+'</span>'
+      +'<input class="sr-num" type="number" placeholder="0" oninput="calcAll()"><span class="sr-unit">円</span>';
+    document.getElementById('custom-rows').appendChild(div);
+    document.getElementById('new-label').value='';
+    calcAll();
+  }
 </script>
+
+<script>
+(function(){
+  var PAGE_KEY = 'grow_' + location.pathname.split('/').pop().replace('.html','');
+  function saveAll(){
+    var data = {};
+    document.querySelectorAll('input,select,textarea').forEach(function(el){
+      if(!el.id && !el.name) return;
+      var k = el.id || el.name;
+      if(el.type==='checkbox'||el.type==='radio') data[k]=el.checked;
+      else data[k]=el.value;
+    });
+    // チェックボックス系クラス（ev-card の active 状態）
+    var activeEvs = [];
+    document.querySelectorAll('.ev-card.active').forEach(function(c){
+      var ev = c.dataset.ev;
+      var inp = c.querySelector('.ev-age-input');
+      activeEvs.push({ev:ev, age: inp?inp.value:''});
+    });
+    if(activeEvs.length>0) data['__activeEvs__']=JSON.stringify(activeEvs);
+    // チェック済みカード（.checked クラス）
+    var checked = [];
+    document.querySelectorAll('[data-idx].checked,[data-id].checked').forEach(function(el){
+      checked.push(el.dataset.idx||el.dataset.id);
+    });
+    if(checked.length>0) data['__checked__']=JSON.stringify(checked);
+    try{ localStorage.setItem(PAGE_KEY, JSON.stringify(data)); }catch(e){}
+  }
+  function restoreAll(){
+    var raw;
+    try{ raw=localStorage.getItem(PAGE_KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data=JSON.parse(raw); }catch(e){ return; }
+    document.querySelectorAll('input,select,textarea').forEach(function(el){
+      var k = el.id || el.name;
+      if(!k || !(k in data)) return;
+      if(el.type==='checkbox'||el.type==='radio') el.checked=data[k];
+      else el.value=data[k];
+    });
+    // ev-card の復元
+    if(data['__activeEvs__']){
+      try{
+        var evs = JSON.parse(data['__activeEvs__']);
+        evs.forEach(function(ev){
+          var card = document.querySelector('.ev-card[data-ev="'+ev.ev+'"]');
+          if(!card) return;
+          card.classList.add('active');
+          var row = card.querySelector('.ev-age-row');
+          if(row){ row.style.display='block'; }
+          var inp = card.querySelector('.ev-age-input');
+          if(inp && ev.age) inp.value=ev.age;
+        });
+      }catch(e){}
+    }
+    // .checked クラスの復元
+    if(data['__checked__']){
+      try{
+        var ids = JSON.parse(data['__checked__']);
+        ids.forEach(function(id){
+          var el = document.querySelector('[data-idx="'+id+'"]')||document.querySelector('[data-id="'+id+'"]');
+          if(el) el.classList.add('checked');
+        });
+        // 進捗バー更新（あれば）
+        if(typeof updateProgress==='function') updateProgress();
+      }catch(e){}
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    restoreAll();
+    document.addEventListener('input', saveAll);
+    document.addEventListener('change', saveAll);
+    document.addEventListener('click', function(e){
+      var card = e.target.closest('.ev-card');
+      if(card) setTimeout(saveAll, 50);
+      var item = e.target.closest('[data-idx],[data-id]');
+      if(item) setTimeout(saveAll, 50);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>

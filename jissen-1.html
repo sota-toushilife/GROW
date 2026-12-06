@@ -33,7 +33,7 @@
   /* 3法則カード */
   .law-card{background:#fff;border:1px solid #e3d4ad;border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 16px rgba(30,45,77,.07);}
   .law-head{background:#1e2d4d;padding:12px 16px;display:flex;align-items:center;gap:10px;}
-  .law-head .lh-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1.5px solid #c9a250;color:#e9d9ad;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+  .law-head .lh-num{flex-shrink:0;width:38px;height:38px;border-radius:50%;border:1.5px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;white-space:nowrap;}
   .law-head .lh-title{font-size:14px;font-weight:900;color:#fff;}
   .law-body{padding:14px 16px;}
   .law-body p{font-size:12.5px;line-height:1.85;color:#4a4536;margin-bottom:10px;}
@@ -102,6 +102,12 @@
   .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
   .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
+
+  /* モバイル対応 */
+  @media(max-width:480px){
+    .compare-row{flex-direction:column;}
+    .af-accounts{flex-direction:column;}
+  }
 </style>
 </head>
 <body>
@@ -140,6 +146,7 @@
         <div class="compare-item good">
           <span class="ci-label">✅ 正しいパターン</span>
           毎月30万円だけで生活設計<br><br>→ ボーナス60万円は一括NISA投資 or 防衛資金に全額回す
+          <br><br><b>または：</b>ボーナスを12で割って（60万÷12＝<b>月5万円</b>）毎月の積立額・貯蓄額に上乗せするのもあり。一括投資より心理的ハードルが低く、継続しやすい。
         </div>
       </div>
     </div>
@@ -204,9 +211,9 @@
       </div>
       <div class="af-account save">
         <div class="aa-icon">🛡️</div>
-        <div class="aa-name">積立口座</div>
-        <div class="aa-role">防衛資金を貯める口座。生活口座とは別銀行が◎。</div>
-        <div class="aa-ex">例：住信SBI・楽天銀行（別口座）</div>
+        <div class="aa-name">貯蓄口座</div>
+        <div class="aa-role">防衛資金を貯める高金利口座。生活口座とは別銀行が◎。</div>
+        <div class="aa-ex">例：あおぞら銀行BANK支店・住信SBIネット銀行・楽天銀行（マネーブリッジ設定）</div>
       </div>
       <div class="af-account invest">
         <div class="aa-icon">📈</div>
@@ -319,5 +326,87 @@
     document.getElementById('d-check').textContent = '合計 '+fmt(total)+'円（入力値の100%）';
   }
 </script>
+
+<script>
+(function(){
+  var PAGE_KEY = 'grow_' + location.pathname.split('/').pop().replace('.html','');
+  function saveAll(){
+    var data = {};
+    document.querySelectorAll('input,select,textarea').forEach(function(el){
+      if(!el.id && !el.name) return;
+      var k = el.id || el.name;
+      if(el.type==='checkbox'||el.type==='radio') data[k]=el.checked;
+      else data[k]=el.value;
+    });
+    // チェックボックス系クラス（ev-card の active 状態）
+    var activeEvs = [];
+    document.querySelectorAll('.ev-card.active').forEach(function(c){
+      var ev = c.dataset.ev;
+      var inp = c.querySelector('.ev-age-input');
+      activeEvs.push({ev:ev, age: inp?inp.value:''});
+    });
+    if(activeEvs.length>0) data['__activeEvs__']=JSON.stringify(activeEvs);
+    // チェック済みカード（.checked クラス）
+    var checked = [];
+    document.querySelectorAll('[data-idx].checked,[data-id].checked').forEach(function(el){
+      checked.push(el.dataset.idx||el.dataset.id);
+    });
+    if(checked.length>0) data['__checked__']=JSON.stringify(checked);
+    try{ localStorage.setItem(PAGE_KEY, JSON.stringify(data)); }catch(e){}
+  }
+  function restoreAll(){
+    var raw;
+    try{ raw=localStorage.getItem(PAGE_KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data=JSON.parse(raw); }catch(e){ return; }
+    document.querySelectorAll('input,select,textarea').forEach(function(el){
+      var k = el.id || el.name;
+      if(!k || !(k in data)) return;
+      if(el.type==='checkbox'||el.type==='radio') el.checked=data[k];
+      else el.value=data[k];
+    });
+    // ev-card の復元
+    if(data['__activeEvs__']){
+      try{
+        var evs = JSON.parse(data['__activeEvs__']);
+        evs.forEach(function(ev){
+          var card = document.querySelector('.ev-card[data-ev="'+ev.ev+'"]');
+          if(!card) return;
+          card.classList.add('active');
+          var row = card.querySelector('.ev-age-row');
+          if(row){ row.style.display='block'; }
+          var inp = card.querySelector('.ev-age-input');
+          if(inp && ev.age) inp.value=ev.age;
+        });
+      }catch(e){}
+    }
+    // .checked クラスの復元
+    if(data['__checked__']){
+      try{
+        var ids = JSON.parse(data['__checked__']);
+        ids.forEach(function(id){
+          var el = document.querySelector('[data-idx="'+id+'"]')||document.querySelector('[data-id="'+id+'"]');
+          if(el) el.classList.add('checked');
+        });
+        // 進捗バー更新（あれば）
+        if(typeof updateProgress==='function') updateProgress();
+      }catch(e){}
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    restoreAll();
+    document.addEventListener('input', saveAll);
+    document.addEventListener('change', saveAll);
+    document.addEventListener('click', function(e){
+      var card = e.target.closest('.ev-card');
+      if(card) setTimeout(saveAll, 50);
+      var item = e.target.closest('[data-idx],[data-id]');
+      if(item) setTimeout(saveAll, 50);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>

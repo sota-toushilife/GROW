@@ -246,5 +246,87 @@
     document.getElementById('sim-note').textContent = '月'+fmt(cut)+'円の削減を投資に回した場合（年利5%複利）';
   }
 </script>
+
+<script>
+(function(){
+  var PAGE_KEY = 'grow_' + location.pathname.split('/').pop().replace('.html','');
+  function saveAll(){
+    var data = {};
+    document.querySelectorAll('input,select,textarea').forEach(function(el){
+      if(!el.id && !el.name) return;
+      var k = el.id || el.name;
+      if(el.type==='checkbox'||el.type==='radio') data[k]=el.checked;
+      else data[k]=el.value;
+    });
+    // チェックボックス系クラス（ev-card の active 状態）
+    var activeEvs = [];
+    document.querySelectorAll('.ev-card.active').forEach(function(c){
+      var ev = c.dataset.ev;
+      var inp = c.querySelector('.ev-age-input');
+      activeEvs.push({ev:ev, age: inp?inp.value:''});
+    });
+    if(activeEvs.length>0) data['__activeEvs__']=JSON.stringify(activeEvs);
+    // チェック済みカード（.checked クラス）
+    var checked = [];
+    document.querySelectorAll('[data-idx].checked,[data-id].checked').forEach(function(el){
+      checked.push(el.dataset.idx||el.dataset.id);
+    });
+    if(checked.length>0) data['__checked__']=JSON.stringify(checked);
+    try{ localStorage.setItem(PAGE_KEY, JSON.stringify(data)); }catch(e){}
+  }
+  function restoreAll(){
+    var raw;
+    try{ raw=localStorage.getItem(PAGE_KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data=JSON.parse(raw); }catch(e){ return; }
+    document.querySelectorAll('input,select,textarea').forEach(function(el){
+      var k = el.id || el.name;
+      if(!k || !(k in data)) return;
+      if(el.type==='checkbox'||el.type==='radio') el.checked=data[k];
+      else el.value=data[k];
+    });
+    // ev-card の復元
+    if(data['__activeEvs__']){
+      try{
+        var evs = JSON.parse(data['__activeEvs__']);
+        evs.forEach(function(ev){
+          var card = document.querySelector('.ev-card[data-ev="'+ev.ev+'"]');
+          if(!card) return;
+          card.classList.add('active');
+          var row = card.querySelector('.ev-age-row');
+          if(row){ row.style.display='block'; }
+          var inp = card.querySelector('.ev-age-input');
+          if(inp && ev.age) inp.value=ev.age;
+        });
+      }catch(e){}
+    }
+    // .checked クラスの復元
+    if(data['__checked__']){
+      try{
+        var ids = JSON.parse(data['__checked__']);
+        ids.forEach(function(id){
+          var el = document.querySelector('[data-idx="'+id+'"]')||document.querySelector('[data-id="'+id+'"]');
+          if(el) el.classList.add('checked');
+        });
+        // 進捗バー更新（あれば）
+        if(typeof updateProgress==='function') updateProgress();
+      }catch(e){}
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    restoreAll();
+    document.addEventListener('input', saveAll);
+    document.addEventListener('change', saveAll);
+    document.addEventListener('click', function(e){
+      var card = e.target.closest('.ev-card');
+      if(card) setTimeout(saveAll, 50);
+      var item = e.target.closest('[data-idx],[data-id]');
+      if(item) setTimeout(saveAll, 50);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>

@@ -110,7 +110,7 @@
   <div class="form-card">
     <div class="fc-title">📝 今週の家計を入力してください</div>
     <div class="form-row">
-      <span class="form-label">今週の収入合計<span class="fl-hint">（給与・副収入など）</span></span>
+      <span class="form-label">今月の手取り収入<span class="fl-hint">（給与・副業など）</span>
       <div class="input-unit">
         <input type="number" class="form-input" id="f-income" placeholder="例: 250000" min="0">
         <span class="unit">円</span>
@@ -124,11 +124,11 @@
       </div>
     </div>
     <div class="form-row">
-      <span class="form-label">支出の内訳（気になる項目）<span class="fl-hint">（大まかでOK）</span></span>
+      <span class="form-label">支出の内訳（気になる項目）<span class="fl-hint">（大まかでOK・家計簿のスクショをLINEに送るだけでもOK）</span></span>
       <textarea class="form-textarea" id="f-breakdown" placeholder="例: 食費35,000円・外食12,000円・サブスク5,000円・衣類8,000円"></textarea>
     </div>
     <div class="form-row">
-      <span class="form-label">今週のNISA・貯蓄状況</span>
+      <span class="form-label">今月の積立・貯蓄状況</span>
       <div class="select-wrap">
         <select id="f-nisa">
           <option value="予定通り積立できた">予定通り積立できた</option>
@@ -182,7 +182,7 @@
       <div class="flow-num">2</div>
       <div class="flow-content">
         <div class="flow-title">そうたから添削コメントが届く</div>
-        <div class="flow-desc">24時間以内に「よかった点・改善点・来週のアドバイス」をLINEで返信します</div>
+        <div class="flow-desc">なるべく当日中（夜間は翌朝）に「よかった点・改善点・来週のアドバイス」をLINEで返信します</div>
       </div>
     </div>
     <div class="flow-step">
@@ -260,5 +260,87 @@ function copyText(){
   });
 }
 </script>
+
+<script>
+(function(){
+  var PAGE_KEY = 'grow_' + location.pathname.split('/').pop().replace('.html','');
+  function saveAll(){
+    var data = {};
+    document.querySelectorAll('input,select,textarea').forEach(function(el){
+      if(!el.id && !el.name) return;
+      var k = el.id || el.name;
+      if(el.type==='checkbox'||el.type==='radio') data[k]=el.checked;
+      else data[k]=el.value;
+    });
+    // チェックボックス系クラス（ev-card の active 状態）
+    var activeEvs = [];
+    document.querySelectorAll('.ev-card.active').forEach(function(c){
+      var ev = c.dataset.ev;
+      var inp = c.querySelector('.ev-age-input');
+      activeEvs.push({ev:ev, age: inp?inp.value:''});
+    });
+    if(activeEvs.length>0) data['__activeEvs__']=JSON.stringify(activeEvs);
+    // チェック済みカード（.checked クラス）
+    var checked = [];
+    document.querySelectorAll('[data-idx].checked,[data-id].checked').forEach(function(el){
+      checked.push(el.dataset.idx||el.dataset.id);
+    });
+    if(checked.length>0) data['__checked__']=JSON.stringify(checked);
+    try{ localStorage.setItem(PAGE_KEY, JSON.stringify(data)); }catch(e){}
+  }
+  function restoreAll(){
+    var raw;
+    try{ raw=localStorage.getItem(PAGE_KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data=JSON.parse(raw); }catch(e){ return; }
+    document.querySelectorAll('input,select,textarea').forEach(function(el){
+      var k = el.id || el.name;
+      if(!k || !(k in data)) return;
+      if(el.type==='checkbox'||el.type==='radio') el.checked=data[k];
+      else el.value=data[k];
+    });
+    // ev-card の復元
+    if(data['__activeEvs__']){
+      try{
+        var evs = JSON.parse(data['__activeEvs__']);
+        evs.forEach(function(ev){
+          var card = document.querySelector('.ev-card[data-ev="'+ev.ev+'"]');
+          if(!card) return;
+          card.classList.add('active');
+          var row = card.querySelector('.ev-age-row');
+          if(row){ row.style.display='block'; }
+          var inp = card.querySelector('.ev-age-input');
+          if(inp && ev.age) inp.value=ev.age;
+        });
+      }catch(e){}
+    }
+    // .checked クラスの復元
+    if(data['__checked__']){
+      try{
+        var ids = JSON.parse(data['__checked__']);
+        ids.forEach(function(id){
+          var el = document.querySelector('[data-idx="'+id+'"]')||document.querySelector('[data-id="'+id+'"]');
+          if(el) el.classList.add('checked');
+        });
+        // 進捗バー更新（あれば）
+        if(typeof updateProgress==='function') updateProgress();
+      }catch(e){}
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    restoreAll();
+    document.addEventListener('input', saveAll);
+    document.addEventListener('change', saveAll);
+    document.addEventListener('click', function(e){
+      var card = e.target.closest('.ev-card');
+      if(card) setTimeout(saveAll, 50);
+      var item = e.target.closest('[data-idx],[data-id]');
+      if(item) setTimeout(saveAll, 50);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>

@@ -4,343 +4,692 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>⑤個別家計診断＆ライフプランニング - GROW</title>
+<title>⑤個別家計診断＆ライフマップ - GROW</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
-  .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
-  .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
-  .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
-  .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
-
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
-  .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
-  .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .form-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:14px;
-    box-shadow:0 4px 16px rgba(30,45,77,.07);
-  }
-  .form-card .f-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
-  .form-card .f-title .fnum{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
-
-  .field{margin-bottom:12px;}
-  .field label{display:block;font-size:12px;font-weight:700;color:#5c5748;margin-bottom:5px;}
-  .field input, .field select{
-    width:100%;padding:11px 12px;border:1px solid #d9cfb0;border-radius:8px;
-    font-size:14px;font-family:inherit;color:#1e2d4d;background:#fbf9f3;
-  }
-  .field-row{display:flex;gap:10px;}
-  .field-row .field{flex:1;}
-
-  .radio-row{display:flex;gap:8px;flex-wrap:wrap;}
-  .radio-pill{
-    flex:1;min-width:90px;text-align:center;padding:10px 8px;border:1px solid #d9cfb0;border-radius:10px;
-    font-size:12px;font-weight:700;color:#5c5748;cursor:pointer;background:#fbf9f3;
-  }
-  .radio-pill.active{background:#1e2d4d;color:#e9d9ad;border-color:#1e2d4d;}
-
-  .calc-btn{
-    display:block;width:100%;margin-top:18px;
-    color:#fff;font-size:15px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    border:1px solid #c9a250;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);cursor:pointer;
-  }
-
-  .result-wrap{display:none;}
-  .result-summary{
-    background:#1e2d4d;border-radius:14px;padding:18px;margin:20px 0 14px;text-align:center;
-    box-shadow:0 4px 16px rgba(30,45,77,.2);
-  }
-  .result-summary .r-label{font-size:11px;color:#c9a250;font-weight:900;letter-spacing:.06em;margin-bottom:6px;}
-  .result-summary .r-value{font-size:24px;font-weight:900;color:#fff;}
-  .result-summary .r-sub{font-size:11.5px;color:#cdd3e0;margin-top:6px;}
-
-  .result-row{
-    display:flex;justify-content:space-between;align-items:center;
-    background:#fff;border:1px solid #e3d4ad;border-radius:10px;padding:13px 16px;margin-bottom:8px;
-  }
-  .result-row .rr-label{font-size:12.5px;color:#5c5748;}
-  .result-row .rr-value{font-size:14px;font-weight:900;color:#1e2d4d;}
-  .result-row.negative .rr-value{color:#b3463f;}
-  .result-row.positive .rr-value{color:#2d7a4f;}
-
-  .advice-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:16px;margin:16px 0;font-size:12.5px;line-height:1.9;color:#4a4536;
-  }
-  .advice-box .a-title{font-weight:900;color:#a5791f;margin-bottom:6px;display:block;font-size:13px;}
-
-  .sim-table{width:100%;border-collapse:collapse;margin:14px 0;}
-  .sim-table th{background:#1e2d4d;color:#e9d9ad;font-size:11px;padding:9px 6px;text-align:center;}
-  .sim-table td{font-size:12.5px;padding:9px 6px;text-align:center;border-bottom:1px solid #f0e9d6;color:#4a4536;}
-  .sim-table tr:nth-child(even) td{background:#fbf9f3;}
-
-  .line-cta{
-    display:block;margin:20px 0 0;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:#06c755;
-    box-shadow:0 6px 20px rgba(6,199,85,.3);
-  }
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
-
-  .note-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:11px;line-height:1.8;color:#4a4536;
-  }
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#f7f3ea;}
+body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:60px;
+  background:radial-gradient(circle at 15% 0%,rgba(201,162,80,.08),transparent 45%),#f7f3ea;}
+.back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
+.back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
+.hero{position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+.chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+.hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+.hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
+.section-wrap{padding:20px 16px 0;max-width:720px;margin:0 auto;}
+.intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(30,45,77,.08);font-size:13px;line-height:1.9;color:#4a4536;}
+.intro-card strong{color:#1e2d4d;}
+.form-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:0 4px 16px rgba(30,45,77,.07);}
+.f-title{font-size:14px;font-weight:900;color:#1e2d4d;margin-bottom:14px;display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #f0e9d6;}
+.fnum{width:24px;height:24px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.field{margin-bottom:12px;}
+.field label{display:block;font-size:12px;font-weight:700;color:#5c5748;margin-bottom:5px;}
+.field input,.field select{width:100%;padding:11px 12px;border:1px solid #d9cfb0;border-radius:8px;font-size:14px;font-family:inherit;color:#1e2d4d;background:#fbf9f3;}
+.field-row{display:flex;gap:10px;}
+.field-row .field{flex:1;}
+.cat-label{font-size:11px;font-weight:900;color:#a5791f;letter-spacing:.06em;padding:10px 0 6px;border-bottom:1px dashed #e3d4ad;margin-bottom:8px;}
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px;}
+.ev-card{border:1.5px solid #d9cfb0;border-radius:12px;padding:12px 10px;background:#fbf9f3;cursor:pointer;transition:all .15s;}
+.ev-card.active{background:#1e2d4d;border-color:#c9a250;}
+.ec-top{display:flex;align-items:center;gap:6px;margin-bottom:3px;}
+.ec-icon{font-size:18px;}
+.ec-name{font-size:12px;font-weight:900;color:#1e2d4d;}
+.ev-card.active .ec-name,.ev-card.active .ec-cost-label{color:#e9d9ad;}
+.ev-detail{display:none;margin-top:10px;padding:10px;background:#f0f4fa;border-radius:8px;border:1px solid #c9d4e8;}
+.ev-card.active .ev-detail{display:block;}
+.ev-detail label{font-size:11px;font-weight:700;color:#1e2d4d;display:block;margin-bottom:4px;}
+.ev-detail input{width:100%;padding:8px 10px;border:1px solid #c9d4e8;border-radius:6px;font-size:13px;font-family:inherit;background:#fff;color:#1e2d4d;margin-bottom:6px;}
+.cost-hint{font-size:10px;color:#8ba0c4;margin-top:-4px;margin-bottom:6px;line-height:1.5;}
+.ec-cost-label{font-size:10.5px;color:#a5791f;}
+.custom-add-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;padding:12px;border:1.5px dashed #c9a250;border-radius:12px;background:transparent;color:#a5791f;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+.custom-event-row{display:flex;gap:8px;align-items:flex-start;background:#fff3d9;border:1px solid #e3d4ad;border-radius:10px;padding:10px 10px 10px 12px;margin-top:6px;}
+.custom-event-row .ce-inputs{flex:1;}
+.custom-event-row .ce-inputs input{width:100%;padding:8px 10px;border:1px solid #d9cfb0;border-radius:6px;font-size:13px;font-family:inherit;color:#1e2d4d;background:#fbf9f3;margin-bottom:5px;}
+.custom-event-row .ce-del{background:none;border:none;color:#b3463f;font-size:18px;cursor:pointer;padding:4px;line-height:1;flex-shrink:0;margin-top:2px;}
+.calc-btn{display:block;width:100%;margin-top:18px;color:#fff;font-size:15px;font-weight:900;text-align:center;padding:16px;border-radius:14px;border:1px solid #c9a250;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);cursor:pointer;}
+.result-wrap{display:none;}
+.kaikei-header{background:#1e2d4d;border-radius:14px;padding:18px;margin:20px 0 14px;text-align:center;box-shadow:0 4px 16px rgba(30,45,77,.2);}
+.kaikei-header .r-label{font-size:11px;color:#c9a250;font-weight:900;letter-spacing:.06em;margin-bottom:6px;}
+.kaikei-header .r-value{font-size:26px;font-weight:900;color:#fff;}
+.kaikei-header .r-sub{font-size:11.5px;color:#cdd3e0;margin-top:6px;}
+.stat-row{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e3d4ad;border-radius:10px;padding:13px 16px;margin-bottom:8px;}
+.stat-row .sr-label{font-size:12.5px;color:#5c5748;}
+.stat-row .sr-value{font-size:14px;font-weight:900;color:#1e2d4d;}
+.stat-row.neg .sr-value{color:#b3463f;}
+.stat-row.pos .sr-value{color:#2d7a4f;}
+.advice-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.9;color:#4a4536;}
+.advice-box .a-title{font-weight:900;color:#a5791f;margin-bottom:6px;display:block;font-size:13px;}
+.section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:22px 0 12px;padding-left:12px;border-left:3px solid #c9a250;}
+.chart-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;box-shadow:0 4px 16px rgba(30,45,77,.07);margin-bottom:16px;}
+.chart-legend{font-size:11px;color:#5c5748;text-align:center;margin-top:10px;line-height:1.9;}
+.lm-timeline{position:relative;padding-left:28px;margin-bottom:16px;}
+.lm-timeline::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#c9a250,#e3d4ad);}
+.lm-event{position:relative;margin-bottom:14px;background:#fff;border:1px solid #e3d4ad;border-radius:12px;padding:14px 14px 14px 16px;box-shadow:0 2px 8px rgba(30,45,77,.06);}
+.lm-event::before{content:'';position:absolute;left:-22px;top:16px;width:14px;height:14px;border-radius:50%;background:#e9d9ad;border:3px solid #c9a250;}
+.lm-event.milestone::before{background:#1e2d4d;border-color:#c9a250;}
+.lm-event.warning::before{background:#b3463f;border-color:#b3463f;}
+.lm-event.safe::before{background:#2d7a4f;border-color:#2d7a4f;}
+.lm-age-badge{display:inline-block;background:#1e2d4d;color:#e9d9ad;font-size:11px;font-weight:900;padding:3px 10px;border-radius:99px;margin-bottom:8px;}
+.lm-event.warning .lm-age-badge{background:#b3463f;}
+.lm-event.safe .lm-age-badge{background:#2d7a4f;}
+.lm-detail-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f5efe0;font-size:12.5px;}
+.lm-detail-row:last-child{border-bottom:none;}
+.lm-dl{color:#5c5748;}
+.lm-dv{font-weight:900;color:#1e2d4d;}
+.lm-dv.red{color:#b3463f;}
+.lm-dv.green{color:#2d7a4f;}
+.lm-note{font-size:11.5px;color:#a5791f;margin-top:8px;line-height:1.7;padding-top:6px;border-top:1px dashed #e3d4ad;}
+.note-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:16px 0;font-size:11px;line-height:1.8;color:#4a4536;}
+.line-cta{display:block;margin:20px 0 0;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:#06c755;box-shadow:0 6px 20px rgba(6,199,85,.3);}
+.nav-btn{display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html">← GROWトップに戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">🎁 特典⑤ あなただけのオリジナル</div>
-  <h1>個別家計診断＆<br>ライフプランニング</h1>
-  <p>収入・支出・資産を分析し、あなたの目標に合わせたプランをシミュレーション</p>
+  <h1>個別家計診断＆<br>ライフマップ</h1>
+  <p>収入・支出・ライフイベントを入力すると<br>資産の増え方・減り方がグラフで見えます</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">あなただけのオリジナル個別家計診断＆ライフプランニング</div>
-    <p>あなたの収入・支出・負債・資産を詳細に分析し、無意識の無駄出費を特定して具体的な改善策を提案します。さらに、あなたの目標（セミリタイア・FIRE・将来の資産形成プラン）に合わせたオリジナルのライフプランをご提案します。実際に運用して数十年後にどうなるのかを、あなたの人生に合わせてシミュレーションできます。</p>
+    <strong>「今の積立ペースで、人生の大きな出費に耐えられるか？」</strong><br>
+    結婚・住宅・子育て・老後など、いつ・いくら必要かを年齢ベースで可視化。費用の目安はあらかじめ入力してありますが、<strong>自分の状況に合わせて書き換えOK</strong>です。入力内容はブラウザに保存されるので次回開いても残ります。
   </div>
 
   <div class="form-card">
-    <div class="f-title"><span class="fnum">1</span>収入・支出を入力</div>
-    <div class="field">
-      <label>月の手取り収入（円）</label>
-      <input type="number" id="income" placeholder="例：200000" inputmode="numeric">
-    </div>
-    <div class="field">
-      <label>月の支出合計（円）</label>
-      <input type="number" id="expense" placeholder="例：170000" inputmode="numeric">
-    </div>
-    <div class="field">
-      <label>現在の資産額（貯金＋投資、円）</label>
-      <input type="number" id="assets" placeholder="例：300000" inputmode="numeric">
-    </div>
-    <div class="field">
-      <label>現在の負債額（ローン等、円・なければ0）</label>
-      <input type="number" id="debt" placeholder="例：0" inputmode="numeric">
-    </div>
-  </div>
-
-  <div class="form-card">
-    <div class="f-title"><span class="fnum">2</span>目標を選択</div>
-    <div class="field">
-      <label>将来の目標</label>
-      <div class="radio-row" id="goalRow">
-        <div class="radio-pill active" data-goal="fire">FIRE</div>
-        <div class="radio-pill" data-goal="semi">セミリタイア</div>
-        <div class="radio-pill" data-goal="normal">着実な資産形成</div>
+    <div class="f-title"><span class="fnum">1</span>あなたの基本情報</div>
+    <div class="field-row">
+      <div class="field"><label>現在の年齢</label><input type="number" id="age" placeholder="28" inputmode="numeric" min="18" max="65"></div>
+      <div class="field"><label>想定利回り（年率）</label>
+        <select id="rate">
+          <option value="3">3%（保守的）</option>
+          <option value="5" selected>5%（オルカン長期平均）</option>
+          <option value="7">7%（S&amp;P500長期平均）</option>
+        </select>
       </div>
     </div>
-    <div class="field">
-      <label>想定運用年数</label>
-      <select id="years">
-        <option value="10">10年</option>
-        <option value="20" selected>20年</option>
-        <option value="30">30年</option>
-        <option value="40">40年</option>
-      </select>
+    <div class="field-row">
+      <div class="field"><label>月の手取り収入（円）</label><input type="number" id="income" placeholder="200000" inputmode="numeric"></div>
+      <div class="field"><label>月の支出合計（円）</label><input type="number" id="expense" placeholder="170000" inputmode="numeric"></div>
     </div>
-    <div class="field">
-      <label>想定利回り（年率）</label>
-      <select id="rate">
-        <option value="2">2%（低リスク想定）</option>
-        <option value="4">4%</option>
-        <option value="5" selected>5%（このコースの基準：オルカン長期平均）</option>
-        <option value="6">6%</option>
-        <option value="7">7%（S&P500長期平均）</option>
-      </select>
+    <div class="field-row">
+      <div class="field"><label>現在の資産（貯金＋投資、円）</label><input type="number" id="assets" placeholder="300000" inputmode="numeric"></div>
+      <div class="field"><label>現在の負債（ローン等、円）</label><input type="number" id="debt" placeholder="0" inputmode="numeric"></div>
     </div>
   </div>
 
-  <div class="calc-btn" onclick="calcPlan()">📊 診断する</div>
+  <div class="form-card">
+    <div class="f-title"><span class="fnum">2</span>ライフイベントを選ぶ（複数OK・費用は書き換え可）</div>
+    <p style="font-size:12px;color:#5c5748;margin-bottom:12px;">タップして選択 → 予定年齢と費用を確認・自分の状況に合わせて編集してください</p>
+
+    <div class="cat-label">💍 結婚・パートナー</div>
+    <div class="ev-grid">
+      <div class="ev-card" data-ev="propose" data-default-age="29" data-cost="300000">
+        <div class="ec-top"><span class="ec-icon">💍</span><span class="ec-name">プロポーズ（指輪）</span></div>
+        <div class="ec-cost-label">目安 30万円</div>
+        <div class="ev-detail">
+          <label>何歳のときに予定？</label><input type="number" class="ev-age-input" placeholder="29" min="20" max="60">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="300000">
+          <div class="cost-hint">平均的な婚約指輪の相場：20〜40万円</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="wedding" data-default-age="30" data-cost="3000000">
+        <div class="ec-top"><span class="ec-icon">👰</span><span class="ec-name">結婚式・披露宴</span></div>
+        <div class="ec-cost-label">自己負担 目安 300万円</div>
+        <div class="ev-detail">
+          <label>何歳のときに予定？</label><input type="number" class="ev-age-input" placeholder="30" min="20" max="60">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="3000000">
+          <div class="cost-hint">ご祝儀を引いた自己負担：200〜300万円が多い。式なし入籍のみなら数十万円</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="honeymoon" data-default-age="30" data-cost="600000">
+        <div class="ec-top"><span class="ec-icon">✈️</span><span class="ec-name">新婚旅行</span></div>
+        <div class="ec-cost-label">目安 60万円</div>
+        <div class="ev-detail">
+          <label>何歳のときに予定？</label><input type="number" class="ev-age-input" placeholder="30" min="20" max="60">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="600000">
+          <div class="cost-hint">ハワイ・欧州方面：50〜80万円が平均</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="newlife" data-default-age="30" data-cost="500000">
+        <div class="ec-top"><span class="ec-icon">📦</span><span class="ec-name">新生活の引越し</span></div>
+        <div class="ec-cost-label">目安 50万円</div>
+        <div class="ev-detail">
+          <label>何歳のときに予定？</label><input type="number" class="ev-age-input" placeholder="30" min="20" max="60">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="500000">
+          <div class="cost-hint">引越し費＋家具・家電の買い替え含む</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-label">👶 出産・子育て</div>
+    <div class="ev-grid">
+      <div class="ev-card" data-ev="birth1" data-default-age="32" data-cost="500000">
+        <div class="ec-top"><span class="ec-icon">🤰</span><span class="ec-name">出産・産後費用（1人目）</span></div>
+        <div class="ec-cost-label">目安 50万円（補助後）</div>
+        <div class="ev-detail">
+          <label>何歳で出産予定？</label><input type="number" class="ev-age-input" placeholder="32" min="20" max="50">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="500000">
+          <div class="cost-hint">出産育児一時金（50万）受取後の実費＋ベビー用品。無痛分娩は+20〜30万円</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="birth2" data-default-age="34" data-cost="400000">
+        <div class="ec-top"><span class="ec-icon">👶</span><span class="ec-name">出産・産後費用（2人目）</span></div>
+        <div class="ec-cost-label">目安 40万円（補助後）</div>
+        <div class="ev-detail">
+          <label>何歳で出産予定？</label><input type="number" class="ev-age-input" placeholder="34" min="20" max="50">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="400000">
+          <div class="cost-hint">2人目は諸々節約できる部分も多い</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="edu_elem" data-default-age="38" data-cost="200000">
+        <div class="ec-top"><span class="ec-icon">🎒</span><span class="ec-name">子ども 小学校入学</span></div>
+        <div class="ec-cost-label">目安 20万円</div>
+        <div class="ev-detail">
+          <label>自分が何歳のとき？</label><input type="number" class="ev-age-input" placeholder="38" min="25" max="60">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="200000">
+          <div class="cost-hint">ランドセル・制服・学用品など</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="edu_jhs" data-default-age="44" data-cost="200000">
+        <div class="ec-top"><span class="ec-icon">📚</span><span class="ec-name">子ども 中学校入学</span></div>
+        <div class="ec-cost-label">目安 20万円</div>
+        <div class="ev-detail">
+          <label>自分が何歳のとき？</label><input type="number" class="ev-age-input" placeholder="44" min="30" max="65">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="200000">
+          <div class="cost-hint">制服・部活道具・塾代（初期）</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="edu_hs" data-default-age="47" data-cost="400000">
+        <div class="ec-top"><span class="ec-icon">🏫</span><span class="ec-name">子ども 高校入学</span></div>
+        <div class="ec-cost-label">目安 40万円</div>
+        <div class="ev-detail">
+          <label>自分が何歳のとき？</label><input type="number" class="ev-age-input" placeholder="47" min="33" max="68">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="400000">
+          <div class="cost-hint">受験費＋入学金・制服・参考書・塾代など</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="edu_univ" data-default-age="50" data-cost="2000000">
+        <div class="ec-top"><span class="ec-icon">🎓</span><span class="ec-name">子ども 大学入学</span></div>
+        <div class="ec-cost-label">初年度 目安 200万円</div>
+        <div class="ev-detail">
+          <label>自分が何歳のとき？</label><input type="number" class="ev-age-input" placeholder="50" min="36" max="70">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="2000000">
+          <div class="cost-hint">国公立：約80万、私立文系：約130万（入学金込み初年度）。4年間の仕送りは別途</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-label">🏠 住まい・引越し</div>
+    <div class="ev-grid">
+      <div class="ev-card" data-ev="house" data-default-age="35" data-cost="4000000">
+        <div class="ec-top"><span class="ec-icon">🏡</span><span class="ec-name">住宅購入（頭金＋諸費用）</span></div>
+        <div class="ec-cost-label">目安 400万円</div>
+        <div class="ev-detail">
+          <label>何歳で購入予定？</label><input type="number" class="ev-age-input" placeholder="35" min="20" max="65">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="4000000">
+          <div class="cost-hint">頭金（物件価格の10〜20%）＋仲介手数料・登記費用など。毎月のローン返済は「月の支出」に含めて入力</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="renovation" data-default-age="45" data-cost="2000000">
+        <div class="ec-top"><span class="ec-icon">🔨</span><span class="ec-name">リフォーム・修繕</span></div>
+        <div class="ec-cost-label">目安 200万円</div>
+        <div class="ev-detail">
+          <label>何歳のときに？</label><input type="number" class="ev-age-input" placeholder="45" min="25" max="80">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="2000000">
+          <div class="cost-hint">外壁塗装・水回り・内装リフォームなど</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="moving" data-default-age="32" data-cost="300000">
+        <div class="ec-top"><span class="ec-icon">🚚</span><span class="ec-name">引越し</span></div>
+        <div class="ec-cost-label">目安 30万円</div>
+        <div class="ev-detail">
+          <label>何歳のときに？</label><input type="number" class="ev-age-input" placeholder="32" min="18" max="80">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="300000">
+          <div class="cost-hint">敷金・礼金・引越し業者費など</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-label">🚗 車・乗り物</div>
+    <div class="ev-grid">
+      <div class="ev-card" data-ev="car" data-default-age="30" data-cost="2000000">
+        <div class="ec-top"><span class="ec-icon">🚗</span><span class="ec-name">車の購入</span></div>
+        <div class="ec-cost-label">目安 200万円</div>
+        <div class="ev-detail">
+          <label>何歳で購入予定？</label><input type="number" class="ev-age-input" placeholder="30" min="18" max="70">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="2000000">
+          <div class="cost-hint">中古なら50〜100万、新車なら200〜400万が目安</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="car2" data-default-age="40" data-cost="2500000">
+        <div class="ec-top"><span class="ec-icon">🚙</span><span class="ec-name">車の買い替え</span></div>
+        <div class="ec-cost-label">目安 250万円</div>
+        <div class="ev-detail">
+          <label>何歳のときに？</label><input type="number" class="ev-age-input" placeholder="40" min="20" max="75">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="2500000">
+          <div class="cost-hint">下取り後の実質負担：100〜200万円が多い</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-label">💼 キャリア・スキル</div>
+    <div class="ev-grid">
+      <div class="ev-card" data-ev="startup" data-default-age="35" data-cost="1000000">
+        <div class="ec-top"><span class="ec-icon">🚀</span><span class="ec-name">起業・事業開始</span></div>
+        <div class="ec-cost-label">目安 100万円〜</div>
+        <div class="ev-detail">
+          <label>何歳で起業予定？</label><input type="number" class="ev-age-input" placeholder="35" min="20" max="65">
+          <label>初期投資額（円）</label><input type="number" class="ev-cost-input" placeholder="1000000">
+          <div class="cost-hint">法人設立費用＋初期運転資金。副業スタートなら30〜50万円程度</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="freelance" data-default-age="32" data-cost="300000">
+        <div class="ec-top"><span class="ec-icon">💻</span><span class="ec-name">独立・フリーランス</span></div>
+        <div class="ec-cost-label">準備費 目安 30万円</div>
+        <div class="ev-detail">
+          <label>何歳で独立予定？</label><input type="number" class="ev-age-input" placeholder="32" min="20" max="60">
+          <label>準備費用（円）</label><input type="number" class="ev-cost-input" placeholder="300000">
+          <div class="cost-hint">PC・機材・保険の切り替えなど。収入が安定するまでの生活費バッファも必要</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="school" data-default-age="30" data-cost="500000">
+        <div class="ec-top"><span class="ec-icon">📖</span><span class="ec-name">資格取得・スクール</span></div>
+        <div class="ec-cost-label">目安 50万円</div>
+        <div class="ev-detail">
+          <label>何歳のときに？</label><input type="number" class="ev-age-input" placeholder="30" min="18" max="60">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="500000">
+          <div class="cost-hint">プログラミング・会計・語学など。内容によって差が大きい</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="study_abroad" data-default-age="28" data-cost="1500000">
+        <div class="ec-top"><span class="ec-icon">🌍</span><span class="ec-name">留学・海外移住</span></div>
+        <div class="ec-cost-label">目安 150万円〜</div>
+        <div class="ev-detail">
+          <label>何歳のときに？</label><input type="number" class="ev-age-input" placeholder="28" min="18" max="60">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="1500000">
+          <div class="cost-hint">語学留学1年：100〜200万円。大学院留学：500万円以上も</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-label">🏥 健康・医療</div>
+    <div class="ev-grid">
+      <div class="ev-card" data-ev="surgery" data-default-age="45" data-cost="500000">
+        <div class="ec-top"><span class="ec-icon">🏥</span><span class="ec-name">手術・入院</span></div>
+        <div class="ec-cost-label">目安 50万円（高額療養費後）</div>
+        <div class="ev-detail">
+          <label>何歳のときに？（想定）</label><input type="number" class="ev-age-input" placeholder="45" min="20" max="90">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="500000">
+          <div class="cost-hint">高額療養費制度で月9万円程度が上限に。個室代・差額ベッド代は別途</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="dental" data-default-age="38" data-cost="300000">
+        <div class="ec-top"><span class="ec-icon">🦷</span><span class="ec-name">歯の治療（インプラント等）</span></div>
+        <div class="ec-cost-label">目安 30万円〜</div>
+        <div class="ev-detail">
+          <label>何歳のときに？</label><input type="number" class="ev-age-input" placeholder="38" min="18" max="80">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="300000">
+          <div class="cost-hint">インプラント1本：30〜50万円。矯正：50〜100万円</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-label">👴 親・介護</div>
+    <div class="ev-grid">
+      <div class="ev-card" data-ev="caregiving" data-default-age="55" data-cost="2000000">
+        <div class="ec-top"><span class="ec-icon">👴</span><span class="ec-name">親の介護</span></div>
+        <div class="ec-cost-label">目安 200万円〜</div>
+        <div class="ev-detail">
+          <label>何歳頃から？（想定）</label><input type="number" class="ev-age-input" placeholder="55" min="35" max="75">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="2000000">
+          <div class="cost-hint">在宅介護：月3〜5万円、施設入居：月10〜30万円。平均5年間</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="parent_support" data-default-age="50" data-cost="1000000">
+        <div class="ec-top"><span class="ec-icon">🤝</span><span class="ec-name">親への援助・仕送り</span></div>
+        <div class="ec-cost-label">目安 100万円〜</div>
+        <div class="ev-detail">
+          <label>何歳頃から？</label><input type="number" class="ev-age-input" placeholder="50" min="30" max="70">
+          <label>想定総額（円）</label><input type="number" class="ev-cost-input" placeholder="1000000">
+          <div class="cost-hint">月1〜5万円を数年間サポートするケースが多い</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-label">🎉 老後・終活</div>
+    <div class="ev-grid">
+      <div class="ev-card" data-ev="fire" data-default-age="50" data-cost="0">
+        <div class="ec-top"><span class="ec-icon">🎉</span><span class="ec-name">早期リタイア・FIRE</span></div>
+        <div class="ec-cost-label">年間支出×25倍の資産が目安</div>
+        <div class="ev-detail">
+          <label>何歳でリタイアしたい？</label><input type="number" class="ev-age-input" placeholder="50" min="30" max="65">
+          <label>目標資産額（0=自動計算）</label><input type="number" class="ev-cost-input" placeholder="0">
+          <div class="cost-hint">0にすると年間支出×25倍で自動計算します（4%ルール）</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="nursing" data-default-age="80" data-cost="5000000">
+        <div class="ec-top"><span class="ec-icon">🏥</span><span class="ec-name">老人ホーム入居</span></div>
+        <div class="ec-cost-label">目安 500万円〜</div>
+        <div class="ev-detail">
+          <label>何歳頃を想定？</label><input type="number" class="ev-age-input" placeholder="80" min="65" max="95">
+          <label>かかりそうな費用（円）</label><input type="number" class="ev-cost-input" placeholder="5000000">
+          <div class="cost-hint">入居一時金：0〜数千万円。月額：10〜30万円</div>
+        </div>
+      </div>
+      <div class="ev-card" data-ev="travel_retire" data-default-age="62" data-cost="1000000">
+        <div class="ec-top"><span class="ec-icon">🌴</span><span class="ec-name">老後の旅行・趣味</span></div>
+        <div class="ec-cost-label">目安 100万円〜</div>
+        <div class="ev-detail">
+          <label>何歳頃に？</label><input type="number" class="ev-age-input" placeholder="62" min="40" max="85">
+          <label>予算（円）</label><input type="number" class="ev-cost-input" placeholder="1000000">
+          <div class="cost-hint">定年後の旅行・趣味に使いたい金額を入力</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-label">✏️ 自由記述（自分でイベントを追加）</div>
+    <p style="font-size:11.5px;color:#5c5748;margin-bottom:8px;">ペット購入・海外旅行・趣味の大型購入など、上にないイベントはここで自由に追加できます</p>
+    <div id="customEventList"></div>
+    <button class="custom-add-btn" onclick="addCustomEvent()">＋ 自分でイベントを追加する</button>
+  </div>
+
+  <div class="calc-btn" onclick="calcPlan()">🗺️ ライフマップ＆グラフを作成する</div>
 
   <div class="result-wrap" id="resultWrap">
-
-    <div class="result-summary">
+    <div class="section-title">📊 家計診断</div>
+    <div class="kaikei-header">
       <div class="r-label">月の収支バランス</div>
       <div class="r-value" id="rBalance">-</div>
       <div class="r-sub" id="rBalanceSub"></div>
     </div>
+    <div class="stat-row"><div class="sr-label">月の手取り収入</div><div class="sr-value" id="rIncome">-</div></div>
+    <div class="stat-row"><div class="sr-label">月の支出合計</div><div class="sr-value" id="rExpense">-</div></div>
+    <div class="stat-row" id="rowDiff"><div class="sr-label">月の黒字 / 赤字</div><div class="sr-value" id="rDiff">-</div></div>
+    <div class="stat-row"><div class="sr-label">現在の純資産（資産－負債）</div><div class="sr-value" id="rNet">-</div></div>
+    <div class="stat-row"><div class="sr-label">毎月の積立予定額</div><div class="sr-value" id="rMonthly">-</div></div>
+    <div class="advice-box"><span class="a-title">💡 家計診断アドバイス</span><div id="rAdvice"></div></div>
 
-    <div class="result-row">
-      <div class="rr-label">月の手取り収入</div>
-      <div class="rr-value" id="rIncome">-</div>
-    </div>
-    <div class="result-row">
-      <div class="rr-label">月の支出合計</div>
-      <div class="rr-value" id="rExpense">-</div>
-    </div>
-    <div class="result-row" id="rowBalance">
-      <div class="rr-label">月の黒字 / 赤字</div>
-      <div class="rr-value" id="rDiff">-</div>
-    </div>
-    <div class="result-row">
-      <div class="rr-label">現在の純資産（資産−負債）</div>
-      <div class="rr-value" id="rNet">-</div>
+    <div class="section-title">📈 資産推移グラフ（ライフイベント込み）</div>
+    <div class="chart-card">
+      <canvas id="assetChart"></canvas>
+      <div class="chart-legend" id="chartLegend"></div>
     </div>
 
-    <div class="advice-box">
-      <span class="a-title">💡 改善アドバイス</span>
-      <div id="rAdvice"></div>
-    </div>
-
-    <div class="advice-box">
-      <span class="a-title">🎯 あなたの目標別プラン</span>
-      <div id="rGoalAdvice"></div>
-    </div>
-
-    <div class="f-title" style="margin:18px 0 10px;"><span class="fnum">📈</span>資産シミュレーション</div>
-    <table class="sim-table" id="simTable">
-      <thead><tr><th>経過年数</th><th>積立元本</th><th>運用後資産（目安）</th></tr></thead>
-      <tbody id="simBody"></tbody>
-    </table>
+    <div class="section-title">🗺️ ライフマップ詳細</div>
+    <div class="lm-timeline" id="lifeMapTimeline"></div>
 
     <div class="note-box">
-      ※ このシミュレーションは入力内容をもとにした概算です。将来の運用成果を保証するものではありません。実際の資産形成プランは、個別の状況に応じてそうたがLINEで詳しく伴走します。
+      ※ シミュレーションは入力内容をもとにした概算です。将来の運用成果を保証するものではありません。費用の目安は一般的な平均値で、個人差があります。実際のプランはそうたがLINEで詳しく伴走します。
     </div>
-
     <a href="https://lin.ee/tXRnQHW" class="line-cta">💬 この結果をもとにLINEで相談する</a>
-
   </div>
-
 </div>
 
 <a href="index.html" class="nav-btn">👆 GROWトップに戻る</a>
 
 <script>
-  let selectedGoal = 'fire';
-  document.getElementById('goalRow').addEventListener('click', function(e){
-    const pill = e.target.closest('.radio-pill');
-    if(!pill) return;
-    document.querySelectorAll('#goalRow .radio-pill').forEach(p=>p.classList.remove('active'));
-    pill.classList.add('active');
-    selectedGoal = pill.dataset.goal;
-  });
+// ---- ev-card タップ制御 ----
+document.addEventListener('click', function(e){
+  var card = e.target.closest('.ev-card');
+  if(!card) return;
+  if(e.target.tagName==='INPUT') return;
+  card.classList.toggle('active');
+  saveLS();
+});
 
-  function yen(n){
-    return '¥' + Math.round(n).toLocaleString();
+// ---- カスタムイベント追加 ----
+var customCount = 0;
+function addCustomEvent(name, age, cost){
+  var id = 'ce_' + (++customCount);
+  var div = document.createElement('div');
+  div.className = 'custom-event-row';
+  div.id = id;
+  div.innerHTML =
+    '<div class="ce-inputs">' +
+    '<input type="text" class="ce-name" placeholder="イベント名（例：ペット購入、海外旅行など）" value="'+(name||'')+'">' +
+    '<input type="number" class="ce-age" placeholder="何歳のとき？（年齢）" value="'+(age||'')+'" inputmode="numeric">' +
+    '<input type="number" class="ce-cost" placeholder="費用（円）（例：500000）" value="'+(cost||'')+'" inputmode="numeric">' +
+    '</div>' +
+    '<button class="ce-del" onclick="delCustomEvent(\''+id+'\')">✕</button>';
+  document.getElementById('customEventList').appendChild(div);
+  div.querySelectorAll('input').forEach(function(i){ i.addEventListener('input', saveLS); });
+  saveLS();
+}
+function delCustomEvent(id){
+  var el = document.getElementById(id);
+  if(el) el.remove();
+  saveLS();
+}
+
+// ---- localStorage ----
+var PAGE_KEY = 'grow_tokuten5_v3';
+function saveLS(){
+  var data = {};
+  ['age','rate','income','expense','assets','debt'].forEach(function(id){
+    var el = document.getElementById(id); if(el) data[id] = el.value;
+  });
+  var evs = [];
+  document.querySelectorAll('.ev-card.active').forEach(function(c){
+    var ai = c.querySelector('.ev-age-input'), ci = c.querySelector('.ev-cost-input');
+    evs.push({ev:c.dataset.ev, age:ai?ai.value:'', cost:ci?ci.value:''});
+  });
+  data.evs = JSON.stringify(evs);
+  var ces = [];
+  document.querySelectorAll('.custom-event-row').forEach(function(row){
+    ces.push({name:row.querySelector('.ce-name').value, age:row.querySelector('.ce-age').value, cost:row.querySelector('.ce-cost').value});
+  });
+  data.ces = JSON.stringify(ces);
+  try{ localStorage.setItem(PAGE_KEY, JSON.stringify(data)); }catch(e){}
+}
+function restoreLS(){
+  var raw; try{ raw = localStorage.getItem(PAGE_KEY); }catch(e){ return; }
+  if(!raw) return;
+  var data; try{ data = JSON.parse(raw); }catch(e){ return; }
+  ['age','rate','income','expense','assets','debt'].forEach(function(id){
+    var el = document.getElementById(id); if(el && data[id]!=null) el.value = data[id];
+  });
+  if(data.evs){ try{
+    JSON.parse(data.evs).forEach(function(ev){
+      var card = document.querySelector('.ev-card[data-ev="'+ev.ev+'"]');
+      if(!card) return;
+      card.classList.add('active');
+      var ai = card.querySelector('.ev-age-input'); if(ai && ev.age) ai.value = ev.age;
+      var ci = card.querySelector('.ev-cost-input'); if(ci && ev.cost) ci.value = ev.cost;
+    });
+  }catch(e){} }
+  if(data.ces){ try{
+    JSON.parse(data.ces).forEach(function(ce){
+      if(ce.name||ce.age||ce.cost) addCustomEvent(ce.name, ce.age, ce.cost);
+    });
+  }catch(e){} }
+}
+document.addEventListener('input', saveLS);
+document.addEventListener('DOMContentLoaded', restoreLS);
+restoreLS();
+
+// ---- 計算 ----
+var chartInstance = null;
+function fmt(n){ return Math.round(n).toLocaleString(); }
+function yen(n){ return '¥'+fmt(n); }
+function man(n){ return fmt(Math.round(n/10000))+'万円'; }
+
+function calcPlan(){
+  var age    = Number(document.getElementById('age').value)||30;
+  var rate   = Number(document.getElementById('rate').value)||5;
+  var income = Number(document.getElementById('income').value)||0;
+  var expense= Number(document.getElementById('expense').value)||0;
+  var assets = Number(document.getElementById('assets').value)||0;
+  var debt   = Number(document.getElementById('debt').value)||0;
+  if(income<=0){ alert('月の手取り収入を入力してください'); return; }
+
+  var diff=income-expense, net=assets-debt, monthly=Math.max(diff,0), r=rate/100/12;
+
+  document.getElementById('rIncome').textContent=yen(income);
+  document.getElementById('rExpense').textContent=yen(expense);
+  document.getElementById('rDiff').textContent=(diff>=0?'+':'')+yen(diff);
+  document.getElementById('rNet').textContent=yen(net);
+  document.getElementById('rMonthly').textContent=yen(monthly);
+  document.getElementById('rowDiff').className='stat-row '+(diff>=0?'pos':'neg');
+  if(diff>=0){
+    document.getElementById('rBalance').textContent='黒字 '+yen(diff)+'/月';
+    document.getElementById('rBalanceSub').textContent='この黒字分をNISAに積み立てる仕組みを作れば資産が自動で増え続けます';
+  } else {
+    document.getElementById('rBalance').textContent='赤字 '+yen(Math.abs(diff))+'/月';
+    document.getElementById('rBalanceSub').textContent='まず固定費（スマホ・保険・サブスク）の見直しから始めましょう';
+  }
+  var ratio=income>0?expense/income*100:0;
+  var adv='';
+  if(diff<0) adv='支出が収入を超えています。格安SIMへの変更（月 5,000～10,000円削減）、使っていないサブスク解約、保険の見直しで改善できるケースが多いです。';
+  else if(ratio>80) adv='黒字ですが支出が収入の'+Math.round(ratio)+'%を占め投資余力が薄い状態です。固定費を 1～2つ削るだけで月の投資額が大きく変わります。保険の見直しが特に効果的。';
+  else if(ratio>60) adv='良いバランスです！黒字'+yen(diff)+'/月をNISA自動積立に設定すれば、何もしなくても資産が増え続けます。樽天証券の「毎月自動積立」でゼロ秒手間に。';
+  else adv='優秀な収支です。NISAの非課税框（年 360万円）を積極的に使い、余剰分は旅行・体験など「今の豊かさ」にも使うバランスを意識しましょう。';
+  document.getElementById('rAdvice').textContent=adv;
+
+  // イベント収集
+  var events=[];
+  document.querySelectorAll('.ev-card.active').forEach(function(card){
+    var ev=card.dataset.ev;
+    var name=card.querySelector('.ec-name').textContent;
+    var icon=card.querySelector('.ec-icon').textContent;
+    var ai=card.querySelector('.ev-age-input');
+    var ci=card.querySelector('.ev-cost-input');
+    var evAge=Number(ai&&ai.value?ai.value:card.dataset.defaultAge)||(age+10);
+    var cost=Number(ci&&ci.value?ci.value:card.dataset.cost)||0;
+    if(ev==='fire'&&cost===0) cost=expense*12*25;
+    events.push({ev:ev,name:name,icon:icon,evAge:evAge,cost:cost});
+  });
+  document.querySelectorAll('.custom-event-row').forEach(function(row){
+    var name=row.querySelector('.ce-name').value||'カスタムイベント';
+    var evAge=Number(row.querySelector('.ce-age').value)||(age+10);
+    var cost=Number(row.querySelector('.ce-cost').value)||0;
+    if(cost>0||evAge) events.push({ev:'custom_'+name,name:name,icon:'✏️',evAge:evAge,cost:cost});
+  });
+  events.sort(function(a,b){ return a.evAge-b.evAge; });
+
+  // 資産推移計算
+  var maxAge=85;
+  events.forEach(function(e){ if(e.evAge+5>maxAge) maxAge=e.evAge+5; });
+  if(age+40>maxAge) maxAge=age+40;
+  var ageLabels=[],assetVals=[],baseVals=[];
+  var costByAge={};
+  events.filter(function(e){ return e.ev!=='fire'; }).forEach(function(e){
+    costByAge[e.evAge]=(costByAge[e.evAge]||0)+e.cost;
+  });
+  var cur=net,base=net;
+  for(var a=age;a<=maxAge;a++){
+    for(var m=0;m<12;m++){cur=cur*(1+r)+monthly;base=base*(1+r)+monthly;}
+    if(costByAge[a]) cur-=costByAge[a];
+    ageLabels.push(a+'歳');
+    assetVals.push(Math.max(0,Math.round(cur/10000)));
+    baseVals.push(Math.round(base/10000));
   }
 
-  function calcPlan(){
-    const income = Number(document.getElementById('income').value) || 0;
-    const expense = Number(document.getElementById('expense').value) || 0;
-    const assets = Number(document.getElementById('assets').value) || 0;
-    const debt = Number(document.getElementById('debt').value) || 0;
-    const years = Number(document.getElementById('years').value) || 20;
-    const rate = Number(document.getElementById('rate').value) || 4;
+  // グラフ
+  var ctx=document.getElementById('assetChart').getContext('2d');
+  if(chartInstance) chartInstance.destroy();
+  chartInstance=new Chart(ctx,{
+    type:'line',
+    data:{
+      labels:ageLabels,
+      datasets:[
+        {label:'ライフイベント込みの資産',data:assetVals,borderColor:'#c9a250',backgroundColor:'rgba(201,162,80,0.12)',borderWidth:2.5,pointRadius:0,pointHoverRadius:5,fill:true,tension:0.3},
+        {label:'イベントなし（参考）',data:baseVals,borderColor:'#8ba0c4',backgroundColor:'transparent',borderWidth:1.5,borderDash:[5,4],pointRadius:0,pointHoverRadius:5,fill:false,tension:0.3}
+      ]
+    },
+    options:{
+      responsive:true,
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{labels:{font:{size:11},color:'#1e2d4d'}},
+        tooltip:{callbacks:{label:function(c){ return c.dataset.label+': '+fmt(c.parsed.y)+'万円'; }}}
+      },
+      scales:{
+        x:{ticks:{font:{size:10},color:'#5c5748',maxTicksLimit:12,callback:function(v,i){var a=age+i;return a%5===0?a+'歳':'';}},grid:{color:'rgba(0,0,0,0.05)'}},
+        y:{ticks:{font:{size:10},color:'#5c5748',callback:function(v){ return fmt(v)+'万'; }},grid:{color:'rgba(0,0,0,0.05)'},title:{display:true,text:'資産（万円）',font:{size:10},color:'#5c5748'}}
+      }
+    }
+  });
+  var y65=65-age;
+  var diff65=y65>=0&&y65<baseVals.length?(baseVals[y65]-assetVals[y65]):0;
+  document.getElementById('chartLegend').innerHTML=
+    '── 金色：ライフイベント込みの実際の資産推移　― 青点線：イベントなしの場合（参考）'+
+    (events.filter(function(e){ return e.ev!=='fire'; }).length>0?'<br>65歳時点でイベントにより約'+man(diff65*10000)+'少なくなる見込み':'');
 
-    if(income <= 0){
-      alert('月の手取り収入を入力してください');
+  // ライフマップ
+  var tl=document.getElementById('lifeMapTimeline');
+  tl.innerHTML='';
+  addLm(tl,'milestone',age+'歳（現在）',[
+    {l:'現在の純資産',v:man(net),c:net>=0?'green':'red'},
+    {l:'毎月の積立予定額',v:yen(monthly),c:''},
+    {l:'想定年利',v:rate+'%（年複利）',c:''}
+  ],monthly<=0?'⚠️ 収支が赤字のため積立額が 0円になっています。まず支出の見直しを。':'');
+
+  var runAsset=net;
+  events.forEach(function(ev){
+    var yr=ev.evAge-age;
+    if(yr<0) return;
+    var a=runAsset;
+    for(var mm=0;mm<yr*12;mm++) a=a*(1+r)+monthly;
+    if(ev.ev==='fire'){
+      var target=ev.cost||expense*12*25;
+      var ok=a>=target;
+      addLm(tl,ok?'safe':'warning',ev.icon+' '+ev.name+' → '+ev.evAge+'歳（今から'+yr+'年後）',[
+        {l:'目標年齢',v:ev.evAge+'歳（今から'+yr+'年後）',c:''},
+        {l:'FIREに必要な資産',v:man(target),c:''},
+        {l:'この時点の想定資産',v:man(Math.max(0,a)),c:ok?'green':'red'},
+        {l:'達成見込み',v:ok?'✅ 達成できる見込み':'⚠️ '+man(target-a)+' 不足の見込み',c:ok?'green':'red'}
+      ],'');
       return;
     }
+    var after=a-ev.cost;
+    var short=after<0;
+    addLm(tl,short?'warning':'safe',ev.icon+' '+ev.name,[
+      {l:'予定年齢',v:ev.evAge+'歳（今から'+yr+'年後）',c:''},
+      {l:'必要額の目安',v:man(ev.cost),c:''},
+      {l:'この時点の想定資産',v:man(Math.max(0,a)),c:a>=ev.cost?'green':'red'},
+      {l:'支出後の残資産',v:short?'赤字！'+man(Math.abs(after))+'不足':man(after),c:short?'red':'green'}
+    ],short?'⚠️ このイベント時点で資金が不足する見込みです。積立額の増額または計画の見直しをLINEでこうたに相談してみてください。':'');
+    runAsset=Math.max(0,after);
+  });
 
-    const diff = income - expense;
-    const net = assets - debt;
-
-    document.getElementById('rIncome').textContent = yen(income);
-    document.getElementById('rExpense').textContent = yen(expense);
-    document.getElementById('rDiff').textContent = (diff>=0?'+':'') + yen(diff);
-    document.getElementById('rNet').textContent = yen(net);
-
-    const rowBalance = document.getElementById('rowBalance');
-    rowBalance.className = 'result-row ' + (diff>=0?'positive':'negative');
-
-    const rBalance = document.getElementById('rBalance');
-    const rBalanceSub = document.getElementById('rBalanceSub');
-    if(diff >= 0){
-      rBalance.textContent = '黒字 ' + yen(diff) + ' / 月';
-      rBalanceSub.textContent = 'この黒字分を投資に回せば、資産形成が加速します';
-    } else {
-      rBalance.textContent = '赤字 ' + yen(Math.abs(diff)) + ' / 月';
-      rBalanceSub.textContent = 'まずは支出の見直しから始めましょう';
-    }
-
-    // アドバイス
-    let advice = '';
-    const expenseRatio = income > 0 ? (expense / income) * 100 : 0;
-    if(diff < 0){
-      advice = '支出が収入を上回っています。まずは固定費（スマホ・保険・サブスク）から見直しましょう。格安SIMへの変更だけで月5,000〜10,000円の節約になるケースも多いです。収入の80%以内に支出を収めることを最初の目標にしてください。';
-    } else if(expenseRatio > 80){
-      advice = '黒字ですが支出割合が80%超えで、投資に回せる余力が少ない状態です。固定費（特に保険・サブスク・通信費）を1〜2つ見直すだけで、月の投資額を大きく増やせる可能性があります。';
-    } else if(expenseRatio > 60){
-      advice = '良いバランスです！黒字' + yen(diff) + '/月を毎月NISAに積み立てる仕組みを作れば、自動で資産が増え続けます。楽天証券の「毎月自動積立」設定をぜひ確認してみてください。';
-    } else {
-      advice = '非常に優秀な収支バランスです。黒字分の一部をNISAの非課税枠（年360万円）に積極的に使うと、節税しながら資産を増やせます。積立額の増額も検討してみましょう。';
-    }
-    document.getElementById('rAdvice').textContent = advice;
-
-    // 目標別アドバイス
-    let goalAdvice = '';
-    if(selectedGoal === 'fire'){
-      const fireTarget = expense * 12 * 25;
-      goalAdvice = 'FIREには「年間支出の25倍の資産（4%ルール）」が目安です。あなたの場合、年間支出' + yen(expense*12) + 'に対して目標資産額は約' + yen(fireTarget) + 'です。黒字分をすべて積み立てるペースで、下記シミュレーションをご確認ください。';
-    } else if(selectedGoal === 'semi'){
-      const semiTarget = expense * 12 * 12.5;
-      goalAdvice = 'セミリタイアは生活費の半分を資産収入でまかなう状態です。目標資産額の目安は約' + yen(semiTarget) + '（生活費の半分×25倍）です。現在の黒字' + yen(Math.max(diff,0)) + '/月を積み立て続ければ、達成は十分可能です。';
-    } else {
-      goalAdvice = '着実な資産形成では「続けること」が最優先です。黒字' + yen(Math.max(diff,0)) + '/月を無理なく毎月積み立てるだけで、30年後には大きな差が生まれます。まずは現在の生活を維持しながら積立額を固定しましょう。';
-    }
-    document.getElementById('rGoalAdvice').textContent = goalAdvice;
-
-    // シミュレーション（積立：黒字分、複利運用）
-    const monthly = Math.max(diff, 0);
-    const r = rate / 100 / 12;
-    const simBody = document.getElementById('simBody');
-    simBody.innerHTML = '';
-    const checkpoints = [5, 10, Math.min(years,20), years].filter((v,i,a)=>a.indexOf(v)===i && v<=years && v>0).sort((a,b)=>a-b);
-    checkpoints.forEach(y=>{
-      const months = y * 12;
-      const principal = assets + monthly * months;
-      let fv = assets;
-      for(let i=0;i<months;i++){
-        fv = fv * (1+r) + monthly;
-      }
-      const tr = document.createElement('tr');
-      tr.innerHTML = '<td>' + y + '年後</td><td>' + yen(principal) + '</td><td><b>' + yen(fv) + '</b></td>';
-      simBody.appendChild(tr);
-    });
-
-    document.getElementById('resultWrap').style.display = 'block';
-    document.getElementById('resultWrap').scrollIntoView({behavior:'smooth', block:'start'});
+  // 65歳老後
+  var y65b=65-age;
+  if(y65b>0){
+    var a65=net;
+    for(var mm2=0;mm2<y65b*12;mm2++) a65=a65*(1+r)+monthly;
+    events.filter(function(e){ return e.ev!=='fire'&&e.evAge<=65; }).forEach(function(e){ a65-=e.cost; });
+    a65=Math.max(0,a65);
+    var w=a65*0.04/12;
+    var ok65=w>=expense;
+    addLm(tl,ok65?'safe':'warning','65歳（老後スタート）',[
+      {l:'65歳時点の想定資産',v:man(a65),c:''},
+      {l:'4%ルール 月の取り崩し可能額',v:yen(Math.round(w)),c:ok65?'green':'red'},
+      {l:'現在の月支出（老後の目安）',v:yen(expense),c:''},
+      {l:'生活費をカバーできるか',v:ok65?'✅ カバーできる見込み':'⚠️ 月'+yen(Math.round(expense-w))+'不足の見込み',c:ok65?'green':'red'}
+    ],ok65?'現在のペースで積み立て続ければ、老後の生活費を資産収入でまかなえる見込みです。':'老後の資金が不足する見込みです。積立額の増額または老後の生活費の見直しを検討してください。LINEでお気軽に。');
+    addLm(tl,'milestone','80歳～（参考）',[
+      {l:'葬儀・お墓・終活費用の目安',v:'100～300万円',c:''},
+      {l:'推奨アクション',v:'50～60代から整理・記録',c:''}
+    ],'老後のお金は「長生きリスク」と「短命リスク」の両方を意識して準備を。エンディングノートを書いておくと家族の負担が大きく減ります。');
   }
-</script>
 
+  document.getElementById('resultWrap').style.display='block';
+  document.getElementById('resultWrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function addLm(parent,cls,badge,details,note){
+  var div=document.createElement('div');
+  div.className='lm-event '+cls;
+  var h='<div class="lm-age-badge">'+badge+'</div>';
+  details.forEach(function(d){ h+='<div class="lm-detail-row"><span class="lm-dl">'+d.l+'</span><span class="lm-dv '+d.c+'">'+d.v+'</span></div>'; });
+  if(note) h+='<div class="lm-note">'+note+'</div>';
+  div.innerHTML=h;
+  parent.appendChild(div);
+}
+</script>
 </body>
 </html>

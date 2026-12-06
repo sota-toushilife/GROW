@@ -105,7 +105,7 @@
     <div class="jc-title">🏦 高金利ネット銀行</div>
     <div class="jc-sub">生活防衛資金・先取り貯金の置き場所はここ一択</div>
     <ul class="jc-tips">
-      <li><b>楽天銀行・SBI新生銀行・あおぞら銀行BANK支店</b>などは普通預金金利が大手銀行の数十〜数百倍。同じ金額を置いておくだけで増え方が変わる。</li>
+      <li><b>楽天銀行（マネーブリッジ設定）</b>は2026年時点で年0.4%以上と、大手銀行（0.1%台）より数倍の利率。SBI新生銀行・あおぞら銀行BANK支店なども高金利。同じ金額を置いておくだけで増え方が変わる。</li>
       <li>先取り貯金の口座をネット銀行に設定することで「貯まりながら増えている」状態を作れる。</li>
       <li>生活防衛資金はすぐ引き出せる普通預金で保管することが原則。ネット銀行でも引き出しは簡単にできる。</li>
     </ul>
@@ -205,13 +205,14 @@
     const p = a*10000;
     const big = Math.round(p*0.001);
     const net1 = Math.round(p*0.001);
-    const net3 = Math.round(p*0.003);
-    depResult = net1; // 0.1%ベース
+    const net4 = Math.round(p*0.004);
+    const net5 = Math.round(p*0.005);
+    depResult = net4; // 0.4%ベース（マネーブリッジ）
     el.innerHTML=`
       <div class="sim-result-row"><span class="sr-label">大手銀行（0.001%）</span><span class="sr-val">+${fmt(Math.round(p*0.00001))}円/年</span></div>
-      <div class="sim-result-row"><span class="sr-label">楽天銀行等（0.1%）</span><span class="sr-val big">+${fmt(net1)}円/年</span></div>
-      <div class="sim-result-row"><span class="sr-label">高金利条件達成時（0.3%）</span><span class="sr-val big">+${fmt(net3)}円/年</span></div>
-      <div class="sim-result-row"><span class="sr-label">大手銀行との差（0.1%時）</span><span class="sr-val" style="color:#a8d8a8;">+${fmt(net1 - Math.round(p*0.00001))}円の差</span></div>
+      <div class="sim-result-row"><span class="sr-label">楽天銀行（マネーブリッジ設定、0.4%）</span><span class="sr-val big">+${fmt(net4)}円/年</span></div>
+      <div class="sim-result-row"><span class="sr-label">SBI新生銀行等（条件次第で0.5%前後）</span><span class="sr-val big">+${fmt(net5)}円/年</span></div>
+      <div class="sim-result-row"><span class="sr-label">大手銀行（0.1%）との差</span><span class="sr-val" style="color:#a8d8a8;">+${fmt(net4 - Math.round(p*0.001))}円の差</span></div>
     `;
     calcTotal();
   }
@@ -298,5 +299,87 @@
     `;
   }
 </script>
+
+<script>
+(function(){
+  var PAGE_KEY = 'grow_' + location.pathname.split('/').pop().replace('.html','');
+  function saveAll(){
+    var data = {};
+    document.querySelectorAll('input,select,textarea').forEach(function(el){
+      if(!el.id && !el.name) return;
+      var k = el.id || el.name;
+      if(el.type==='checkbox'||el.type==='radio') data[k]=el.checked;
+      else data[k]=el.value;
+    });
+    // チェックボックス系クラス（ev-card の active 状態）
+    var activeEvs = [];
+    document.querySelectorAll('.ev-card.active').forEach(function(c){
+      var ev = c.dataset.ev;
+      var inp = c.querySelector('.ev-age-input');
+      activeEvs.push({ev:ev, age: inp?inp.value:''});
+    });
+    if(activeEvs.length>0) data['__activeEvs__']=JSON.stringify(activeEvs);
+    // チェック済みカード（.checked クラス）
+    var checked = [];
+    document.querySelectorAll('[data-idx].checked,[data-id].checked').forEach(function(el){
+      checked.push(el.dataset.idx||el.dataset.id);
+    });
+    if(checked.length>0) data['__checked__']=JSON.stringify(checked);
+    try{ localStorage.setItem(PAGE_KEY, JSON.stringify(data)); }catch(e){}
+  }
+  function restoreAll(){
+    var raw;
+    try{ raw=localStorage.getItem(PAGE_KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data=JSON.parse(raw); }catch(e){ return; }
+    document.querySelectorAll('input,select,textarea').forEach(function(el){
+      var k = el.id || el.name;
+      if(!k || !(k in data)) return;
+      if(el.type==='checkbox'||el.type==='radio') el.checked=data[k];
+      else el.value=data[k];
+    });
+    // ev-card の復元
+    if(data['__activeEvs__']){
+      try{
+        var evs = JSON.parse(data['__activeEvs__']);
+        evs.forEach(function(ev){
+          var card = document.querySelector('.ev-card[data-ev="'+ev.ev+'"]');
+          if(!card) return;
+          card.classList.add('active');
+          var row = card.querySelector('.ev-age-row');
+          if(row){ row.style.display='block'; }
+          var inp = card.querySelector('.ev-age-input');
+          if(inp && ev.age) inp.value=ev.age;
+        });
+      }catch(e){}
+    }
+    // .checked クラスの復元
+    if(data['__checked__']){
+      try{
+        var ids = JSON.parse(data['__checked__']);
+        ids.forEach(function(id){
+          var el = document.querySelector('[data-idx="'+id+'"]')||document.querySelector('[data-id="'+id+'"]');
+          if(el) el.classList.add('checked');
+        });
+        // 進捗バー更新（あれば）
+        if(typeof updateProgress==='function') updateProgress();
+      }catch(e){}
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    restoreAll();
+    document.addEventListener('input', saveAll);
+    document.addEventListener('change', saveAll);
+    document.addEventListener('click', function(e){
+      var card = e.target.closest('.ev-card');
+      if(card) setTimeout(saveAll, 50);
+      var item = e.target.closest('[data-idx],[data-id]');
+      if(item) setTimeout(saveAll, 50);
+    });
+  });
+})();
+</script>
+
 </body>
 </html>

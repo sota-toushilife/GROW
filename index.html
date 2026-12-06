@@ -308,8 +308,8 @@
       0 0 0 1px rgba(201,162,80,.5),
       0 0 46px rgba(243,217,138,.3);
     border-radius:10px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:5% 7%;text-align:center;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    padding:16px 7%;text-align:center;overflow-y:auto;
   }
   .ov-page::before{
     content:'';position:absolute;inset:0;z-index:0;
@@ -723,7 +723,7 @@
       const a = document.createElement('a');
       a.className = 'ov-item' + (ch.locked ? ' locked' : '');
       a.href = ch.locked ? '#' : ch.link;
-      a.style.transitionDelay = (1.08 + i * 0.045) + 's';
+      a.style.transitionDelay = (0.05 + i * 0.04) + 's';
       if(!ch.locked){
         a.onclick = function(e){
           e.preventDefault();

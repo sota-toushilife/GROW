@@ -283,37 +283,6 @@
     </div>
   </div>
 
-  <!-- 週次チェックリスト（インタラクティブ） -->
-  <div class="section-title"><span class="num">4</span>週次チェックリスト（タップしてチェック）</div>
-  <div class="weekly-check">
-    <div class="wc-title">📋 毎週確認する5項目</div>
-    <div class="wc-progress">
-      <div class="prog-label"><span>進捗</span><span id="prog-txt">0 / 5</span></div>
-      <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
-    </div>
-    <div class="wc-item" onclick="toggle(this)">
-      <div class="wc-box"></div>
-      <div class="wc-text"><b>今週の積立・自動振替は実行されたか</b><span>設定が自動化されていれば確認するだけでOK</span></div>
-    </div>
-    <div class="wc-item" onclick="toggle(this)">
-      <div class="wc-box"></div>
-      <div class="wc-text"><b>想定外の大きな支出はなかったか</b><span>あった場合、翌月の積立額に影響しないか確認する</span></div>
-    </div>
-    <div class="wc-item" onclick="toggle(this)">
-      <div class="wc-box"></div>
-      <div class="wc-text"><b>「積立をやめたい」という気持ちが出ていないか</b><span>出てきたら原因を言語化して、サポートに相談する</span></div>
-    </div>
-    <div class="wc-item" onclick="toggle(this)">
-      <div class="wc-box"></div>
-      <div class="wc-text"><b>感情的に「売りたい / 買い増したい」と思っていないか</b><span>感情に任せた判断は一度立ち止まる。計画に戻る</span></div>
-    </div>
-    <div class="wc-item" onclick="toggle(this)">
-      <div class="wc-box"></div>
-      <div class="wc-text"><b>今週1つ、家計を改善できたことがあるか</b><span>サブスク解約・外食1回減・固定費の見直しなど何でもOK</span></div>
-    </div>
-    <div class="wc-result" id="result-done">🎉 完璧！今週も正しい方向に向かっています。この調子で続けましょう。</div>
-    <div class="wc-result" id="result-partial">👍 チェックが入ってないところを確認してみよう。全部クリアを目指して！</div>
-  </div>
 
   <div class="divider-note">継続 × 修正 × サポートが揃って、目標達成は「時間の問題」になる</div>
 
@@ -329,23 +298,6 @@
 
 <a href="index.html?open=kiso" class="nav-btn">👆 基礎編に戻る</a>
 
-<script>
-  const total = 5;
-  function toggle(el) {
-    el.classList.toggle('checked');
-    update();
-  }
-  function update() {
-    const checked = document.querySelectorAll('.wc-item.checked').length;
-    document.getElementById('prog-fill').style.width = (checked / total * 100) + '%';
-    document.getElementById('prog-txt').textContent = checked + ' / ' + total;
-    const done = document.getElementById('result-done');
-    const partial = document.getElementById('result-partial');
-    done.classList.remove('show'); partial.classList.remove('show');
-    if (checked === 0) return;
-    if (checked === total) done.classList.add('show');
-    else partial.classList.add('show');
-  }
-</script>
+
 </body>
 </html>
