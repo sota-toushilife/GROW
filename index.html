@@ -295,7 +295,7 @@
     perspective:2200px;width:88vw;max-width:420px;height:88vh;max-height:620px;display:flex;align-items:stretch;
     position:relative;z-index:2;
     opacity:0;transform:scale(.88) translateY(14px);
-    transition:opacity .16s ease, transform .2s cubic-bezier(.2,.75,.25,1.1);
+    transition:opacity .3s ease .1s, transform .3s cubic-bezier(.2,.75,.25,1.1) .1s;
   }
   .book-overlay.active .ov-stage{opacity:1;transform:scale(1) translateY(0);}
   .ov-book{position:relative;width:100%;height:100%;transform-style:preserve-3d;}
@@ -329,16 +329,16 @@
   .ov-page > *{position:relative;z-index:1;}
   .ov-page .ov-label{
     font-size:12px;color:#a9823f;font-weight:700;letter-spacing:.14em;margin-bottom:8px;flex-shrink:0;
-    opacity:0;transform:translateY(6px);
-    transition:opacity .3s ease .92s, transform .3s ease .92s;
+    transform:translateY(6px);
+    transition:transform .35s ease .3s;
   }
   .ov-page .ov-title{
     font-size:19px;font-weight:900;color:#1e2d4d;line-height:1.6;margin-bottom:16px;flex-shrink:0;
-    opacity:0;transform:translateY(6px);
-    transition:opacity .3s ease .98s, transform .3s ease .98s;
+    transform:translateY(6px);
+    transition:transform .35s ease .36s;
   }
   .book-overlay.active .ov-label,
-  .book-overlay.active .ov-title{opacity:1;transform:translateY(0);}
+  .book-overlay.active .ov-title{transform:translateY(0);}
   .ov-list{width:100%;display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow-y:auto;padding:0 2px;}
   .ov-item{
     display:flex;align-items:center;gap:9px;flex-shrink:0;
@@ -347,11 +347,10 @@
     box-shadow:0 4px 16px rgba(30,45,77,.4), inset 0 1px 0 rgba(255,255,255,.1);
     border:1px solid #c9a250;
     text-align:left;letter-spacing:.01em;
-    opacity:0;transform:translateX(-8px) scale(.97);
-    transition:opacity .3s ease, transform .3s ease, box-shadow .2s ease;
-    
+    transform:translateX(-10px) scale(.97);
+    transition:transform .3s ease, box-shadow .2s ease;
   }
-  .book-overlay.active .ov-item{opacity:1;transform:translateX(0) scale(1);}
+  .book-overlay.active .ov-item{transform:translateX(0) scale(1);}
   .ov-item:active{transform:scale(.96)!important;box-shadow:0 2px 8px rgba(30,45,77,.5), 0 0 16px rgba(243,217,138,.35);}
   .ov-item .ov-item-num{flex-shrink:0;opacity:.9;font-weight:900;color:#f3d98a;}
   .ov-item.locked{
@@ -549,7 +548,7 @@
         <span class="howto-icon">？</span>使い方
       </button>
     </div>
-    <h1>自動でお金が増え続ける<br>仕組みを作る<span style="white-space:nowrap"><span class="h1-quote">"GROW"</span>プログラム</span></h1>
+    <h1>自動でお金が増え続ける<br>仕組みを作る<span class="h1-quote">"GROW"</span>プログラム</h1>
   </div>
 </div>
 
@@ -751,12 +750,8 @@
 
     const overlay = document.getElementById('bookOverlay');
     overlay.classList.remove('active');
-    void overlay.offsetWidth; // force reflow
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        overlay.classList.add('active');
-      });
-    });
+    void overlay.offsetWidth; // force reflow so re-opening always replays the entrance animation
+    overlay.classList.add('active');
   }
   function closeBook(){
     document.getElementById('bookOverlay').classList.remove('active');
