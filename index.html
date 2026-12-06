@@ -152,7 +152,7 @@
     border:1px solid rgba(201,162,80,.4);
   }
   .hero h1{
-    font-size:23px;font-weight:900;line-height:1.55;letter-spacing:.01em;
+    font-size:clamp(15px,5.3vw,23px);font-weight:900;line-height:1.55;letter-spacing:.01em;
     color:#f3ead0;
     background:linear-gradient(100deg,#f3ead0 20%,#f3d98a 40%,#fffbe8 50%,#f3d98a 60%,#f3ead0 80%);
     background-size:220% 100%;
@@ -750,8 +750,12 @@
 
     const overlay = document.getElementById('bookOverlay');
     overlay.classList.remove('active');
-    void overlay.offsetWidth; // force reflow so re-opening always replays the entrance animation
-    overlay.classList.add('active');
+    void overlay.offsetWidth; // force reflow
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        overlay.classList.add('active');
+      });
+    });
   }
   function closeBook(){
     document.getElementById('bookOverlay').classList.remove('active');
