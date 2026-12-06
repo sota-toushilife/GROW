@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>GROW</title>
 <style>
+  html{overflow-x:hidden;}
   *{margin:0;padding:0;box-sizing:border-box;}
   body{
     font-family:'Hiragino Sans',sans-serif;
@@ -756,9 +757,17 @@
         overlay.classList.add('active');
       });
     });
+    // iOS Safari: position:fixed配下でbackface-visibility:hiddenが効かないバグ対策
+    // アニメーション完了後(1.2s)にJSで表紙を隠す
+    var cover = document.getElementById('overlayCover');
+    cover.style.visibility = '';
+    clearTimeout(cover._hideTimer);
+    cover._hideTimer = setTimeout(function(){ cover.style.visibility = 'hidden'; }, 1200);
   }
   function closeBook(){
     document.getElementById('bookOverlay').classList.remove('active');
+    var cover = document.getElementById('overlayCover');
+    if(cover){ clearTimeout(cover._hideTimer); cover.style.visibility = ''; }
   }
 
   // 「入り込むような」ページ遷移
