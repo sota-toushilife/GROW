@@ -79,6 +79,12 @@
   }
   @keyframes linePulse{0%,100%{box-shadow:0 6px 20px rgba(30,45,77,.3);}50%{box-shadow:0 8px 30px rgba(30,45,77,.45), 0 0 28px rgba(243,217,138,.5);}}
 
+  .nav-btn{
+    display:block;margin:24px 16px 0;max-width:460px;margin-left:auto;margin-right:auto;
+    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
+    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
+    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
+  }
   .footer-note{text-align:center;font-size:10.5px;color:#b3ab9a;margin-top:26px;padding:0 20px;line-height:1.8;}
   .page-dive{position:fixed;inset:0;z-index:2000;pointer-events:none;background:radial-gradient(circle at 50% 50%, rgba(243,217,138,.95) 0%, rgba(201,162,80,.7) 30%, rgba(10,14,26,0) 72%);opacity:0;transform:scale(.05);transition:opacity .15s ease,transform .55s cubic-bezier(.3,0,.2,1);}
   .page-dive.go{opacity:1;transform:scale(2.6);}
@@ -164,6 +170,8 @@
   </div>
 
 </div>
+
+<a href="index.html" class="nav-btn" onclick="event.preventDefault();diveTo('index.html')">👆 ホームに戻る</a>
 
 <a href="https://lin.ee/tXRnQHW" class="line-btn">💬 そうたに聞いてみる</a>
 
