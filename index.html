@@ -349,7 +349,7 @@
     text-align:left;letter-spacing:.01em;
     opacity:0;transform:translateX(-8px) scale(.97);
     transition:opacity .3s ease, transform .3s ease, box-shadow .2s ease;
-    transition-delay:var(--ov-delay, 0s);
+    
   }
   .book-overlay.active .ov-item{opacity:1;transform:translateX(0) scale(1);}
   .ov-item:active{transform:scale(.96)!important;box-shadow:0 2px 8px rgba(30,45,77,.5), 0 0 16px rgba(243,217,138,.35);}
@@ -549,7 +549,7 @@
         <span class="howto-icon">？</span>使い方
       </button>
     </div>
-    <h1>自動でお金が増え続ける<br>仕組みを作る<span class="h1-quote">"GROW"</span>プログラム</h1>
+    <h1>自動でお金が増え続ける<br>仕組みを作る<span style="white-space:nowrap"><span class="h1-quote">"GROW"</span>プログラム</span></h1>
   </div>
 </div>
 
@@ -751,8 +751,12 @@
 
     const overlay = document.getElementById('bookOverlay');
     overlay.classList.remove('active');
-    void overlay.offsetWidth; // force reflow so re-opening always replays the entrance animation
-    overlay.classList.add('active');
+    void overlay.offsetWidth; // force reflow
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        overlay.classList.add('active');
+      });
+    });
   }
   function closeBook(){
     document.getElementById('bookOverlay').classList.remove('active');
