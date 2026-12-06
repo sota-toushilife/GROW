@@ -120,6 +120,10 @@ body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;paddi
       <div class="field"><label>現在の資産（貯金＋投資、円）</label><input type="number" id="assets" placeholder="300000" inputmode="numeric"></div>
       <div class="field"><label>現在の負債（ローン等、円）</label><input type="number" id="debt" placeholder="0" inputmode="numeric"></div>
     </div>
+    <div class="field-row">
+      <div class="field"><label>月の年金受取額予定（65歳〜、円）<small style="font-size:10px;color:#9a8c78;margin-left:4px;">厚生年金+国民年金の合計</small></label><input type="number" id="pension" placeholder="150000" inputmode="numeric"></div>
+      <div class="field"><label>退職金の予定額（円）<small style="font-size:10px;color:#9a8c78;margin-left:4px;">なければ0</small></label><input type="number" id="retirement" placeholder="0" inputmode="numeric"></div>
+    </div>
   </div>
 
   <div class="form-card">
@@ -527,6 +531,8 @@ function calcPlan(){
   var debt   = Number(document.getElementById('debt').value)||0;
   if(income<=0){ alert('月の手取り収入を入力してください'); return; }
 
+  var pension = Number(document.getElementById('pension').value)||0;
+  var retireMoney = Number(document.getElementById('retirement').value)||0;
   var diff=income-expense, net=assets-debt, monthly=Math.max(diff,0), r=rate/100/12;
 
   document.getElementById('rIncome').textContent=yen(income);
@@ -580,9 +586,12 @@ function calcPlan(){
   events.filter(function(e){ return e.ev!=='fire'; }).forEach(function(e){
     costByAge[e.evAge]=(costByAge[e.evAge]||0)+e.cost;
   });
+  // 退職金を65歳の収入として加算（cur -= の対象なのでマイナスにする）
+  if(retireMoney>0) costByAge[65]=(costByAge[65]||0)-retireMoney;
   var cur=net,base=net;
   for(var a=age;a<=maxAge;a++){
-    for(var m=0;m<12;m++){cur=cur*(1+r)+monthly;base=base*(1+r)+monthly;}
+    var monthlyNow = (a>=65 ? monthly+pension : monthly);
+    for(var m=0;m<12;m++){cur=cur*(1+r)+monthlyNow;base=base*(1+r)+monthly;}
     if(costByAge[a]) cur-=costByAge[a];
     ageLabels.push(a+'歳');
     assetVals.push(Math.max(0,Math.round(cur/10000)));
