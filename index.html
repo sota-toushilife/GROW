@@ -823,6 +823,8 @@ window.addEventListener('pageshow', function(event) {
     } else if(open === 'ouyo'){
       openBookList('images/banner-ouyo.png', '応用編', ouyoChapters);
     }
+    // URLパラメータをクリア（リロードで再度開かないように）
+    if(open) window.history.replaceState({}, '', window.location.pathname);
   })();
 </script>
 
