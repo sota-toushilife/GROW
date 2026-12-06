@@ -7,154 +7,303 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
 
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
-  .role-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:16px;padding:20px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.07);
-  }
-  .role-card .r-title{font-size:14px;font-weight:900;color:#1e2d4d;margin-bottom:4px;}
-  .role-card .r-sub{font-size:11.5px;color:#9a9282;margin-bottom:16px;}
-  .role-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0e9d6;}
-  .role-row:last-child{border-bottom:none;}
-  .role-pill{
-    flex-shrink:0;width:68px;text-align:center;font-size:12px;font-weight:900;padding:5px 0;border-radius:8px;
-  }
-  .role-pill.a{background:#fbf3e3;color:#a5791f;}
-  .role-pill.b{background:#1e2d4d;color:#e9d9ad;}
-  .role-desc{font-size:12.5px;color:#4a4536;line-height:1.7;}
-  .role-desc b{color:#1e2d4d;}
+  .info-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(30,45,77,.05);}
+  .info-card .ic-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:8px;}
+  .info-card p{font-size:12.5px;line-height:1.85;color:#4a4536;}
 
-  .story-box{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:16px 0;
-    font-size:12.5px;line-height:1.9;color:#4a4536;
-  }
-  .story-box .s-label{font-weight:900;color:#1e2d4d;margin-bottom:8px;display:block;font-size:13px;}
+  .impact-row{background:#1e2d4d;border-radius:14px;padding:16px;margin:14px 0;}
+  .impact-box{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(201,162,80,.2);}
+  .impact-box:last-child{border-bottom:none;}
+  .impact-box .ib-label{font-size:11px;color:#c9a250;font-weight:900;min-width:100px;line-height:1.4;}
+  .impact-box .ib-arrow{color:#e9d9ad;font-size:14px;flex-shrink:0;}
+  .impact-box .ib-val{font-size:13px;font-weight:900;color:#fff;line-height:1.5;}
 
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
+  /* 3分類カード */
+  .classify-row{display:flex;flex-direction:column;gap:8px;margin:12px 0;}
+  .classify-item{border-radius:12px;padding:13px 15px;border:1px solid;}
+  .classify-item.need{background:#eef7ee;border-color:#a8d8a8;}
+  .classify-item.nice{background:#fbf3e3;border-color:#c9a250;}
+  .classify-item.impulse{background:#fbe9e9;border-color:#e8b0a8;}
+  .classify-item .ci-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .classify-item .ci-badge{font-size:11px;font-weight:900;padding:3px 10px;border-radius:99px;}
+  .classify-item.need .ci-badge{background:#22a05e;color:#fff;}
+  .classify-item.nice .ci-badge{background:#c9a250;color:#1e2d4d;}
+  .classify-item.impulse .ci-badge{background:#c0392b;color:#fff;}
+  .classify-item .ci-title{font-size:13px;font-weight:900;color:#1e2d4d;}
+  .classify-item p{font-size:12px;line-height:1.75;color:#4a4536;}
 
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  /* 1週間ルールフロー */
+  .week-rule{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin:14px 0;}
+  .week-rule .wr-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;}
+  .wr-step{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f7f3ea;}
+  .wr-step:last-child{border-bottom:none;}
+  .wr-step .ws-icon{font-size:18px;flex-shrink:0;width:28px;text-align:center;margin-top:1px;}
+  .wr-step .ws-body{font-size:12.5px;color:#4a4536;line-height:1.7;}
+  .wr-step .ws-body b{color:#1e2d4d;}
+  .wr-step .ws-body .sub{display:block;font-size:11px;color:#9a9282;margin-top:3px;}
+
+  /* 3つの質問 */
+  .q3-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin:14px 0;}
+  .q3-card .q3-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;}
+  .q3-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f7f3ea;font-size:12.5px;color:#4a4536;gap:8px;align-items:center;}
+  .q3-row:last-child{border-bottom:none;}
+  .q3-row .q3-q{font-weight:700;color:#1e2d4d;flex:1;line-height:1.5;}
+  .q3-row .q3-yes{color:#22a05e;font-weight:900;white-space:nowrap;font-size:12px;}
+  .q3-row .q3-no{color:#c0392b;font-weight:900;white-space:nowrap;font-size:12px;}
+
+  /* 大きな買い物フロー */
+  .big-flow{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin:14px 0;}
+  .big-flow .bf-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;}
+  .bf-step{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f7f3ea;}
+  .bf-step:last-child{border-bottom:none;}
+  .bf-step .bfs-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+  .bf-step .bfs-body{font-size:12.5px;color:#4a4536;line-height:1.7;}
+  .bf-step .bfs-body b{color:#1e2d4d;}
+  .bf-step .bfs-body .sub{display:block;font-size:11px;color:#9a9282;margin-top:3px;}
+
+  /* 浪費許容ルール */
+  .balance-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin:14px 0;}
+  .balance-head{background:#1e2d4d;padding:12px 16px;}
+  .balance-head .bh-title{font-size:13px;font-weight:900;color:#fff;}
+  .balance-head .bh-sub{font-size:11px;color:#c9a250;margin-top:3px;}
+  .balance-body{padding:14px 16px;}
+  .balance-body p{font-size:12.5px;line-height:1.85;color:#4a4536;margin-bottom:10px;}
+  .balance-example{background:#f7f3ea;border-radius:10px;padding:12px 14px;}
+  .balance-example .be-label{font-size:11px;font-weight:900;color:#a5791f;margin-bottom:6px;}
+  .balance-example .be-row{font-size:12px;color:#4a4536;padding:4px 0;border-bottom:1px solid #ede5d0;}
+  .balance-example .be-row:last-child{border-bottom:none;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
+  .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
+  .point-box{background:#eef7ee;border-left:3px solid #22a05e;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#2f4a35;}
+  .point-box .p-label{font-weight:900;color:#1a7a4a;margin-bottom:4px;display:block;}
+
+  .complete-box{background:#1e2d4d;border-radius:16px;padding:22px 20px;margin:28px 0;text-align:center;border:1px solid #c9a250;}
+  .complete-box .cb-badge{display:inline-block;font-size:11px;font-weight:900;color:#1e2d4d;background:#e9d9ad;padding:4px 14px;border-radius:99px;margin-bottom:12px;letter-spacing:.06em;}
+  .complete-box .cb-title{font-size:18px;font-weight:900;color:#fff;line-height:1.6;margin-bottom:10px;}
+  .complete-box .cb-desc{font-size:12px;color:#cdd3e0;line-height:1.75;}
+
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
+  .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=kiso">← 基礎編に戻る</a></div>
-
 <div class="hero">
-  <div class="chapter-badge">📗 基礎編 ⑧</div>
+  <div class="chapter-badge">📗 基礎編 ⑧（最終章）</div>
   <h1>買う前の判断法則</h1>
-  <p>その出費、本当に必要？一瞬で判断できる基準</p>
+  <p>「欲しい」を3分類して判断する——迷ったときのフレームを持てば<br>その場の衝動で後悔しなくなる</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ その出費、本当に必要？買う前に一瞬で判断できる「◯◯の法則」とは！？</div>
-    <p>資産形成初心者がやりがちなのが、「欲しい」という感情だけで買い物をしてしまうこと。買う前にこの判断軸を持っているかどうかで、同じ給料でも手元に残るお金が大きく変わります。ここでは、衝動買いを防ぎ、後悔しない買い物の考え方を1から解説します。</p>
+    <div class="q">❓ 「欲しい」と感じたとき、どうやって判断していますか？</div>
+    <p>「これ必要かな？」と迷って結局買って後悔した経験はありませんか？kiso-3では「浪費が発生しやすい場所・パターン」を学びました。ここでは、実際に「買う or 買わない」を決める瞬間の判断ツールを手に入れます。「欲しい」には3種類あり、それを見極める基準を持つだけで、同じ誘惑に触れても行動が変わります。</p>
   </div>
-
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">衝動買いを防ぐ判断基準（1週間ルール）</div>
+    <div class="text">① 「欲しい」を3分類する → ② 1週間ルールで衝動を冷ます → ③ 大きな買い物はフローで判断 → ④ 月の「自由費枠」を決めて我慢しすぎない</div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>買う前の判断基準は、2パターンに分かれる</div>
+  <!-- 1. 機会損失の可視化 -->
+  <div class="section-title"><span class="num">1</span>衝動買いの「本当のコスト」</div>
 
-  <div class="role-card">
-    <div class="r-title">欲しいと思ったものへの向き合い方</div>
-    <div class="r-sub">「今すぐ買うべきか」「少し待つべきか」を分ける基準です。</div>
+  <div class="info-card">
+    <div class="ic-title">1円の支出は将来の「複数円」を失っている</div>
+    <p>今使う1万円は「今日の1万円」ではありません。NISAで年利5%で運用した場合の将来価値で考えると、<b>今日の1万円 ＝ 30年後の約4.3万円</b>です。</p>
+  </div>
 
-    <div class="role-row">
-      <div class="role-pill a">1週間待つ</div>
-      <div class="role-desc">欲しいと思ったものは<b>1週間そのままにし</b>、1週間経っても欲しかったら買う。感情だけの衝動買いを防ぎます。</div>
+  <div class="impact-row">
+    <div class="impact-box">
+      <span class="ib-label">今日1万円の衝動買い<br>（年利5%・30年後）</span>
+      <span class="ib-arrow">→</span>
+      <span class="ib-val">約4.3万円の機会損失</span>
     </div>
-    <div class="role-row">
-      <div class="role-pill b">すぐ買う</div>
-      <div class="role-desc">「どうせ買うな」というものは<b>すぐ買う</b>。先延ばしにする理由がなく、確実にリターンが見込めるものが対象です。</div>
+    <div class="impact-box">
+      <span class="ib-label">毎月1万円の衝動買い<br>（年利5%・30年間）</span>
+      <span class="ib-arrow">→</span>
+      <span class="ib-val">元本360万円 → 約832万円（差額472万円）</span>
+    </div>
+    <div class="impact-box">
+      <span class="ib-label">毎月3万円の浪費<br>（年利5%・30年間）</span>
+      <span class="ib-arrow">→</span>
+      <span class="ib-val">元本1,080万円 → 約2,497万円（差額1,417万円）</span>
+    </div>
+    <div class="impact-box">
+      <span class="ib-label">月5,000円の削減だけで</span>
+      <span class="ib-arrow">→</span>
+      <span class="ib-val">30年で約416万円（元本180万円の2.3倍）</span>
     </div>
   </div>
 
-  <div class="story-box">
-    <span class="s-label">「すぐ買う」の実例</span>
-    フリーランスで発信するならノートパソコンが欲しいとなり、16万円くらいして1週間寝かせようか迷った。しかし、自分の性格上、家で作業すると全く集中できないため、お金を払って外で作業することが大事だと分かっていた。結局買うし、それ以上に作業時間を増やせるという確実なリターンがあると確信したから、すぐに買った。
+  <div class="warn-box">
+    <span class="w-label">💡 「たった5,000円」が30年で数百万円に変わる</span>
+    月5,000円のサブスク解約・外食1回減・コンビニをやめる——これだけで30年後に約416万円の差が生まれます。節約は「我慢」ではなく「未来の自分への投資」です。
   </div>
 
-  <div class="divider-note">1週間待っても欲しいか／確実なリターンがあるか</div>
+  <!-- 2. 欲しいの3分類 -->
+  <div class="section-title"><span class="num">2</span>「欲しい」の正体を3分類する</div>
 
-  <div class="key-line">
-    その買い物は<br>
-    <span class="hl">感情か、確実なリターンか</span>
+  <div class="info-card">
+    <div class="ic-title">「欲しい」には3種類ある</div>
+    <p>すべての「欲しい」が同じではありません。まず自分の「欲しい」がどのタイプかを見極めることが判断の第一歩です。</p>
   </div>
 
-  <div class="next-box">
-    <b>次に進むには：</b> 中古で考える・ネットと実店舗の比較・価格トラッキングなど、買い方そのもののノウハウは実践編④「生活の質を変えずに増やす方法」で扱います。
+  <div class="classify-row">
+    <div class="classify-item need">
+      <div class="ci-head">
+        <span class="ci-badge">✅ 必要な支出</span>
+        <span class="ci-title">本当に必要なもの</span>
+      </div>
+      <p>生活・仕事・健康に直結する支出。なければ困るもの。<br>例：食費・日用品・仕事道具・必要な服・医療費</p>
+    </div>
+    <div class="classify-item nice">
+      <div class="ci-head">
+        <span class="ci-badge">⚠️ 適正な浪費</span>
+        <span class="ci-title">生活の質を上げるもの</span>
+      </div>
+      <p>なくても困らないが、あると豊かになるもの。「月の自由費枠」内に収まれば買ってOK。<br>例：趣味・外食・旅行・ファッション（予算内）</p>
+    </div>
+    <div class="classify-item impulse">
+      <div class="ci-head">
+        <span class="ci-badge">🚨 衝動買い</span>
+        <span class="ci-title">広告・感情に煽られたもの</span>
+      </div>
+      <p>「今すぐ欲しい！」という感情がピークのとき。1週間後に同じ熱量で欲しいと思えなければ衝動買い。<br>例：セールで「お得だから」買ったもの・SNS広告を見て即購入したもの</p>
+    </div>
   </div>
 
+  <!-- 3. 1週間ルール -->
+  <div class="section-title"><span class="num">3</span>1週間ルールの使い方</div>
+
+  <div class="week-rule">
+    <div class="wr-title">📅 「欲しい」と思ったら1週間待つ</div>
+    <div class="wr-step">
+      <span class="ws-icon">💭</span>
+      <div class="ws-body"><b>「欲しい！」と思った瞬間</b><span class="sub">即購入しない。メモアプリに「商品名・価格・気づいた日」を書き留めておく</span></div>
+    </div>
+    <div class="wr-step">
+      <span class="ws-icon">📱</span>
+      <div class="ws-body"><b>購入ページから離れる</b><span class="sub">カートに入れたままにしない。ページを閉じる。SNS広告はスキップする</span></div>
+    </div>
+    <div class="wr-step">
+      <span class="ws-icon">📆</span>
+      <div class="ws-body"><b>1週間後にメモを見返す</b><span class="sub">「あ、まだ欲しいな」と思えば次のステップへ。「あんまり必要ないかも」ならそのまま買わない</span></div>
+    </div>
+    <div class="wr-step">
+      <span class="ws-icon">✅</span>
+      <div class="ws-body"><b>1週間後もまだ欲しければ「3つの質問」へ</b><span class="sub">時間が経っても欲しいなら、本当に必要なものの可能性が高い</span></div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="ic-title">なぜSNS広告で「今すぐ欲しい」と感じるのか</div>
+    <p>InstagramなどのSNS広告はあなたの行動履歴・検索履歴を分析して「欲しくなりそうなもの」を絶妙なタイミングで表示します。広告を見た直後は感情がピークになるよう設計されています。<br><br>1週間後に自分で検索し直しても「そんなに欲しくなかった」と感じるなら、それは広告が作り出した感情でした。</p>
+  </div>
+
+  <!-- 4. 3つの質問 -->
+  <div class="section-title"><span class="num">4</span>買う前の「3つの質問」</div>
+  <div class="q3-card">
+    <div class="q3-title">🧠 1週間後もまだ欲しければ、この3問を確認する</div>
+    <div class="q3-row">
+      <span class="q3-q">① なくて本当に困っているか？</span>
+      <span class="q3-yes">YES → 次へ</span>
+      <span class="q3-no">NO → 本当に必要か再考</span>
+    </div>
+    <div class="q3-row">
+      <span class="q3-q">② 月の自由費枠に収まるか？</span>
+      <span class="q3-yes">YES → 次へ</span>
+      <span class="q3-no">NO → 予算調整 or 代替品</span>
+    </div>
+    <div class="q3-row">
+      <span class="q3-q">③ 1年後も使い続けているか？</span>
+      <span class="q3-yes">YES → 買ってOK</span>
+      <span class="q3-no">NO → もう少し待つ or 断念</span>
+    </div>
+  </div>
+
+  <!-- 5. 大きな買い物 -->
+  <div class="section-title"><span class="num">5</span>大きな買い物（3万円以上）の判断フロー</div>
+  <div class="big-flow">
+    <div class="bf-title">📋 高額品を検討するときの手順</div>
+    <div class="bf-step">
+      <span class="bfs-num">1</span>
+      <div class="bfs-body"><b>「本当に必要か」を書き出す</b><span class="sub">なぜ欲しいか・何に使うか・なくて何が困るかを紙かメモに書く。頭の中だけで考えると感情が勝る</span></div>
+    </div>
+    <div class="bf-step">
+      <span class="bfs-num">2</span>
+      <div class="bfs-body"><b>代替品・中古品を先に調べる</b><span class="sub">新品より安く手に入る方法がないか確認。メルカリ・Yahoo!オークションで半額以下になることも</span></div>
+    </div>
+    <div class="bf-step">
+      <span class="bfs-num">3</span>
+      <div class="bfs-body"><b>防衛資金・積立を圧迫しないか確認する</b><span class="sub">この支出で「今月の積立ができなくなる」なら待つ。積立を犠牲にする支出は本末転倒</span></div>
+    </div>
+    <div class="bf-step">
+      <span class="bfs-num">4</span>
+      <div class="bfs-body"><b>「10年後の自分」に説明できるか問う</b><span class="sub">10年後の自分に「あのとき〇〇を買って良かった」と言えるかどうかで判断する</span></div>
+    </div>
+  </div>
+
+  <!-- 6. バランス論 -->
+  <div class="section-title"><span class="num">6</span>「月の自由費枠」を決めて我慢しすぎない</div>
+  <div class="balance-card">
+    <div class="balance-head">
+      <div class="bh-title">我慢しすぎは長続きしない。「枠の中で自由に使う」が正解</div>
+      <div class="bh-sub">節約は「ゼロにする」のではなく「予算を決めて楽しむ」こと</div>
+    </div>
+    <div class="balance-body">
+      <p>浪費を完全にゼロにしようとすると、ストレスがたまって反動で大きな支出が起きます。毎月「この金額以内なら何でも使っていい」という枠を決めると、罪悪感なく使えて、枠を超えないように自然と管理できます。</p>
+      <div class="balance-example">
+        <div class="be-label">💡 月の自由費枠の設定例（手取り25万円の場合）</div>
+        <div class="be-row">🏠 生活費（家賃・光熱費・食費）：約15万円（60%）</div>
+        <div class="be-row">📈 NISA積立：月2〜3万円（先取り）</div>
+        <div class="be-row">🛡️ 防衛資金積立：月1〜2万円（先取り）</div>
+        <div class="be-row">🎉 自由費枠：月2〜3万円（このなかで好きに使う）</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="point-box">
+    <span class="p-label">✅ 「自由費枠内で使い切る」という発想が大事</span>
+    自由費枠を使い切ってもOK。ただし「枠を超えて使わない」ルールを守るだけで、積立は守られます。欲しいものが枠を超えるなら「翌月に持ち越し」か「代替品を探す」。
+  </div>
+
+  <!-- 基礎編完了 -->
+  <div class="complete-box">
+    <div class="cb-badge">🎉 基礎編 完了</div>
+    <div class="cb-title">基礎編①〜⑧、お疲れ様でした</div>
+    <div class="cb-desc">「お金を守る力・増やす力・稼ぐ力」「資産形成の土台」「継続力・修正力・サポート」「自己分析」「買う前の判断法則」——ここまで学んだことが、実践編での行動をすべて支えます。</div>
+  </div>
+
+  <div class="divider-note">「1週間ルール」だけで年10万円以上の浪費を防いだ人が多い</div>
+  <div class="key-line">「欲しい」と思ったら<br><span class="hl">まず1週間待つ。それだけでいい</span></div>
+  <div class="next-box"><b>次に進むには：</b> 実践編①「増える家計の極意」へ。基礎編で学んだ考え方をもとに、実際のお金の動かし方・口座設計・積立設定を具体的に設計します。</div>
 </div>
 
 <a href="index.html?open=kiso" class="nav-btn">👆 基礎編に戻る</a>
-
 </body>
 </html>

@@ -7,189 +7,237 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
-
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
-  .flow-box{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:16px 0;
-  }
-  .flow-step{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#3c3828;padding:6px 0;}
-  .flow-step .fn{color:#1e2d4d;font-weight:900;flex-shrink:0;}
-  .flow-arrow{text-align:center;color:#c9a250;font-size:14px;padding:2px 0;}
-
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
-
-  .power-card{
-    background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;
-    padding:16px;margin-bottom:10px;
-  }
-  .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
-  .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
-
-  .compare-row{display:flex;gap:8px;margin:8px 0;}
-  .compare-item{
-    flex:1;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;
-  }
+  /* PCBAフロー図 */
+  .pcba-flow{display:flex;flex-direction:column;gap:0;margin:14px 0;}
+  .pcba-step{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:14px 16px;box-shadow:0 2px 8px rgba(30,45,77,.05);}
+  .pcba-step-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .pcba-letter{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:#1e2d4d;border:2px solid #c9a250;color:#e9d9ad;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+  .pcba-step-name{font-size:14px;font-weight:900;color:#1e2d4d;}
+  .pcba-step-name small{font-size:11px;font-weight:400;color:#9a9282;margin-left:4px;}
+  .pcba-step p{font-size:12.5px;line-height:1.85;color:#4a4536;}
+  .pcba-arrow{text-align:center;padding:6px 0;color:#c9a250;font-size:16px;}
+  .compare-row{display:flex;gap:8px;margin:10px 0;}
+  .compare-item{flex:1;border-radius:10px;padding:11px 12px;font-size:12px;line-height:1.65;}
   .compare-item.bad{background:#fbe9e9;color:#8a3a35;}
   .compare-item.good{background:#eef7ee;color:#2f6b3a;}
-  .compare-item .ci-mark{font-weight:900;margin-right:4px;}
+  .compare-item .ci-label{font-size:11px;font-weight:900;display:block;margin-bottom:5px;}
 
-  .warn-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
-  }
+  /* 実践ケース */
+  .case-card{background:#fff;border:1px solid #e3d4ad;border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 16px rgba(30,45,77,.07);}
+  .case-head{background:#1e2d4d;padding:12px 16px;}
+  .case-head .ch-label{font-size:11px;font-weight:900;color:#c9a250;margin-bottom:3px;}
+  .case-head .ch-title{font-size:14px;font-weight:900;color:#fff;}
+  .case-body{padding:0;}
+  .case-row{padding:11px 16px;border-bottom:1px solid #f0e9d6;display:flex;align-items:flex-start;gap:10px;}
+  .case-row:last-child{border-bottom:none;}
+  .case-tag{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1.5px solid #c9a250;background:#1e2d4d;color:#e9d9ad;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+  .case-content{font-size:12.5px;line-height:1.75;color:#4a4536;}
+  .case-content b{color:#1e2d4d;display:block;margin-bottom:2px;}
+
+  /* 自分のPCBAシート */
+  .pcba-sheet{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 4px 16px rgba(30,45,77,.08);}
+  .ps-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:4px;}
+  .ps-sub{font-size:11px;color:#9a9282;margin-bottom:14px;}
+  .ps-row{margin-bottom:12px;}
+  .ps-row-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .ps-letter{width:26px;height:26px;border-radius:50%;background:#1e2d4d;border:1.5px solid #c9a250;color:#e9d9ad;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .ps-label{font-size:12.5px;font-weight:700;color:#1e2d4d;}
+  .ps-label small{font-size:11px;font-weight:400;color:#9a9282;margin-left:4px;}
+  .ps-input{width:100%;border:none;border-bottom:1.5px solid #c9a250;background:transparent;font-size:13px;color:#1e2d4d;font-family:'Hiragino Sans',sans-serif;padding:5px 4px;outline:none;line-height:1.6;}
+  .ps-input::placeholder{color:#c9b88a;font-size:12px;}
+  .ps-input:focus{border-bottom-color:#a5791f;}
+  .ps-clear-btn{display:block;width:100%;padding:11px;border-radius:10px;border:1px solid #e3d4ad;background:#f7f3ea;color:#9a9282;font-size:12.5px;font-weight:700;cursor:pointer;margin-top:14px;text-align:center;}
+  .ps-clear-btn:active{background:#f0e9d6;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
-
-  .story-box{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:16px 0;
-    font-size:12.5px;line-height:1.9;color:#4a4536;
-  }
-  .story-box .s-label{font-weight:900;color:#1e2d4d;margin-bottom:8px;display:block;font-size:13px;}
-
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
-
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .point-box{background:#eef7ee;border-left:3px solid #22a05e;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#2f4a35;}
+  .point-box .p-label{font-weight:900;color:#1a7a4a;margin-bottom:4px;display:block;}
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
+  .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=jissen">← 実践編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📘 実践編 ⑤</div>
   <h1>PCBAサイクル</h1>
-  <p>どんな初心者でも無駄遣いを減らせる実践フレーム</p>
+  <p>どんな初心者でも浪費を減らせる実践フレーム<br>「浪費してしまった」をその場で次の改善に変える</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ どんな知識ゼロの初心者でも無駄遣いを減らせる秘密の手法「PCBAサイクル」の実践方法を解説！</div>
-    <p>どんな資産形成初心者でも驚くほどの効果を発揮する「PCBAサイクル」。事例を交えて書き出すことで、場面ごとに無意識に浪費していたものが確実に減っていきます。もし浪費してしまっても「次はこうして浪費しないようにする」とその場で改善することができるようになります。これをマスターすれば、資産形成に限らず人生単位で好転すること間違いなしです！</p>
+    <div class="q">💡 「気をつけよう」では浪費は減らない——理由と代替策</div>
+    <p>「今月こそ節約する」と決意しても、疲れた夜のコンビニや、セールでの衝動買いで崩れてしまう。意志力頼みの改善は永続しません。<br><br>PCBAサイクルは浪費を「感情論」で反省するのではなく、<b>原因を1つ特定して次の行動を決める</b>実践フレームです。浪費してしまったときこそ使います。</p>
   </div>
-
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">浪費の改善をその場で回す実践フレーム（Problem → Cause → Basis → Action）</div>
+    <div class="text">P（問題を数字で出す）→ C（原因を1つ選ぶ）→ B（選んだ根拠を挙げる）→ A（改善策を実行）。浪費した直後にその場で回す。</div>
   </div>
 
-  <div class="flow-box">
-    <div class="flow-step"><span class="fn">P</span> Problem（問題点）</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">C</span> Cause（原因）</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">B</span> Basis（根拠）</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">A</span> Action（改善策）</div>
+  <!-- PCBA4ステップ -->
+  <div class="section-title"><span class="num">1</span>PCBAの4ステップ</div>
+  <div class="pcba-flow">
+    <div class="pcba-step">
+      <div class="pcba-step-head">
+        <span class="pcba-letter">P</span>
+        <span class="pcba-step-name">Problem <small>問題を数字で出す</small></span>
+      </div>
+      <p>「浪費してしまった気がする」ではなく「今月コンビニで6,500円使った」のように<b>数字で出す</b>のが鉄則。感覚・感情・抽象は禁止。まず数字で問題を認識することが出発点です。</p>
+      <div class="compare-row">
+        <div class="compare-item bad"><span class="ci-label">❌ NG</span>「なんか使いすぎた気がする」→ 曖昧なまま終わる</div>
+        <div class="compare-item good"><span class="ci-label">✅ OK</span>「今月コンビニで6,500円。先月より3,000円多い」→ 数字で出す</div>
+      </div>
+    </div>
+    <div class="pcba-arrow">↓</div>
+    <div class="pcba-step">
+      <div class="pcba-step-head">
+        <span class="pcba-letter">C</span>
+        <span class="pcba-step-name">Cause <small>原因を1つだけ選ぶ</small></span>
+      </div>
+      <p>原因は10個も20個もあります。しかしPCBAは<b>1個ずつ</b>回します。複数同時に変えると「何が効いたか」が分からなくなるからです。最も可能性が高い原因を1つだけ選びます。</p>
+      <div class="compare-row">
+        <div class="compare-item bad"><span class="ci-label">❌ NG</span>「残業・ストレス・疲れ・習慣・意志力がない」→ 多すぎて何も変えられない</div>
+        <div class="compare-item good"><span class="ci-label">✅ OK</span>「残業が多い週に限ってコンビニ立ち寄りが増えている」→ 1つに絞る</div>
+      </div>
+    </div>
+    <div class="pcba-arrow">↓</div>
+    <div class="pcba-step">
+      <div class="pcba-step-head">
+        <span class="pcba-letter">B</span>
+        <span class="pcba-step-name">Basis <small>その原因を選んだ根拠を挙げる</small></span>
+      </div>
+      <p>「なんとなくこれが原因かも」では根拠がなく、改善策も曖昧になります。<b>「なぜその原因を選んだのか」の根拠を具体的に挙げる</b>ことで、改善策の確度が上がります。</p>
+      <div class="compare-row">
+        <div class="compare-item bad"><span class="ci-label">❌ NG</span>「なんとなく疲れているから浪費した気がする」→ 感覚論</div>
+        <div class="compare-item good"><span class="ci-label">✅ OK</span>「家計簿を見ると残業がある週は必ずコンビニ支出が増えていた（過去3ヶ月で一致）」→ データで根拠</div>
+      </div>
+    </div>
+    <div class="pcba-arrow">↓</div>
+    <div class="pcba-step">
+      <div class="pcba-step-head">
+        <span class="pcba-letter">A</span>
+        <span class="pcba-step-name">Action <small>改善策を具体的に実行する</small></span>
+      </div>
+      <p>原因が1つに絞られていれば、改善策はシンプルに決まります。<b>「次の週までに何をするか」を1つだけ決めて実行する</b>のがポイント。うまくいかなければまたPCBAを回します。</p>
+      <div class="compare-row">
+        <div class="compare-item bad"><span class="ci-label">❌ NG</span>「コンビニに行かないようにする」→ 曖昧で実行できない</div>
+        <div class="compare-item good"><span class="ci-label">✅ OK</span>「残業がある日は前日に冷凍食品をストックする。コンビニルートを避けて帰宅する」→ 具体的で実行できる</div>
+      </div>
+    </div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>P｜Problem（問題点）は数字で出す</div>
+  <!-- 実践ケース3つ -->
+  <div class="section-title"><span class="num">2</span>実践ケース（3パターン）</div>
 
-  <div class="power-card">
-    <div class="p-desc">感覚・感情・抽象は禁止。「今浪費してしまったな」とまず認知すること。そこから「今月、無駄な出費が◯円あった」というように、数字で問題点を出します。</div>
+  <div class="case-card">
+    <div class="case-head">
+      <div class="ch-label">ケース①</div>
+      <div class="ch-title">コンビニ・外食費が毎月オーバーする</div>
+    </div>
+    <div class="case-body">
+      <div class="case-row"><span class="case-tag">P</span><div class="case-content"><b>問題（数字）</b>今月の外食・コンビニで合計22,000円。予算15,000円より7,000円オーバー。</div></div>
+      <div class="case-row"><span class="case-tag">C</span><div class="case-content"><b>原因（1つ）</b>帰宅ルートにコンビニがあり、仕事帰りに毎回立ち寄っている。</div></div>
+      <div class="case-row"><span class="case-tag">B</span><div class="case-content"><b>根拠</b>家計簿アプリで確認すると、平日の22〜23時にコンビニ支出が集中していた。週末の外食は予算内だった。</div></div>
+      <div class="case-row"><span class="case-tag">A</span><div class="case-content"><b>改善策</b>帰宅ルートをコンビニのない道に変更する。冷凍食品を週末にまとめ買いして帰宅後すぐ食べられる状態にする。</div></div>
+    </div>
   </div>
 
-  <div class="compare-row">
-    <div class="compare-item bad"><span class="ci-mark">❌</span>浪費しちゃう気がする</div>
-    <div class="compare-item good"><span class="ci-mark">✅</span>今月コンビニで5,000円使った</div>
+  <div class="case-card">
+    <div class="case-head">
+      <div class="ch-label">ケース②</div>
+      <div class="ch-title">セールで衝動買いしてしまった</div>
+    </div>
+    <div class="case-body">
+      <div class="case-row"><span class="case-tag">P</span><div class="case-content"><b>問題（数字）</b>楽天セールで予定外の買い物を18,000円してしまった（予算0円だったのに）。</div></div>
+      <div class="case-row"><span class="case-tag">C</span><div class="case-content"><b>原因（1つ）</b>「セール終了まであと○時間」の表示を見て「今買わないと損」と焦って決断した。</div></div>
+      <div class="case-row"><span class="case-tag">B</span><div class="case-content"><b>根拠</b>購入した商品を見返すと「セールだから買った」が動機で、実際に使っていないものが2点ある。セールでない時期には欲しいと思っていなかった。</div></div>
+      <div class="case-row"><span class="case-tag">A</span><div class="case-content"><b>改善策</b>「1週間ルール」を導入する。欲しいものはメモして1週間後に再確認。セール終了後も欲しければ次回セールで買う。セール中は通知をオフにする。</div></div>
+    </div>
   </div>
 
-  <div class="section-title"><span class="num">2</span>C｜Cause（原因）は1つだけ選ぶ</div>
-
-  <div class="power-card">
-    <div class="p-desc">原因は10個も20個もあります。でもPCBAは1個ずつ回します。複数同時に変えると何が効いたか分からなくなるからです。選ぶ基準は「根拠が最も強いもの」。原因を選んだら、何が一番問題そうなところかを挙げます。</div>
+  <div class="case-card">
+    <div class="case-head">
+      <div class="ch-label">ケース③</div>
+      <div class="ch-title">月末になるといつも残高ゼロになる</div>
+    </div>
+    <div class="case-body">
+      <div class="case-row"><span class="case-tag">P</span><div class="case-content"><b>問題（数字）</b>毎月25日頃に残高が1万円を切る。月に1〜2回「口座を見て不安になる」が続いている。</div></div>
+      <div class="case-row"><span class="case-tag">C</span><div class="case-content"><b>原因（1つ）</b>月初の生活費の目安を把握していないまま使っており、月の後半で気づいたときには使いすぎている。</div></div>
+      <div class="case-row"><span class="case-tag">B</span><div class="case-content"><b>根拠</b>家計簿を振り返ると、月の前半（1〜15日）で月の予算の70%以上を使っていた。月後半は意識するが間に合わない。</div></div>
+      <div class="case-row"><span class="case-tag">A</span><div class="case-content"><b>改善策</b>月の生活費（15万円）を2週間で分ける（前半7.5万・後半7.5万）。生活費口座に入れておく金額を2等分にして、後半分は15日まで別口座に置く。</div></div>
+    </div>
   </div>
 
-  <div class="section-title"><span class="num">3</span>B｜Basis（根拠）はなぜその原因を選んだか</div>
-
-  <div class="power-card">
-    <div class="p-desc">「なぜその原因を選んだのか」の根拠を挙げます。根拠がないと「なんとなくこれが原因かも」という感覚論になってしまいます。根拠があるから「これを直せば浪費が減る」と確信を持って動けます。</div>
+  <!-- 自分のPCBAシート -->
+  <div class="section-title"><span class="num">3</span>自分のPCBAを書いてみる</div>
+  <div class="pcba-sheet">
+    <div class="ps-title">📝 今感じている「浪費の問題」をPCBAで整理する</div>
+    <div class="ps-sub">入力した内容はこのデバイスにのみ保存されます</div>
+    <div class="ps-row">
+      <div class="ps-row-head"><span class="ps-letter">P</span><span class="ps-label">Problem <small>問題（数字で書く）</small></span></div>
+      <input class="ps-input" type="text" id="inp-p" placeholder="例：今月コンビニで6,500円。先月より3,000円多い">
+    </div>
+    <div class="ps-row">
+      <div class="ps-row-head"><span class="ps-letter">C</span><span class="ps-label">Cause <small>原因（1つだけ選ぶ）</small></span></div>
+      <input class="ps-input" type="text" id="inp-c" placeholder="例：残業が多い週に限ってコンビニ立ち寄りが増えている">
+    </div>
+    <div class="ps-row">
+      <div class="ps-row-head"><span class="ps-letter">B</span><span class="ps-label">Basis <small>根拠（なぜその原因を選んだか）</small></span></div>
+      <input class="ps-input" type="text" id="inp-b" placeholder="例：家計簿で残業週のコンビニ支出が必ず増えていた">
+    </div>
+    <div class="ps-row">
+      <div class="ps-row-head"><span class="ps-letter">A</span><span class="ps-label">Action <small>改善策（次の1週間でやること）</small></span></div>
+      <input class="ps-input" type="text" id="inp-a" placeholder="例：前日に冷凍食品をストック、帰宅ルートを変更">
+    </div>
+    <button class="ps-clear-btn" onclick="clearSheet()">🗑️ 入力をクリア</button>
   </div>
 
-  <div class="section-title"><span class="num">4</span>A｜Action（改善策）を実際に実行する</div>
-
-  <div class="power-card">
-    <div class="p-desc">原因が具体的に出ていれば、改善策はシンプルに決まります。実際に実行してみて、うまくいかなければまた改善する。これを繰り返していきます。</div>
+  <div class="point-box">
+    <span class="p-label">✅ PCBAを続けると何が変わるか</span>
+    最初は「浪費してしまった後」に使うフレームですが、繰り返すうちに「これは衝動買いになるな」という<b>事前の気づき</b>が生まれます。浪費を事後修正から事前防止に変えるのが、PCBAを継続することで得られる最大の変化です。
   </div>
 
   <div class="warn-box">
-    <span class="w-label">💡 その場で改善サイクルを回す</span>
-    浪費してしまっても「次はこうして浪費しないようにする」とその場で改善することができれば、資産形成に限らず人生単位で好転していきます。
+    <span class="w-label">💡 PCBAは「責める」ためのツールではない</span>
+    浪費してしまっても自分を責める必要はありません。PCBAは「次のアクションを決めるための思考ツール」です。うまくいかなければまた回す。その繰り返しで改善されていきます。
   </div>
 
-  <div class="divider-note">認知する → 原因を1つ選ぶ → 根拠を挙げる → 実行する → 改善する</div>
-
-  <div class="key-line">
-    浪費してしまったら<br>
-    <span class="hl">その場でPCBAを回す</span>
-  </div>
-
-  <div class="next-box">
-    <b>次に進むには：</b> いよいよお金を「増やす」側へ。実践編⑥「投資の基礎基本（NISAの仕組み）」に進みます。
-  </div>
-
+  <div class="divider-note">浪費してしまったら → その場でPCBAを回す → 1つだけ改善する</div>
+  <div class="key-line">浪費してしまったら<br><span class="hl">「その場でPCBAを回す」だけでいい</span></div>
+  <div class="next-box"><b>次に進むには：</b> いよいよお金を「増やす」側へ。実践編⑥「投資の基礎基本（NISAの仕組み）」に進みます。家計を整えた後は、積み立て投資で複利を味方につける段階です。</div>
 </div>
 
 <a href="index.html?open=jissen" class="nav-btn">👆 実践編に戻る</a>
 
+<script>
+  function clearSheet(){
+    ['inp-p','inp-c','inp-b','inp-a'].forEach(id=>{
+      document.getElementById(id).value='';
+    });
+  }
+</script>
 </body>
 </html>

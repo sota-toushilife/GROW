@@ -7,142 +7,348 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
-
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .merit-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin-bottom:12px;}
+  .merit-head{background:#1e2d4d;padding:11px 14px;}
+  .merit-head .mh-title{font-size:13.5px;font-weight:900;color:#fff;}
+  .merit-head .mh-sub{font-size:11px;color:#c9a250;margin-top:2px;}
+  .merit-body{padding:14px;}
+  .merit-row{padding:10px 0;border-bottom:1px solid #f0e9d6;display:flex;align-items:flex-start;gap:10px;}
+  .merit-row:last-child{border-bottom:none;}
+  .merit-num{width:22px;height:22px;border-radius:50%;background:#c9a250;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+  .merit-text{font-size:12.5px;color:#4a4536;line-height:1.75;}
+  .merit-text b{color:#1e2d4d;}
+  .merit-text .highlight{display:inline-block;background:#fbf3e3;color:#a5791f;font-weight:700;font-size:12px;padding:1px 8px;border-radius:6px;margin-top:4px;}
 
-  .flow-box{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:16px 0;
-  }
-  .flow-step{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#3c3828;padding:6px 0;}
-  .flow-step .fn{color:#1e2d4d;font-weight:900;flex-shrink:0;}
-  .flow-arrow{text-align:center;color:#c9a250;font-size:14px;padding:2px 0;}
+  /* 手数料比較 */
+  .fee-compare{display:flex;gap:8px;margin:12px 0;}
+  .fee-box{flex:1;border-radius:12px;padding:14px 10px;text-align:center;border:1px solid;}
+  .fee-box.bad{background:#fbe9e9;border-color:#f0b8b8;}
+  .fee-box.good{background:#edf7ed;border-color:#a8d8a8;}
+  .fee-box .fb-label{font-size:11px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
+  .fee-box .fb-fee{font-size:18px;font-weight:900;color:#1e2d4d;margin-bottom:4px;}
+  .fee-box .fb-30y{font-size:12px;font-weight:700;margin-bottom:4px;}
+  .fee-box.bad .fb-30y{color:#c0392b;}
+  .fee-box.good .fb-30y{color:#27ae60;}
+  .fee-box .fb-desc{font-size:10.5px;color:#5c5748;line-height:1.5;}
 
-  .tokuten-link-card{
-    background:#1e2d4d;border-radius:14px;padding:18px;margin:18px 0;color:#fff;
-    box-shadow:0 4px 16px rgba(30,45,77,.2);border:1px solid #c9a250;
-  }
-  .tokuten-link-card .t-label{font-size:11px;color:#c9a250;font-weight:900;letter-spacing:.06em;margin-bottom:6px;}
-  .tokuten-link-card .t-text{font-size:13px;line-height:1.85;}
+  /* 銘柄比較 */
+  .fund-compare{display:flex;gap:8px;margin:12px 0;}
+  .fund-card{flex:1;border-radius:14px;padding:14px 12px;border:1.5px solid;}
+  .fund-card.orukan{border-color:#90c7f0;background:#e8f4fd;}
+  .fund-card.sp{border-color:#f0c890;background:#fdf4e8;}
+  .fund-card .fc-name{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:5px;line-height:1.4;}
+  .fc-row{font-size:11.5px;color:#5c5748;padding:3px 0;display:flex;gap:4px;}
+  .fc-row::before{content:"▸";color:#c9a250;}
 
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
+  /* フロー */
+  .flow-box{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:12px 0;}
+  .flow-box .fb-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:12px;}
+  .flow-step{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f0e9d6;}
+  .flow-step:last-child{border-bottom:none;}
+  .flow-step .fs-num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+  .flow-step .fs-body{flex:1;}
+  .flow-step .fs-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:3px;}
+  .flow-step .fs-desc{font-size:12px;color:#5c5748;line-height:1.65;}
+  .flow-step .fs-tip{margin-top:6px;background:#fbf3e3;border-radius:7px;padding:7px 10px;font-size:11.5px;color:#a5791f;line-height:1.6;}
 
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  /* 積立シミュレーター */
+  .sim-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 4px 16px rgba(30,45,77,.08);}
+  .sim-card .sc-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:3px;}
+  .sim-card .sc-sub{font-size:11px;color:#9a9282;margin-bottom:14px;}
+  .sim-input-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f7f3ea;margin-bottom:14px;}
+  .sim-label{font-size:12.5px;font-weight:700;color:#1e2d4d;flex:1;}
+  .sim-num{width:100px;border:none;border-bottom:1.5px solid #c9a250;background:transparent;font-size:14px;font-weight:900;color:#1e2d4d;font-family:'Hiragino Sans',sans-serif;text-align:right;padding:3px 4px;outline:none;-moz-appearance:textfield;}
+  .sim-num::-webkit-inner-spin-button,.sim-num::-webkit-outer-spin-button{-webkit-appearance:none;}
+  .sim-num::placeholder{color:#c9b88a;font-size:12px;font-weight:400;}
+  .sim-results{display:flex;gap:8px;margin-bottom:10px;}
+  .sim-result-box{flex:1;border-radius:12px;padding:12px 8px;text-align:center;border:1px solid #e3d4ad;background:#f7f3ea;}
+  .sim-result-box .srb-year{font-size:11px;color:#9a9282;margin-bottom:4px;}
+  .sim-result-box .srb-val{font-size:16px;font-weight:900;color:#1e2d4d;}
+  .sim-result-box .srb-unit{font-size:11px;color:#9a9282;}
+  .sim-result-box.gold{background:#fffcf4;border-color:#c9a250;}
+  .sim-result-box.gold .srb-val{color:#a5791f;}
+  .sim-detail{background:#f0f2f8;border-radius:8px;padding:10px 12px;font-size:11.5px;color:#4a4536;line-height:1.7;}
+  .sim-detail span{color:#1e2d4d;font-weight:700;}
+
+  /* チェックリスト */
+  .wc-list{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin:12px 0;}
+  .wc-head{background:#1e2d4d;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;}
+  .wc-head-title{font-size:13px;font-weight:900;color:#fff;}
+  .wc-head-sub{font-size:11px;color:#c9a250;}
+  .prog-wrap{background:#f7f3ea;padding:10px 14px;border-bottom:1px solid #e3d4ad;display:flex;align-items:center;gap:8px;}
+  .prog-bar{flex:1;height:7px;background:#e3d4ad;border-radius:4px;overflow:hidden;}
+  .prog-fill{height:100%;background:linear-gradient(90deg,#c9a250,#e9d9ad);border-radius:4px;transition:width .3s;}
+  .prog-txt{font-size:11.5px;font-weight:700;color:#a5791f;min-width:36px;text-align:right;}
+  .wc-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-bottom:1px solid #f7f3ea;cursor:pointer;transition:background .15s;user-select:none;}
+  .wc-item:last-child{border-bottom:none;}
+  .wc-item:active{background:#f7f3ea;}
+  .wc-circle{width:22px;height:22px;border-radius:50%;border:2px solid #c9a250;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .2s;}
+  .wc-item.checked .wc-circle{background:#22c55e;border-color:#22c55e;}
+  .wc-circle-check{font-size:13px;color:transparent;}
+  .wc-item.checked .wc-circle-check{color:#fff;}
+  .wc-text{font-size:12.5px;color:#4a4536;line-height:1.65;transition:all .2s;}
+  .wc-item.checked .wc-text{color:#9a9282;text-decoration:line-through;}
+  .wc-done{display:none;background:#edf7ed;border:1px solid #a8d8a8;border-radius:10px;padding:12px 14px;margin:10px 14px 14px;text-align:center;font-size:12.5px;color:#27ae60;font-weight:700;}
+  .wc-done.show{display:block;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
+  .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
+  .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=jissen">← 実践編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📘 実践編 ⑦</div>
   <h1>増やすの核心（NISA口座開設〜積立）</h1>
-  <p>政府公認のリスクの少ない方法で資産額を増やす</p>
+  <p>どこで口座を開いて・何を買って・どう設定するか<br>実務手順をそのまま解説</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ お金が貯めれるようになったら次は何をすればいいの？これが「増やす」の核心部分！</div>
-    <p>次はあなたが基礎編で生み出したお金を増やすため、NISA口座の開設から積立設定まで、1から丁寧に解説します。政府公認のリスクの少ない方法で資産額を爆増させます！</p>
+    <div class="q">💡 貯める仕組みが整ったら、次は「増やす」。口座開設さえ完了すれば、あとはほったらかし。</div>
+    <p>NISA口座を開設して積立設定を完了させてしまえば、毎月自動でお金が投資に回り続けます。「どこで開くか・何を買うか・どう設定するか」の3つだけ決めれば完了です。</p>
   </div>
-
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">NISA口座開設〜積立設定の実務手順</div>
+    <div class="text">楽天証券でNISA口座を開設 → オルカン or S&P500を選ぶ → 毎月の積立設定を完了させる → ほったらかし</div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>実務の流れ</div>
+  <!-- 楽天証券の理由 -->
+  <div class="section-title"><span class="num">1</span>証券会社は楽天証券を選ぶ理由（具体的な数字で）</div>
+  <div class="merit-card">
+    <div class="merit-head">
+      <div class="mh-title">🏦 楽天証券がおすすめな4つの理由</div>
+      <div class="mh-sub">SBI証券も優良だが、楽天経済圏を活用するなら楽天証券が最効率</div>
+    </div>
+    <div class="merit-body">
+      <div class="merit-row">
+        <div class="merit-num">1</div>
+        <div class="merit-text">
+          <b>楽天カード積立でポイントが付く（年間最大6,000ポイント）</b><br>
+          月5万円の積立を楽天カード払いにすると月0.5〜1%のポイントが付く。年間で最大6,000ポイント（=6,000円相当）が追加でもらえる。これだけで利回りが年0.5%底上げされる。
+          <span class="highlight">📌 年6,000ポイント相当を積立ついでに獲得</span>
+        </div>
+      </div>
+      <div class="merit-row">
+        <div class="merit-num">2</div>
+        <div class="merit-text">
+          <b>楽天銀行のマネーブリッジで普通預金金利が年0.1%に</b><br>
+          楽天銀行と連携するだけで普通預金金利が通常の100倍（年0.001%→年0.1%）になる。生活費口座を楽天銀行にするだけでお金が自動的に増えやすい環境になる。
+          <span class="highlight">📌 普通預金で年0.1%の金利（他行の約100倍）</span>
+        </div>
+      </div>
+      <div class="merit-row">
+        <div class="merit-num">3</div>
+        <div class="merit-text">
+          <b>アプリが直感的で初心者でも迷わない</b><br>
+          スマホアプリの操作ステップが他社より少なく、積立設定・残高確認・銘柄変更がすべてアプリ内で完結する。
+        </div>
+      </div>
+      <div class="merit-row">
+        <div class="merit-num">4</div>
+        <div class="merit-text">
+          <b>楽天ポイントをそのまま投資に使える</b><br>
+          日常の楽天ポイントをNISA口座の積立に充当できる。毎月数百ポイントをプラスα投資に回せる。
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <!-- 信託報酬の重要性 -->
+  <div class="section-title"><span class="num">2</span>手数料（信託報酬）の差が30年で100万円以上の差になる</div>
+  <div class="fee-compare">
+    <div class="fee-box bad">
+      <div class="fb-label">❌ 高コストファンド</div>
+      <div class="fb-fee">年1.5%</div>
+      <div class="fb-30y">月3万円・30年後：約2,109万円</div>
+      <div class="fb-desc">銀行窓口で薦められるアクティブファンドなど</div>
+    </div>
+    <div class="fee-box good">
+      <div class="fb-label">✅ 低コストファンド</div>
+      <div class="fb-fee">年0.06%</div>
+      <div class="fb-30y">月3万円・30年後：約2,490万円</div>
+      <div class="fb-desc">オルカン・S&P500インデックスファンド</div>
+    </div>
+  </div>
+  <div class="warn-box">
+    <span class="w-label">💡 手数料の差だけで約380万円変わる（同じ年利5%で計算）</span>
+    銀行窓口で薦められるアクティブファンドは信託報酬1〜2%台が多い。同じ金額・同じ期間投資しても、コストだけで数百万円の差が出る。eMAXIS Slim（オルカン・S&P500）は業界最安水準の0.06〜0.09%台。
+  </div>
+
+  <!-- 銘柄比較 -->
+  <div class="section-title"><span class="num">3</span>何を買うか：オルカン vs S&P500</div>
+  <div class="fund-compare">
+    <div class="fund-card orukan">
+      <div class="fc-name">🌍 eMAXIS Slim 全世界株式（オルカン）</div>
+      <div class="fc-row">約50カ国・3,000銘柄以上に分散</div>
+      <div class="fc-row">信託報酬 0.0577%（業界最安水準）</div>
+      <div class="fc-row">「とりあえずこれ」で正解</div>
+    </div>
+    <div class="fund-card sp">
+      <div class="fc-name">🇺🇸 eMAXIS Slim 米国株式（S&P500）</div>
+      <div class="fc-row">米国主要500社に集中投資</div>
+      <div class="fc-row">信託報酬 0.0938%</div>
+      <div class="fc-row">過去実績はオルカンより若干高め</div>
+    </div>
+  </div>
+  <div class="warn-box">
+    <span class="w-label">💡 迷ったらオルカン。両方買う必要はない。</span>
+    オルカンの約60%はすでに米国株。「オルカン＋S&P500」は実質的に同じ銘柄に二重投資しているだけ。どちらか1本に決めて続けることが最重要。
+  </div>
+
+  <!-- 実務手順 -->
+  <div class="section-title"><span class="num">4</span>口座開設〜積立設定の実務手順（楽天証券）</div>
   <div class="flow-box">
-    <div class="flow-step"><span class="fn">①</span> 証券会社を決めてNISA口座を開設する</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">②</span> 投資先（オルカン・S&P500など）を選ぶ</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">③</span> 積立金額・積立日を設定する</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">④</span> 積立設定を完了させる</div>
+    <div class="fb-title">📋 5ステップで完了する</div>
+    <div class="flow-step">
+      <span class="fs-num">1</span>
+      <div class="fs-body">
+        <div class="fs-title">楽天証券でNISA口座を開設</div>
+        <div class="fs-desc">必要書類：マイナンバーカード（または通知カード＋本人確認書類）。審査は通常1週間程度。</div>
+        <div class="fs-tip">📌 ポイントサイト（モッピー・ハピタス）経由で開設すると数千〜1万円相当のポイントがもらえる。先に確認しておくこと。</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <span class="fs-num">2</span>
+      <div class="fs-body">
+        <div class="fs-title">楽天銀行と連携（マネーブリッジ設定）</div>
+        <div class="fs-desc">楽天銀行の普通預金金利が年0.1%になる。楽天証券アプリ内から設定できる。</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <span class="fs-num">3</span>
+      <div class="fs-body">
+        <div class="fs-title">楽天カードを引き落とし口座に設定</div>
+        <div class="fs-desc">「積立でポイントが付く」設定を有効にする。月5万円まで積立でポイント付与の対象。</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <span class="fs-num">4</span>
+      <div class="fs-body">
+        <div class="fs-title">銘柄を選んで毎月の積立額を設定</div>
+        <div class="fs-desc">オルカンまたはS&P500を選択 → 毎月の積立額を入力。毎月5〜10日に引き落とし。</div>
+        <div class="fs-tip">📌 まずは月1万円からでOK。無理な金額は続かない。積立額は後からいつでも変更できる。</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <span class="fs-num">5</span>
+      <div class="fs-body">
+        <div class="fs-title">設定完了・あとはほったらかし</div>
+        <div class="fs-desc">毎月自動的に積立が実行される。残高は月1回確認するだけでOK。毎日見ない。暴落しても売らない。</div>
+      </div>
+    </div>
   </div>
 
-  <div class="tokuten-link-card">
-    <div class="t-label">🎬 動画解説＋サポート</div>
-    <div class="t-text">解説した動画をお見せしながら、実際に積み立て設定まで一緒に完成させます。一人で迷う必要はありません。</div>
+  <!-- 積立シミュレーター -->
+  <div class="section-title"><span class="num">5</span>積立シミュレーター（自分の金額で確認）</div>
+  <div class="sim-card">
+    <div class="sc-title">📊 毎月の積立額を入力してください</div>
+    <div class="sc-sub">年利5%で複利運用した場合の将来資産を自動計算します</div>
+    <div class="sim-input-row">
+      <span class="sim-label">月の積立額</span>
+      <input class="sim-num" type="number" id="sim-m" placeholder="30000" oninput="calcSim()">
+      <span style="font-size:12px;color:#9a9282;">円/月</span>
+    </div>
+    <div class="sim-results">
+      <div class="sim-result-box">
+        <div class="srb-year">10年後</div>
+        <div class="srb-val" id="sim-10">—</div>
+        <div class="srb-unit">万円</div>
+      </div>
+      <div class="sim-result-box">
+        <div class="srb-year">20年後</div>
+        <div class="srb-val" id="sim-20">—</div>
+        <div class="srb-unit">万円</div>
+      </div>
+      <div class="sim-result-box gold">
+        <div class="srb-year">30年後</div>
+        <div class="srb-val" id="sim-30">—</div>
+        <div class="srb-unit">万円</div>
+      </div>
+    </div>
+    <div class="sim-detail" id="sim-detail">例：月3万円 → 30年後 約2,496万円（元本1,080万円・利益1,416万円）</div>
   </div>
 
-  <div class="divider-note">口座開設から積立設定まで、迷わず一緒に完成させる</div>
-
-  <div class="key-line">
-    政府公認の<br>
-    <span class="hl">リスクの少ない方法で資産を増やす</span>
+  <!-- 口座開設完了チェックリスト -->
+  <div class="section-title"><span class="num">6</span>口座開設完了チェックリスト</div>
+  <div class="wc-list">
+    <div class="wc-head">
+      <span class="wc-head-title">✅ 完了したらタップ</span>
+      <span class="wc-head-sub" id="prog-txt">0 / 5</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)"><div class="wc-circle"><span class="wc-circle-check">✓</span></div><div class="wc-text">楽天証券のNISA口座開設が完了した</div></div>
+    <div class="wc-item" onclick="toggle(this)"><div class="wc-circle"><span class="wc-circle-check">✓</span></div><div class="wc-text">楽天銀行のマネーブリッジを設定した</div></div>
+    <div class="wc-item" onclick="toggle(this)"><div class="wc-circle"><span class="wc-circle-check">✓</span></div><div class="wc-text">楽天カードを積立の引き落とし口座に設定した</div></div>
+    <div class="wc-item" onclick="toggle(this)"><div class="wc-circle"><span class="wc-circle-check">✓</span></div><div class="wc-text">オルカンまたはS&P500を選んで毎月の積立額を設定した</div></div>
+    <div class="wc-item" onclick="toggle(this)"><div class="wc-circle"><span class="wc-circle-check">✓</span></div><div class="wc-text">「あとはほったらかし」の覚悟ができた</div></div>
+    <div class="wc-done" id="wc-done">🎉 完璧です！これで「増やす仕組み」が完成しました。</div>
   </div>
 
-  <div class="next-box">
-    <b>次に進むには：</b> 投資を続けるうえで挫折・失敗しないための共通ルールは実践編⑧「3つのポイント（NISA編）」で扱います。
-  </div>
-
+  <div class="divider-note">口座開設→銘柄選択→積立設定。この3ステップで「増やす仕組み」が完成</div>
+  <div class="key-line">設定完了さえすれば<br><span class="hl">あとはほったらかしでお金が増え続ける</span></div>
+  <div class="next-box"><b>次に進むには：</b> 実践編⑧「3つのポイント（NISA編）」へ。投資を長期で続けるうえで失敗しないための共通ルールを解説します。</div>
 </div>
 
 <a href="index.html?open=jissen" class="nav-btn">👆 実践編に戻る</a>
 
+<script>
+  function fmt(n){ return Math.round(n).toLocaleString(); }
+  function fv(pmt, r, n){ return pmt * ((Math.pow(1+r, n)-1) / r); }
+  function calcSim(){
+    const m = parseFloat(document.getElementById('sim-m').value)||0;
+    if(m<=0){
+      document.getElementById('sim-10').textContent='—';
+      document.getElementById('sim-20').textContent='—';
+      document.getElementById('sim-30').textContent='—';
+      document.getElementById('sim-detail').textContent='例：月3万円 → 30年後 約2,496万円（元本1,080万円・利益1,416万円）';
+      return;
+    }
+    const r = 0.05/12;
+    const v10 = Math.round(fv(m, r, 120)/10000);
+    const v20 = Math.round(fv(m, r, 240)/10000);
+    const v30 = Math.round(fv(m, r, 360)/10000);
+    const p30 = Math.round(m*360/10000);
+    const g30 = v30 - p30;
+    document.getElementById('sim-10').textContent = fmt(v10);
+    document.getElementById('sim-20').textContent = fmt(v20);
+    document.getElementById('sim-30').textContent = fmt(v30);
+    document.getElementById('sim-detail').textContent = '月'+fmt(m)+'円 → 30年後 約'+fmt(v30)+'万円（元本'+fmt(p30)+'万円・利益'+fmt(g30)+'万円）';
+  }
+  const total = 5;
+  function toggle(el){ el.classList.toggle('checked'); update(); }
+  function update(){
+    const checked = document.querySelectorAll('.wc-item.checked').length;
+    document.getElementById('prog-fill').style.width = (checked/total*100)+'%';
+    document.getElementById('prog-txt').textContent = checked+' / '+total;
+    document.getElementById('wc-done').className = 'wc-done' + (checked===total ? ' show' : '');
+  }
+</script>
 </body>
 </html>

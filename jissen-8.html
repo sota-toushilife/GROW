@@ -7,147 +7,253 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
-
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .point-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin-bottom:14px;}
+  .point-head{background:#1e2d4d;padding:12px 14px;}
+  .point-head .ph-title{font-size:13.5px;font-weight:900;color:#fff;}
+  .point-head .ph-sub{font-size:11px;color:#c9a250;margin-top:2px;}
+  .point-body{padding:14px;}
+  .point-body p{font-size:12.5px;line-height:1.85;color:#4a4536;margin-bottom:10px;}
+  .point-body p:last-child{margin-bottom:0;}
 
-  .power-card{
-    background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;
-    padding:16px;margin-bottom:10px;
-  }
-  .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
-  .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
+  /* NG vs OK */
+  .compare-wrap{display:flex;gap:8px;margin:12px 0;}
+  .cmp-box{flex:1;border-radius:12px;padding:12px 10px;}
+  .cmp-box.ng{background:#fbe9e9;border:1px solid #f0b8b8;}
+  .cmp-box.ok{background:#edf7ed;border:1px solid #a8d8a8;}
+  .cmp-label{font-size:11px;font-weight:900;margin-bottom:6px;}
+  .cmp-box.ng .cmp-label{color:#8a3a35;}
+  .cmp-box.ok .cmp-label{color:#2f6b3a;}
+  .cmp-text{font-size:12px;color:#4a4536;line-height:1.65;}
 
-  .warn-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
-  }
+  /* 数値インパクト */
+  .impact-dark{background:#1e2d4d;border-radius:14px;padding:16px;margin:14px 0;}
+  .impact-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(201,162,80,.2);}
+  .impact-row:last-child{border-bottom:none;}
+  .impact-row .ir-label{font-size:11px;color:#c9a250;font-weight:900;min-width:60px;}
+  .impact-row .ir-arrow{color:#e9d9ad;font-size:14px;}
+  .impact-row .ir-val{font-size:13px;font-weight:900;color:#fff;flex:1;}
+
+  /* ケース例 */
+  .case-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin:12px 0;}
+  .case-head{background:#8a3a35;padding:9px 14px;}
+  .case-head .ch-title{font-size:12.5px;font-weight:900;color:#fff;}
+  .case-body{padding:14px;}
+  .case-body p{font-size:12.5px;line-height:1.85;color:#4a4536;margin-bottom:8px;}
+  .case-body .case-result{font-size:13px;font-weight:900;color:#8a3a35;padding-top:8px;border-top:1px solid #f0e9d6;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
 
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
+  /* インタラクティブチェックリスト */
+  .wc-list{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin:14px 0;}
+  .wc-head{background:#1e2d4d;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;}
+  .wc-head-title{font-size:13px;font-weight:900;color:#fff;}
+  .wc-head-sub{font-size:11px;color:#c9a250;}
+  .prog-wrap{background:#f7f3ea;padding:10px 14px;border-bottom:1px solid #e3d4ad;display:flex;align-items:center;gap:8px;}
+  .prog-bar{flex:1;height:7px;background:#e3d4ad;border-radius:4px;overflow:hidden;}
+  .prog-fill{height:100%;background:linear-gradient(90deg,#c9a250,#e9d9ad);border-radius:4px;transition:width .3s;}
+  .prog-txt{font-size:11.5px;font-weight:700;color:#a5791f;min-width:36px;text-align:right;}
+  .wc-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-bottom:1px solid #f7f3ea;cursor:pointer;transition:background .15s;user-select:none;}
+  .wc-item:last-child{border-bottom:none;}
+  .wc-item:active{background:#f7f3ea;}
+  .wc-circle{width:22px;height:22px;border-radius:50%;border:2px solid #c9a250;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .2s;}
+  .wc-item.checked .wc-circle{background:#22c55e;border-color:#22c55e;}
+  .wc-circle-check{font-size:13px;color:transparent;}
+  .wc-item.checked .wc-circle-check{color:#fff;}
+  .wc-text{font-size:12.5px;color:#4a4536;line-height:1.65;transition:all .2s;}
+  .wc-subtext{font-size:11px;color:#9a9282;display:block;margin-top:2px;}
+  .wc-item.checked .wc-text{color:#9a9282;text-decoration:line-through;}
+  .wc-done{display:none;background:#edf7ed;border:1px solid #a8d8a8;border-radius:10px;padding:12px 14px;margin:10px 14px 14px;text-align:center;font-size:12.5px;color:#27ae60;font-weight:700;}
+  .wc-done.show{display:block;}
 
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
+  .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=jissen">← 実践編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📘 実践編 ⑧</div>
   <h1>3つのポイント（NISA編）</h1>
-  <p>誘惑に負けない強いNISA投資家になる</p>
+  <p>「余計なことをしない」が最強の投資戦略<br>知識より行動より、シンプルを守り抜く力</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ このポイントを押さえればOK！お金を増やすために覚えておくべき3つのポイント！</div>
-    <p>資産運用に共通する3つのポイントをあなただけにお伝えします。この3つのポイントを押さえれば、あなたは誘惑に負けない強いNISA投資家になることができます。増える資産形成の3つのポイントを大公開！</p>
+    <div class="q">💡 NISA投資で失敗する人の9割は「知識がない」のではなく「余計なことをしてしまう」のが原因</div>
+    <p>NISAを始めた後に挫折する理由は、難しいことをやろうとするから。積立設定さえ完了すれば「何もしない」が最強の戦略です。この3つのポイントはすべて「シンプルを守る」ためのルールです。</p>
   </div>
-
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">投資で挫折・失敗しないための共通ルール</div>
+    <div class="text">① 個別株に手を出さない ② 長期積立分散を徹底 ③ 話題の銘柄を完全無視——この3つだけ守れば失敗しない</div>
   </div>
 
+  <!-- ポイント1 -->
   <div class="section-title"><span class="num">1</span>個別株には手を出さない</div>
-
-  <div class="power-card">
-    <div class="p-desc">個別株は、NISAの1,800万円の枠を使い切ってから考えるレベルで、資産形成には必要ないものです。</div>
+  <div class="point-card">
+    <div class="point-head">
+      <div class="ph-title">🚫 NISAの1,800万円を積み上げるまで個別株は不要</div>
+      <div class="ph-sub">個別株は上級者向け。最初はインデックスだけで十分すぎる</div>
+    </div>
+    <div class="point-body">
+      <p>「有名な企業の株を買いたい」「これから伸びそうな銘柄を仕込みたい」という気持ちは自然ですが、これがNISA最大の落とし穴です。個別株は数ヶ月で資産半分以下になるリスクが常にあります。</p>
+    </div>
   </div>
-
-  <div class="section-title"><span class="num">2</span>長期積み立て分散を徹底する</div>
-
-  <div class="power-card">
-    <div class="p-desc">時間を分散し、長く・積み立てて・分散して持つこと。これを徹底することが資産形成の王道です。</div>
+  <div class="compare-wrap">
+    <div class="cmp-box ng">
+      <div class="cmp-label">❌ NG行動</div>
+      <div class="cmp-text">「テスラ・エヌビディアを個別で買おう」→ 2021年最高値から2022年に-66〜70%の暴落。半年で資産1/3に。</div>
+    </div>
+    <div class="cmp-box ok">
+      <div class="cmp-label">✅ 正しい行動</div>
+      <div class="cmp-text">「オルカン1本に積立」→ 同期間の下落は約-20%程度。3,000銘柄分散でリスクを抑制。</div>
+    </div>
   </div>
-
-  <div class="section-title"><span class="num">3</span>話題の銘柄はフル無視する</div>
-
-  <div class="power-card">
-    <div class="p-desc">SNSで話題の銘柄、今流行りの◯◯株（半導体、日本株など）に気を取られずフル無視すること。</div>
-  </div>
-
   <div class="warn-box">
-    <span class="w-label">💡 一番大事なのはマインド</span>
-    どれだけ正しい知識を持っていても、マインドがブレれば誘惑に負けてしまいます。マインドが大事だということを忘れないでください。
+    <span class="w-label">💡 インデックスに「飽きる」ことが最大のリスク</span>
+    「オルカン1本は面白くない」という感覚は正常です。でもその「退屈さ」を維持できることが長期投資の最大の武器。個別株を触り始めると毎日相場を見てしまい、感情で動いて失敗するパターンが多い。
   </div>
 
-  <div class="divider-note">個別株無視・長期積立分散・話題株フル無視</div>
-
-  <div class="key-line">
-    誘惑に負けない<br>
-    <span class="hl">強いNISA投資家になる</span>
+  <!-- ポイント2 -->
+  <div class="section-title"><span class="num">2</span>長期積立分散を徹底する</div>
+  <div class="point-card">
+    <div class="point-head">
+      <div class="ph-title">📅 時間・金額・銘柄を分散させる（ドルコスト平均法）</div>
+      <div class="ph-sub">毎月自動積立でタイミングを「読まなくていい」仕組みを作る</div>
+    </div>
+    <div class="point-body">
+      <p>「今は高いから待とう」「暴落したら一括で入ろう」という発想はプロでもほぼ不可能な「タイミング予測」です。毎月一定額を積み立てることで、高い時は少なく・安い時は多く買える「ドルコスト平均法」が自動的に機能します。</p>
+    </div>
+  </div>
+  <div class="impact-dark">
+    <div class="impact-row"><span class="ir-label">月3万円</span><span class="ir-arrow">×</span><span class="ir-val">30年続ける（年利5%複利）</span></div>
+    <div class="impact-row"><span class="ir-label">元本</span><span class="ir-arrow">→</span><span class="ir-val">1,080万円</span></div>
+    <div class="impact-row"><span class="ir-label">30年後</span><span class="ir-arrow">→</span><span class="ir-val">約2,496万円</span></div>
+    <div class="impact-row"><span class="ir-label">増加分</span><span class="ir-arrow">→</span><span class="ir-val">約1,416万円（元本の約2.3倍）</span></div>
+  </div>
+  <div class="compare-wrap">
+    <div class="cmp-box ng">
+      <div class="cmp-label">❌ NG行動</div>
+      <div class="cmp-text">「暴落を待ってから一括投資しよう」→ タイミングを逃し続けて数年間投資できないまま終わる。</div>
+    </div>
+    <div class="cmp-box ok">
+      <div class="cmp-label">✅ 正しい行動</div>
+      <div class="cmp-text">「今すぐ積立を設定して、あとは触らない」→ 暴落も通常期も自動で積み立て、長期で平均を取る。</div>
+    </div>
+  </div>
+  <div class="warn-box">
+    <span class="w-label">💡 暴落時に「積立を止める」が最悪の行動</span>
+    暴落時こそ同じ金額でより多くの口数が買えるチャンス。ドルコスト平均法の恩恵を最も受けられる時期に積立を止めることは、安売りセールの日に買い物を止めるようなもの。
   </div>
 
-  <div class="next-box">
-    <b>次に進むには：</b> 実践編はここまでです。目標達成までの具体的なロードマップは応用編①「専用ロードマップ設計」で扱います。
+  <!-- ポイント3 -->
+  <div class="section-title"><span class="num">3</span>話題の銘柄をフル無視する</div>
+  <div class="point-card">
+    <div class="point-head">
+      <div class="ph-title">📱 SNS・ニュースで「今買うべき銘柄」が出たら完全スルー</div>
+      <div class="ph-sub">情報が出た時点で、すでに遅い</div>
+    </div>
+    <div class="point-body">
+      <p>「この銘柄が上がる！」という情報がSNSに流れる頃には、すでに多くの人が買って価格が上がり切った後です。その情報を見て「買おう」と動いた時点で「高値掴み」になるリスクが高くなります。</p>
+    </div>
+  </div>
+  <div class="case-card">
+    <div class="case-head"><div class="ch-title">📉 実際によくあるパターン：話題銘柄で失敗するケース</div></div>
+    <div class="case-body">
+      <p>SNSで「◯◯株、今すぐ買わないと乗り遅れる！」という投稿が大量に流れる → 「みんなが買ってるなら上がるはず」と100万円購入 → 購入直後から下落、2ヶ月後に-40%</p>
+      <div class="case-result">❌ 結果：100万円が60万円に。損切りか塩漬けの二択。</div>
+    </div>
+  </div>
+  <div class="compare-wrap">
+    <div class="cmp-box ng">
+      <div class="cmp-label">❌ NG行動</div>
+      <div class="cmp-text">「Xで話題の銘柄をNISA口座で購入」→ 情報が大衆化した時点ですでに高値。大半は下落タイミング。</div>
+    </div>
+    <div class="cmp-box ok">
+      <div class="cmp-label">✅ 正しい行動</div>
+      <div class="cmp-text">「話題の情報を見てもオルカンの積立を続ける」→ 誰かが乗り遅れても自分の積立は粛々と機能し続ける。</div>
+    </div>
+  </div>
+  <div class="warn-box">
+    <span class="w-label">💡 「FOMO（取り残される恐怖）」が最大の敵</span>
+    「みんなが儲けてるのに自分だけ出遅れている」という感覚（FOMO）が判断力を狂わせます。でもオルカンを黙々と積み立てている人は、話題銘柄に飛びついた人より長期では高確率で勝っています。
   </div>
 
+  <!-- インタラクティブチェックリスト -->
+  <div class="section-title"><span class="num">4</span>自分の状態をチェック（タップで確認）</div>
+  <div class="wc-list">
+    <div class="wc-head">
+      <span class="wc-head-title">✅ 守れているルールをタップ</span>
+      <span class="wc-head-sub" id="prog-txt">0 / 6</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">個別株・仮想通貨に手を出していない<span class="wc-subtext">オルカン・S&P500のインデックスのみに集中できている</span></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">毎月の積立設定を「触らず」続けている<span class="wc-subtext">暴落時も積立を止めていない</span></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">SNSで見た銘柄情報を無視できた<span class="wc-subtext">「話題＝高値」を理解して行動に移していない</span></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">毎日残高を確認していない<span class="wc-subtext">残高確認は月1回程度でOK</span></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">「今は高いから待とう」と思っても積立を続けた<span class="wc-subtext">タイミングを読もうとしない</span></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">「退屈さ」を維持できている<span class="wc-subtext">何もしないことが最強の戦略だと理解できている</span></div>
+    </div>
+    <div class="wc-done" id="wc-done">🎉 完璧です！「何もしない」を徹底できているNISA投資家です。</div>
+  </div>
+
+  <div class="divider-note">「余計なことをしない」が最強の投資戦略</div>
+  <div class="key-line">NISAで成功する人は<br><span class="hl">「何もしない」を徹底している</span></div>
+  <div class="next-box"><b>実践編はここまでです：</b> 実践編①〜⑧で具体的なお金の動かし方を学びました。次の応用編では資産をさらに加速させる知識と戦略を学びます。</div>
 </div>
 
 <a href="index.html?open=jissen" class="nav-btn">👆 実践編に戻る</a>
 
+<script>
+  const total = 6;
+  function toggle(el){ el.classList.toggle('checked'); update(); }
+  function update(){
+    const checked = document.querySelectorAll('.wc-item.checked').length;
+    document.getElementById('prog-fill').style.width = (checked/total*100)+'%';
+    document.getElementById('prog-txt').textContent = checked+' / '+total;
+    document.getElementById('wc-done').className = 'wc-done' + (checked===total ? ' show' : '');
+  }
+</script>
 </body>
 </html>

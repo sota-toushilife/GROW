@@ -7,144 +7,315 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
 
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
 
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .section-title .stag{background:#c9a250;color:#1e2d4d;font-size:10px;font-weight:900;padding:3px 10px;border-radius:99px;letter-spacing:.05em;}
 
-  .power-card{
-    background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;
-    padding:16px;margin-bottom:10px;
-  }
-  .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
-  .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
+  /* 土台ステータスカード */
+  .pillar-card{background:#fff;border:1px solid #e3d4ad;border-radius:16px;padding:0;margin-bottom:16px;overflow:hidden;box-shadow:0 4px 16px rgba(30,45,77,.07);}
+  .pillar-head{background:#1e2d4d;padding:14px 18px;display:flex;align-items:center;gap:10px;}
+  .pillar-head .ph-icon{font-size:20px;}
+  .pillar-head .ph-label{font-size:11px;color:#c9a250;font-weight:900;letter-spacing:.06em;}
+  .pillar-head .ph-title{font-size:15px;font-weight:900;color:#fff;}
+  .pillar-body{padding:16px 18px;}
 
-  .warn-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
-  }
+  /* 説明カード */
+  .info-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(30,45,77,.05);}
+  .info-card .ic-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:8px;}
+  .info-card p{font-size:12.5px;line-height:1.85;color:#4a4536;}
+
+  /* フロー */
+  .flow-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin-bottom:12px;}
+  .flow-card .fc-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;}
+  .flow-step{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f7f3ea;}
+  .flow-step:last-child{border-bottom:none;}
+  .flow-step .fs-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+  .flow-step .fs-body{font-size:12.5px;color:#4a4536;line-height:1.7;}
+  .flow-step .fs-body b{color:#1e2d4d;}
+  .flow-step .fs-body .sub{display:block;font-size:11px;color:#9a9282;margin-top:3px;}
+
+  /* 比較カード */
+  .compare-row{display:flex;gap:8px;margin:12px 0;}
+  .compare-item{flex:1;border-radius:12px;padding:12px;font-size:12px;line-height:1.65;}
+  .compare-item.bad{background:#fbe9e9;color:#8a3a35;}
+  .compare-item.good{background:#eef7ee;color:#2f6b3a;}
+  .compare-item .ci-label{font-size:11px;font-weight:900;display:block;margin-bottom:6px;}
+
+  /* 金額目安 */
+  .amount-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin:12px 0;}
+  .amount-card .ac-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;}
+  .amount-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f7f3ea;font-size:12.5px;color:#4a4536;align-items:center;}
+  .amount-row:last-child{border-bottom:none;}
+  .amount-row .ar-label{line-height:1.4;}
+  .amount-row .ar-val{font-weight:900;color:#1e2d4d;white-space:nowrap;}
+  .amount-row .ar-val.gold{color:#a5791f;}
+
+  /* アプリカード */
+  .app-row{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap;}
+  .app-chip{flex:1;min-width:140px;background:#fff;border:1px solid #e3d4ad;border-radius:12px;padding:12px 14px;box-shadow:0 2px 8px rgba(30,45,77,.05);}
+  .app-chip .ap-name{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:4px;}
+  .app-chip .ap-desc{font-size:11px;color:#9a9282;line-height:1.5;}
+  .app-chip .ap-rec{font-size:11px;font-weight:700;color:#a5791f;margin-top:5px;}
+
+  /* コスト可視化 */
+  .impact-row{background:#1e2d4d;border-radius:14px;padding:16px;margin:14px 0;}
+  .impact-box{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(201,162,80,.2);}
+  .impact-box:last-child{border-bottom:none;}
+  .impact-box .ib-label{font-size:11px;color:#c9a250;font-weight:900;min-width:80px;line-height:1.4;}
+  .impact-box .ib-arrow{color:#e9d9ad;font-size:14px;flex-shrink:0;}
+  .impact-box .ib-val{font-size:13px;font-weight:900;color:#fff;line-height:1.4;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
-
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
-
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .point-box{background:#eef7ee;border-left:3px solid #22a05e;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#2f4a35;}
+  .point-box .p-label{font-weight:900;color:#1a7a4a;margin-bottom:4px;display:block;}
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
+  .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=kiso">← 基礎編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📗 基礎編 ④</div>
   <h1>資産形成の土台</h1>
-  <p>小手先のノウハウより先に固めるべき基盤</p>
+  <p>収支把握・先取り貯蓄・生活防衛資金<br>この3つが揃えば、あとは積み立てるだけの仕組みになる</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ 小手先のノウハウではない「資産形成の土台」とは！？</div>
-    <p>資産を増やしていく上で土台作りは欠かせません。特にノウハウばかり集めている人は注意が必要です。この土台がしっかりしているかどうかで、1年後のあなたの資産額が大きく変わっていきます！</p>
+    <div class="q">✅ 「投資の知識」より先に「土台」が必要な理由</div>
+    <p>投資を始めても、暴落のたびに焦って売ってしまう人・急な出費で積立を止めてしまう人がいます。これは「知識が足りない」のではなく、<b>土台がない状態で始めたから</b>です。<br><br>収支を把握して・先取りの仕組みを作って・防衛資金を確保する。この3つが揃って初めて、投資を「続けられる仕組み」になります。</p>
   </div>
 
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">ノウハウより先に固めるべき基盤（＝①〜⑧全体の位置づけ）</div>
+    <div class="text">① 収支把握（家計を見える化）→ ② 先取り貯蓄（自動化）→ ③ 生活防衛資金（盾を作る）。3つを並行して進めながら、少額の投資も同時にスタートしてOK。</div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>家計管理と消費習慣の整え方（考え方の要点）</div>
+  <!-- 土台① 収支把握 -->
+  <div class="pillar-card">
+    <div class="pillar-head">
+      <span class="ph-icon">📊</span>
+      <div>
+        <div class="ph-label">土台①</div>
+        <div class="ph-title">収支把握 — まずお金の流れを見える化する</div>
+      </div>
+    </div>
+    <div class="pillar-body">
+      <div class="info-card">
+        <div class="ic-title">なぜ「見える化」が最初のステップか？</div>
+        <p>家計を記録していない人のほとんどが、「自分がどこに何円使っているか」を正確に把握できていません。把握していないと、削るべき支出がわからない。まず「現状を知ること」から始めます。<br><br>収支を記録し始めた人の9割以上が「思ったより○○に使っていた」という気づきを得ています（サブスク・外食・コンビニが上位）。</p>
+      </div>
 
-  <div class="power-card">
-    <div class="p-title">収支の把握と黒字化</div>
-    <div class="p-desc">毎月の収入と支出を把握し、赤字を防いで貯蓄・投資に回せる余剰金を作る、という考え方がまず土台になります。具体的な書き出し方は基礎編⑥⑦の自己分析シートで扱います。</div>
-  </div>
-  <div class="power-card">
-    <div class="p-title">先取り貯蓄という発想</div>
-    <div class="p-desc">給与天引きなどで先に貯める・回す仕組みを作ると継続しやすい、という考え方です。具体的な設定方法は実践編①「増える家計の極意」で扱います。</div>
-  </div>
-  <div class="power-card">
-    <div class="p-title">生活防衛資金（預貯金）の確保</div>
-    <div class="p-desc">急な出費や収入減に備え、元本保証の預貯金などで手元資金を確保するという考え方です。</div>
+      <div class="info-card">
+        <div class="ic-title">📱 おすすめ収支把握アプリ</div>
+        <div class="app-row">
+          <div class="app-chip">
+            <div class="ap-name">マネーフォワード ME</div>
+            <div class="ap-desc">銀行・クレカと連携して自動集計。最も普及している家計アプリ。</div>
+            <div class="ap-rec">▶ 初心者に最もおすすめ</div>
+          </div>
+          <div class="app-chip">
+            <div class="ap-name">Zaim</div>
+            <div class="ap-desc">レシート撮影で記録。操作がシンプル。手入力派にも使いやすい。</div>
+            <div class="ap-rec">▶ 手入力が苦にならない人に</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="fc-title">📋 収支把握の進め方（最初の1ヶ月）</div>
+        <div class="flow-step">
+          <span class="fs-num">1</span>
+          <div class="fs-body"><b>アプリをインストールして銀行・クレカを連携する</b><span class="sub">完璧じゃなくていい。メインで使っている口座・カードだけでOK。</span></div>
+        </div>
+        <div class="flow-step">
+          <span class="fs-num">2</span>
+          <div class="fs-body"><b>1ヶ月分の支出を「固定費」と「変動費」に分類する</b><span class="sub">固定費：家賃・通信費・保険・サブスク。変動費：食費・外食・娯楽など。</span></div>
+        </div>
+        <div class="flow-step">
+          <span class="fs-num">3</span>
+          <div class="fs-body"><b>「削れる固定費」を1つ特定する</b><span class="sub">使っていないサブスク・高すぎる保険・格安SIMへの乗り換えなど。月2,000〜5,000円は見つかることが多い。</span></div>
+        </div>
+        <div class="flow-step">
+          <span class="fs-num">4</span>
+          <div class="fs-body"><b>月の「余剰金（収入−支出）」を把握する</b><span class="sub">この金額が「貯蓄・投資に回せる原資」になる。</span></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <span class="w-label">💡 「完璧に記録」しようとすると続かない</span>
+        最初は「大まかに把握する」だけで十分。全部入力できなくても、主要な支出が見えれば改善のヒントが出てきます。続けることが一番大事。
+      </div>
+    </div>
   </div>
 
-  <div class="warn-box">
-    <span class="w-label">💡 まずはここにフォーカス</span>
-    ノウハウを集める前に、まずは「貯める力」を固めること。土台ができていない状態でノウハウだけ増やしても、資産は積み上がっていきません。
+  <!-- 土台② 先取り貯蓄 -->
+  <div class="pillar-card">
+    <div class="pillar-head">
+      <span class="ph-icon">🏦</span>
+      <div>
+        <div class="ph-label">土台②</div>
+        <div class="ph-title">先取り貯蓄 — 「残ったら貯める」をやめる</div>
+      </div>
+    </div>
+    <div class="pillar-body">
+
+      <div class="compare-row">
+        <div class="compare-item bad">
+          <span class="ci-label">❌ 後取り（増えない）</span>
+          「今月余ったら貯金しよう」<br><br>→ 月末にはほぼ残らない。理由：お金は「あるだけ使ってしまう」のが人間の習性。
+        </div>
+        <div class="compare-item good">
+          <span class="ci-label">✅ 先取り（自然と増える）</span>
+          給与入金日に自動で別口座へ移動<br><br>→ 残ったお金で生活する。「使えないから使わない」仕組みで強制的に貯まる。
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="fc-title">📋 先取り貯蓄の設定ステップ</div>
+        <div class="flow-step">
+          <span class="fs-num">1</span>
+          <div class="fs-body"><b>「貯蓄専用口座」を別に開設する</b><span class="sub">おすすめ：楽天銀行（普通預金年利0.1%・マネーブリッジ設定で0.1%）・住信SBIネット銀行など。メインバンクとは別の銀行にすると「つい使う」が防げる。</span></div>
+        </div>
+        <div class="flow-step">
+          <span class="fs-num">2</span>
+          <div class="fs-body"><b>給与日の翌日に自動振替を設定する</b><span class="sub">給与入金日翌日を振替日に設定。金額は「毎月これだけ確保したい額」を入力。最初は無理のない金額でOK（月1万円でも十分）。</span></div>
+        </div>
+        <div class="flow-step">
+          <span class="fs-num">3</span>
+          <div class="fs-body"><b>NISA積立も同日に引き落とし設定する</b><span class="sub">貯蓄口座への振替と証券口座からの引き落としを同じ日に設定すると管理が楽になる。</span></div>
+        </div>
+        <div class="flow-step">
+          <span class="fs-num">4</span>
+          <div class="fs-body"><b>残った口座だけで生活する</b><span class="sub">「積立口座には手をつけない」をルールにする。急な出費は次の土台（防衛資金）から出す。</span></div>
+        </div>
+      </div>
+
+      <div class="impact-row">
+        <div class="impact-box">
+          <span class="ib-label">先取り月3万円<br>5%・30年</span>
+          <span class="ib-arrow">→</span>
+          <span class="ib-val">約2,497万円（先取り積立の力）</span>
+        </div>
+        <div class="impact-box">
+          <span class="ib-label">後取り「残ったら」</span>
+          <span class="ib-arrow">→</span>
+          <span class="ib-val">月0〜5,000円しか残らないケースが多い</span>
+        </div>
+        <div class="impact-box">
+          <span class="ib-label">30年での差</span>
+          <span class="ib-arrow">→</span>
+          <span class="ib-val">2,000万円超の差が生まれることも</span>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <span class="w-label">💡 先取り金額は手取りの10〜20%が目安</span>
+        最初から20%でなくていい。まず10%（月25万円なら2.5万円）から始めて、固定費の削減が進んだら少しずつ増やしていく。金額より「仕組みを作ること」が先決。
+      </div>
+    </div>
   </div>
 
-  <div class="divider-note">土台＝守る力・貯める力を固めること</div>
+  <!-- 土台③ 生活防衛資金 -->
+  <div class="pillar-card">
+    <div class="pillar-head">
+      <span class="ph-icon">🛡️</span>
+      <div>
+        <div class="ph-label">土台③</div>
+        <div class="ph-title">生活防衛資金 — 投資を守る「盾」を作る</div>
+      </div>
+    </div>
+    <div class="pillar-body">
+
+      <div class="info-card">
+        <div class="ic-title">生活防衛資金がないと何が起きるか</div>
+        <p>病気・失業・車の故障・家電の買い替えなど、急な出費はいつでも起きます。<br><br>もし投資しているお金しかない状態でこれが起きたら？<br><b>暴落中でも投資信託を売るしかない</b>状況になります。<br><br>「株を安く買って高く売る」どころか「暴落のタイミングで安く売る」という最悪の結果になる。これを防ぐのが生活防衛資金です。</p>
+      </div>
+
+      <div class="amount-card">
+        <div class="ac-title">💰 生活防衛資金の目安（月の生活費20万円の場合）</div>
+        <div class="amount-row"><span class="ar-label">最低ライン（3ヶ月分）<br><span style="font-size:11px;color:#9a9282;">フルタイム会社員・実家暮らしなど</span></span><span class="ar-val">60万円</span></div>
+        <div class="amount-row"><span class="ar-label">推奨ライン（6ヶ月分）<br><span style="font-size:11px;color:#9a9282;">一人暮らし・子持ちなど</span></span><span class="ar-val gold">120万円</span></div>
+        <div class="amount-row"><span class="ar-label">フリーランス・自営業（12ヶ月分）<br><span style="font-size:11px;color:#9a9282;">収入が不安定な人</span></span><span class="ar-val">240万円</span></div>
+      </div>
+
+      <div class="point-box">
+        <span class="p-label">✅ 防衛資金と投資は「並行して積み立てる」のが正解</span>
+        「防衛資金が全部貯まるまで投資しない」と決める必要はありません。たとえば「月3万円を貯蓄するなら、2万円を防衛資金・1万円をNISA」という形で並行して進める。時間は取り戻せないので、少額でも早く始めることが大事です。
+      </div>
+
+      <div class="flow-card">
+        <div class="fc-title">📋 防衛資金の置き場所</div>
+        <div class="flow-step">
+          <span class="fs-num">✅</span>
+          <div class="fs-body"><b>高金利の普通預金口座（楽天銀行・住信SBIネット銀行など）</b><span class="sub">すぐ引き出せる流動性が必要。楽天銀行は「マネーブリッジ」設定で普通預金0.1%。</span></div>
+        </div>
+        <div class="flow-step">
+          <span class="fs-num">✅</span>
+          <div class="fs-body"><b>メイン口座とは「別口座」に入れる</b><span class="sub">生活費口座と同じにすると無意識に使ってしまう。「防衛資金専用」と分ける。</span></div>
+        </div>
+        <div class="flow-step">
+          <span class="fs-num">❌</span>
+          <div class="fs-body"><b>NISA・証券口座には入れない</b><span class="sub">売却に時間がかかる・タイミングによっては元本割れする。緊急時に使えない可能性がある。</span></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <span class="w-label">💡 防衛資金は「使ったら補充する」ルールで管理</span>
+        急な出費で防衛資金が減ったら、その分を次の数ヶ月で補充する。「防衛資金が60万円→30万円になった」なら、翌月から月1〜2万円を追加で積み立てて戻していく。
+      </div>
+    </div>
+  </div>
+
+  <!-- 3つの土台まとめ -->
+  <div class="section-title"><span class="num">4</span>3つの土台を同時に進める「理想の月配分」例</div>
+
+  <div class="info-card">
+    <div class="ic-title">例：手取り月25万円の場合</div>
+    <div class="amount-card" style="margin:10px 0 0;border:none;padding:0;">
+      <div class="amount-row"><span class="ar-label">🏠 生活費（家賃・食費・光熱費など）</span><span class="ar-val">約15万円（60%）</span></div>
+      <div class="amount-row"><span class="ar-label">🛡️ 生活防衛資金への積立</span><span class="ar-val gold">月2万円</span></div>
+      <div class="amount-row"><span class="ar-label">📈 NISA積立（先取り）</span><span class="ar-val gold">月1万円</span></div>
+      <div class="amount-row"><span class="ar-label">💰 その他貯蓄・予備費</span><span class="ar-val">月2万円</span></div>
+      <div class="amount-row" style="border-top:1px solid #e3d4ad;margin-top:4px;padding-top:12px;"><span class="ar-label"><b>防衛資金が60万円に達したら</b></span><span class="ar-val gold">NISA月3万円に増額</span></div>
+    </div>
+  </div>
+
+  <div class="divider-note">3つの土台は「順番」ではなく「並行して」作るのがポイント</div>
 
   <div class="key-line">
-    土台がしっかりしているかどうかで<br>
-    <span class="hl">1年後のあなたの資産額が大きく変わる</span>
+    仕組みを作ってしまえば<br>
+    <span class="hl">「続けなければ」という意識すら不要になる</span>
   </div>
 
   <div class="next-box">
-    <b>次に進むには：</b> 先取り貯蓄の具体的な仕組み作りは実践編①「増える家計の極意」、自己分析による収支の見える化は基礎編⑥⑦で扱います。
+    <b>次に進むには：</b> 土台の作り方がわかったら、基礎編⑤「目標達成に必須の力」へ。続けるためのマインドセットと環境づくりを学びます。
   </div>
-
 </div>
 
 <a href="index.html?open=kiso" class="nav-btn">👆 基礎編に戻る</a>
-
 </body>
 </html>

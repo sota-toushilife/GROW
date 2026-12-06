@@ -7,143 +7,232 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
-
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .rule-box{background:#1e2d4d;border-radius:14px;padding:20px;margin:14px 0;text-align:center;box-shadow:0 4px 16px rgba(30,45,77,.2);}
+  .rule-box .r-label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:8px;}
+  .rule-box .r-title{font-size:20px;font-weight:900;color:#f3d98a;margin-bottom:10px;}
+  .rule-box .r-desc{font-size:12.5px;color:#cdd3e0;line-height:1.8;}
 
-  .power-card{
-    background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;
-    padding:16px;margin-bottom:10px;
-  }
-  .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
-  .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
+  /* シミュレーター共通 */
+  .sim-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 4px 16px rgba(30,45,77,.08);}
+  .sim-card .sc-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:3px;}
+  .sim-card .sc-sub{font-size:11px;color:#9a9282;margin-bottom:14px;}
+  .sim-input-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f7f3ea;}
+  .sim-input-row:last-of-type{border-bottom:none;margin-bottom:12px;}
+  .sim-label{font-size:12.5px;font-weight:700;color:#1e2d4d;flex:1;}
+  .sim-num{width:100px;border:none;border-bottom:1.5px solid #c9a250;background:transparent;font-size:14px;font-weight:900;color:#1e2d4d;font-family:'Hiragino Sans',sans-serif;text-align:right;padding:3px 4px;outline:none;-moz-appearance:textfield;}
+  .sim-num::-webkit-inner-spin-button,.sim-num::-webkit-outer-spin-button{-webkit-appearance:none;}
+  .sim-num::placeholder{color:#c9b88a;font-size:12px;font-weight:400;}
+  .sim-unit{font-size:12px;color:#9a9282;white-space:nowrap;}
 
-  .warn-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
-  }
+  /* 4%ルール結果 */
+  .four-results{background:#1e2d4d;border-radius:12px;padding:16px;margin-top:4px;}
+  .four-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(201,162,80,.2);}
+  .four-row:last-child{border-bottom:none;}
+  .four-row .fr-label{font-size:12px;color:#c9a250;}
+  .four-row .fr-val{font-size:14px;font-weight:900;color:#fff;}
+  .four-row .fr-val.big{font-size:18px;color:#f3d98a;}
+  .four-row .fr-note{font-size:11px;color:#9fa8c0;}
+
+  /* 逆算ツール */
+  .rev-card{background:#fff;border:1.5px solid #c9a250;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 4px 16px rgba(30,45,77,.1);}
+  .rev-card .rc-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:3px;}
+  .rev-card .rc-sub{font-size:11px;color:#9a9282;margin-bottom:14px;}
+  .rev-result{background:#1e2d4d;border-radius:12px;padding:16px;text-align:center;margin-top:12px;}
+  .rev-result .rr-label{font-size:11px;color:#c9a250;font-weight:900;margin-bottom:4px;}
+  .rev-result .rr-val{font-size:28px;font-weight:900;color:#fff;}
+  .rev-result .rr-unit{font-size:14px;color:#e9d9ad;margin-left:4px;}
+  .rev-result .rr-detail{font-size:11.5px;color:#cdd3e0;margin-top:8px;line-height:1.65;}
+
+  /* 比較カード */
+  .compare-wrap{display:flex;gap:8px;margin:12px 0;}
+  .compare-item{flex:1;border-radius:12px;padding:14px 10px;text-align:center;}
+  .compare-item.bad{background:#fbe9e9;border:1px solid #f0b8b8;}
+  .compare-item.good{background:#edf7ed;border:1px solid #a8d8a8;}
+  .compare-item .ci-mark{font-size:16px;display:block;margin-bottom:6px;}
+  .compare-item .ci-label{font-size:11.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
+  .compare-item .ci-desc{font-size:11px;line-height:1.7;color:#5c5748;}
+
+  .info-card{background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;padding:16px;margin-bottom:12px;}
+  .info-card .ic-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
+  .info-card .ic-desc{font-size:12.5px;line-height:1.85;color:#5c5748;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
-
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
-
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
+  .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=ouyo">← 応用編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📙 応用編 ③</div>
   <h1>NISAの終わり方（出口戦略）</h1>
-  <p>知らない人が9割の「終わり方」を徹底解説</p>
+  <p>増やしたお金を「失わずに使い切る」ための知識<br>4%ルールで、一生お金を尽きさせない</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ 知らない人が9割のNISAの終わり方を徹底解説。</div>
-    <p>NISAは積み立てるだけじゃなく、出口戦略も考える必要があります。間違えるとせっかく増やしたお金を失うことになります。ここでは一番NISAをうまく利用できる、終わるときにするべきことを公開します！</p>
+    <div class="q">💡 NISAは「積み立てたら終わり」ではない。出口戦略を間違えると一括で崩して終わる</div>
+    <p>せっかく何十年もかけて増やしたお金を、タイミング最悪な一括解約で大きく失う人が後を絶ちません。正しい出口戦略を知っていれば、資産を「使いながら増え続ける」状態を作れます。</p>
   </div>
-
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">出口戦略（取り崩し方）</div>
+    <div class="text">一括で引き落とさず「運用しながら取り崩す」が正解。4%ルールを知っていれば理論上一生お金は尽きない。</div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>4%ルール</div>
-
-  <div class="power-card">
-    <div class="p-title">必要な分だけ、必要なつど取り出す</div>
-    <div class="p-desc">一括で引き落とすのはナンセンスで、運用しながら取り崩すのが最適です。資産の一部を少しずつ取り出しながら、残りは運用を続けます。</div>
+  <!-- 4%ルール説明 -->
+  <div class="section-title"><span class="num">1</span>4%ルールとは何か</div>
+  <div class="rule-box">
+    <div class="r-label">THE 4% RULE（トリニティスタディ）</div>
+    <div class="r-title">毎年4%ずつ取り崩しても、資産は減らない</div>
+    <div class="r-desc">米国の過去100年以上のデータを分析した結果、年率4%ずつ取り崩しても残りの資産を運用し続けることで資産が枯渇しないことが統計的に示されています。年5%程度の運用益から4%取り崩してもプラスになる計算です。</div>
   </div>
 
-  <div class="section-title"><span class="num">2</span>死ぬときに資産を0にする考え方</div>
-
-  <div class="power-card">
-    <div class="p-title">「ゼロ・トゥ・ダイ」の発想</div>
-    <div class="p-desc">死ぬときには資産を0にして死ぬ方がいい、という考え方です。増やすことだけが目的ではなく、増やしたお金を人生で使い切ることまで含めて資産形成だということです。</div>
+  <!-- 4%ルール シミュレーター -->
+  <div class="section-title"><span class="num">2</span>4%ルール取り崩しシミュレーター</div>
+  <div class="sim-card">
+    <div class="sc-title">📊 保有資産を入力すると取り崩せる額がわかる</div>
+    <div class="sc-sub">年利5%で運用しながら毎年4%取り崩す場合（トリニティスタディ準拠）</div>
+    <div class="sim-input-row">
+      <span class="sim-label">保有資産額</span>
+      <input class="sim-num" type="number" id="asset" placeholder="3000" oninput="calc4()">
+      <span class="sim-unit">万円</span>
+    </div>
+    <div class="four-results" id="four-results" style="display:none;">
+      <div class="four-row">
+        <span class="fr-label">年間取り崩せる額（4%）</span>
+        <span class="fr-val big" id="r-year">—</span>
+      </div>
+      <div class="four-row">
+        <span class="fr-label">月の取り崩し額</span>
+        <span class="fr-val" id="r-month">—</span>
+      </div>
+      <div class="four-row">
+        <span class="fr-label">残り資産の年間運用益（5%）</span>
+        <span class="fr-val" id="r-gain">—</span>
+      </div>
+      <div class="four-row">
+        <span class="fr-label">1年後の資産（取り崩し後）</span>
+        <span class="fr-val" id="r-after">—</span>
+      </div>
+      <div class="four-row">
+        <span class="fr-label">資産の増減</span>
+        <span class="fr-val" id="r-diff">—</span>
+      </div>
+    </div>
+    <div id="four-placeholder" style="background:#f0f2f8;border-radius:8px;padding:12px;text-align:center;font-size:12px;color:#9a9282;margin-top:4px;">保有資産額を入力してください</div>
   </div>
 
+  <!-- 目標資産額の逆算 -->
+  <div class="section-title"><span class="num">3</span>「年間生活費×25倍」が目標資産額の目安</div>
+  <div class="rev-card">
+    <div class="rc-title">🎯 年間生活費を入力 → 目標資産額が出る</div>
+    <div class="rc-sub">4%ルールを実現するために必要な資産額を逆算します</div>
+    <div class="sim-input-row">
+      <span class="sim-label">年間の生活費</span>
+      <input class="sim-num" type="number" id="expenses" placeholder="240" oninput="calcTarget()">
+      <span class="sim-unit">万円/年</span>
+    </div>
+    <div class="rev-result" id="rev-result">
+      <div class="rr-label">必要な目標資産額（生活費×25倍）</div>
+      <div class="rr-val" id="rev-val">—<span class="rr-unit">万円</span></div>
+      <div class="rr-detail" id="rev-detail">年間生活費を入力してください</div>
+    </div>
+  </div>
   <div class="warn-box">
-    <span class="w-label">⚠️ 間違えると増やしたお金を失う</span>
-    出口戦略を考えずに一括で取り崩してしまうと、せっかく増やしたお金を失うことになります。運用しながら取り崩す、という発想を持っておくことが大切です。
+    <span class="w-label">💡 月の生活費から計算するには「月生活費 × 12 × 25」</span>
+    月20万円の生活費なら年間240万円 → 240 × 25 = 6,000万円が目標。月15万円なら年180万円 → 180 × 25 = 4,500万円。生活費を下げれば目標資産額も下がり、達成が早くなる。
+  </div>
+
+  <!-- 一括解約NG -->
+  <div class="section-title"><span class="num">4</span>一括解約は絶対にやってはいけない理由</div>
+  <div class="compare-wrap">
+    <div class="compare-item bad">
+      <span class="ci-mark">❌</span>
+      <div class="ci-label">一括引き落とし</div>
+      <div class="ci-desc">全額を一度に解約すると、運用益がなくなり「取り崩すだけ」の状態に。暴落タイミングでの解約は損失が確定。</div>
+    </div>
+    <div class="compare-item good">
+      <span class="ci-mark">✅</span>
+      <div class="ci-label">運用しながら取り崩す</div>
+      <div class="ci-desc">必要な分だけ少しずつ取り出し、残りは引き続き運用。資産が「使いながら増え続ける」状態を作れる。</div>
+    </div>
+  </div>
+  <div class="warn-box">
+    <span class="w-label">⚠️ 暴落時の一括解約が最悪のパターン</span>
+    積立してきた資産が一時的に大きく下がっているタイミングで「もう引き出そう」と一括解約する人がいます。これは暴落の最安値付近で損失を確定させる行為。4%ルールで毎年少しずつ取り崩せば、暴落のタイミングに左右されにくくなります。
+  </div>
+
+  <!-- Die with Zero -->
+  <div class="section-title"><span class="num">5</span>「ゼロ・トゥ・ダイ」の考え方</div>
+  <div class="info-card">
+    <div class="ic-title">死ぬときに資産を0にして死ぬ</div>
+    <div class="ic-desc">資産は「増やすこと」が目的ではなく「豊かな人生のために使い切ること」が目的です。残しすぎて使わずに死ぬのは、資産形成本来の目的から外れます。<br><br>
+    「今じゃないとできない体験・旅行・挑戦」にお金を使うことで、人生全体の満足度が高まります。若い頃しかできない体験の価値は、老後にはお金を出しても買えません。<br><br>
+    4%ルールで計画的に取り崩しながら、人生を豊かにする消費は惜しまない——それが資産形成の最終目標です。</div>
   </div>
 
   <div class="divider-note">一括で引き落とすのではなく、運用しながら取り崩す</div>
-
-  <div class="key-line">
-    増やすだけでなく<br>
-    <span class="hl">使い切るまでが資産形成</span>
-  </div>
-
-  <div class="next-box">
-    <b>次に進むには：</b> お金を増やすうえで絶対に破ってはいけない注意点は応用編④「守るべき禁断のルール」で扱います。
-  </div>
-
+  <div class="key-line">増やすだけでなく<br><span class="hl">使い切るまでが資産形成</span></div>
+  <div class="next-box"><b>次に進むには：</b> お金を増やすうえで絶対に破ってはいけない注意点は応用編④「守るべき禁断のルール」で扱います。</div>
 </div>
 
 <a href="index.html?open=ouyo" class="nav-btn">👆 応用編に戻る</a>
 
+<script>
+  function fmt(n){ return Math.round(n).toLocaleString(); }
+  function calc4(){
+    const a = parseFloat(document.getElementById('asset').value)||0;
+    const ph = document.getElementById('four-placeholder');
+    const res = document.getElementById('four-results');
+    if(a<=0){ ph.style.display='block'; res.style.display='none'; return; }
+    ph.style.display='none'; res.style.display='block';
+    const withdraw = a * 0.04;
+    const remaining = a - withdraw;
+    const gain = remaining * 0.05;
+    const after = a - withdraw + gain;
+    const diff = after - a;
+    document.getElementById('r-year').textContent = fmt(Math.round(withdraw))+'万円/年';
+    document.getElementById('r-month').textContent = fmt(Math.round(withdraw*10000/12/10000*10)/10)+'万円/月';
+    document.getElementById('r-gain').textContent = '+'+fmt(Math.round(gain))+'万円';
+    document.getElementById('r-after').textContent = fmt(Math.round(after))+'万円';
+    document.getElementById('r-diff').textContent = (diff>=0?'+':'')+fmt(Math.round(diff))+'万円';
+    document.getElementById('r-diff').style.color = diff>=0 ? '#a8d8a8' : '#f0b8b8';
+  }
+  function calcTarget(){
+    const e = parseFloat(document.getElementById('expenses').value)||0;
+    if(e<=0){
+      document.getElementById('rev-val').innerHTML='—<span class="rr-unit">万円</span>';
+      document.getElementById('rev-detail').textContent='年間生活費を入力してください';
+      return;
+    }
+    const target = Math.round(e * 25);
+    const monthly = Math.round(e*10000/12/10000);
+    document.getElementById('rev-val').innerHTML=fmt(target)+'<span class="rr-unit">万円</span>';
+    document.getElementById('rev-detail').textContent='年間生活費'+fmt(e)+'万円（月約'+fmt(monthly)+'万円）の場合、目標資産額は'+fmt(target)+'万円。年間'+fmt(e)+'万円を4%ルールで取り崩せる。';
+  }
+</script>
 </body>
 </html>

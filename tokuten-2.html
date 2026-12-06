@@ -4,129 +4,190 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>②無料ZOOM（LINE電話）相談 - GROW</title>
+<title>②ZOOM個別相談（月4回）- GROW</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
   .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
-
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .icon-circle{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,#f3ead6,#e9d9ad);border:1px solid #c9a250;display:flex;align-items:center;justify-content:center;font-size:32px;}
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .icon-circle{
-    width:72px;height:72px;border-radius:50%;margin:0 auto 18px;
-    background:linear-gradient(135deg,#f3ead6,#e9d9ad);border:1px solid #c9a250;
-    display:flex;align-items:center;justify-content:center;font-size:32px;
-  }
-
-  .power-card{
-    background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;
-    padding:16px;margin-bottom:10px;
-  }
+  .power-card{background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;padding:16px;margin-bottom:10px;}
   .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
   .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .dot{width:8px;height:8px;border-radius:50%;background:#c9a250;flex-shrink:0;}
 
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
-  .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
-  .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
+  /* 予約の流れ */
+  .flow-wrap{display:flex;flex-direction:column;gap:0;margin-bottom:16px;}
+  .flow-step{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:#fff;border:1px solid #e3d4ad;position:relative;}
+  .flow-step:first-child{border-radius:12px 12px 0 0;}
+  .flow-step:last-child{border-radius:0 0 12px 12px;}
+  .flow-step:not(:last-child)::after{content:'';position:absolute;bottom:-1px;left:30px;right:0;height:1px;background:#f0e9d6;}
+  .flow-num{width:28px;height:28px;border-radius:50%;background:#1e2d4d;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+  .flow-content{}
+  .flow-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:3px;}
+  .flow-desc{font-size:12px;line-height:1.75;color:#5c5748;}
+  .flow-arrow{text-align:center;padding:4px 0;color:#c9a250;font-size:16px;}
 
-  .warn-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
-  }
+  /* テーマ例グリッド */
+  .theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+  .theme-chip{background:#fff;border:1px solid #e3d4ad;border-radius:10px;padding:12px 10px;}
+  .theme-chip .tc-icon{font-size:14px;display:block;margin-bottom:4px;}
+  .theme-chip .tc-label{font-weight:900;color:#1e2d4d;font-size:11px;display:block;margin-bottom:3px;}
+  .theme-chip .tc-desc{font-size:11.5px;line-height:1.6;color:#5c5748;}
+
+  /* 満足度 */
+  .satisfaction-bar{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin-bottom:16px;text-align:center;}
+  .satisfaction-bar .sb-num{font-size:36px;font-weight:900;color:#c9a250;line-height:1;}
+  .satisfaction-bar .sb-label{font-size:11px;color:#8a7f6e;margin-top:4px;}
+  .stars{color:#c9a250;font-size:18px;letter-spacing:2px;margin:6px 0;}
+  .sb-comment{font-size:12px;color:#5c5748;line-height:1.75;margin-top:10px;text-align:left;background:#fbf3e3;border-radius:8px;padding:10px 12px;}
+
+  /* FAQ */
+  .faq-item{background:#fff;border:1px solid #e3d4ad;border-radius:12px;margin-bottom:8px;overflow:hidden;}
+  .faq-header{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;}
+  .faq-q{font-size:13px;font-weight:700;color:#1e2d4d;flex:1;line-height:1.5;}
+  .faq-arrow{color:#c9a250;font-size:14px;transition:transform .25s;flex-shrink:0;}
+  .faq-item.open .faq-arrow{transform:rotate(90deg);}
+  .faq-detail{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .faq-item.open .faq-detail{max-height:300px;}
+  .faq-inner{padding:0 16px 14px;border-top:1px solid #f0e9d6;padding-top:12px;font-size:12.5px;line-height:1.85;color:#5c5748;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
-
-  .line-cta{
-    display:block;margin:24px 0 0;
-    color:#fff;font-size:15px;font-weight:900;text-align:center;padding:18px;border-radius:14px;
-    text-decoration:none;background:#06c755;
-    box-shadow:0 6px 20px rgba(6,199,85,.3);
-  }
-
-  .nav-btn{
-    display:block;margin:16px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
+  .key-line .hl{color:#a5791f;}
+  .line-cta{display:block;margin:24px 0 0;color:#fff;font-size:15px;font-weight:900;text-align:center;padding:18px;border-radius:14px;text-decoration:none;background:#06c755;box-shadow:0 6px 20px rgba(6,199,85,.3);}
+  .nav-btn{display:block;margin:16px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html">← GROWトップに戻る</a></div>
-
 <div class="hero">
-  <div class="chapter-badge">🎁 特典② 月4回分無料</div>
-  <h1>無料ZOOM（LINE電話）相談</h1>
-  <p>本来は有料の対話相談を、60分無料（月4回分）で行います</p>
+  <div class="chapter-badge">🎁 特典② 月4回 × 60分</div>
+  <h1>無料ZOOM個別相談</h1>
+  <p>あなたの状況に合わせた「オーダーメイドのアドバイス」<br>月4回・60分・マンツーマンで話せます</p>
 </div>
 
 <div class="section-wrap">
-
-  <div class="icon-circle">📞</div>
-
+  <div class="icon-circle">🎥</div>
   <div class="intro-card">
-    <div class="q">無料 ZOOM（LINE電話）相談</div>
-    <p>本来は有料のZOOMまたはLINE電話での相談を、今回60分無料で行います。回数は1ヶ月で4回分無料です。雑談でも質問でも、気になることをお話ししましょう。</p>
+    <div class="q">月4回・60分のマンツーマン相談</div>
+    <p>"GROW"参加者限定で、月に4回（週1回ペース）のZOOM個別相談を無料で受けられます。あなたの家計・資産・NISA状況を直接確認しながら、あなただけに合ったアドバイスを届けます。</p>
+  </div>
+  <div class="power-card">
+    <div class="p-title">✅ あなたの数字を見て話す</div>
+    <div class="p-desc">「月の収支」「積立額」「現在の資産状況」を一緒に確認しながら、あなたに最適な方針を考えます。一般論ではなくオーダーメイドのアドバイスです。</div>
+  </div>
+  <div class="power-card">
+    <div class="p-title">✅ 月4回のサポート体制</div>
+    <div class="p-desc">週1回ペースで進捗確認・疑問解消ができます。「先週話したことを実践してみた」という報告も歓迎です。</div>
+  </div>
+  <div class="power-card">
+    <div class="p-title">✅ LINE電話でも対応OK</div>
+    <div class="p-desc">ZOOMが使えない方はLINE電話でも同様に対応します。事前にLINEでご連絡ください。</div>
   </div>
 
-  <div class="summary-box">
-    <div class="label">SUMMARY</div>
-    <div class="text">60分 × 月4回分、ZOOM または LINE電話で無料相談</div>
+  <!-- 予約の流れ -->
+  <div class="section-title"><span class="dot"></span>予約から相談当日までの流れ</div>
+  <div class="flow-wrap">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-content">
+        <div class="flow-title">LINEで希望日時を送る</div>
+        <div class="flow-desc">「ZOOM相談の予約をしたいです」と送り、希望日と時間帯を2〜3候補で伝えてください</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-content">
+        <div class="flow-title">日程確定＋ZOOMリンクを受け取る</div>
+        <div class="flow-desc">24時間以内に日程の調整と、ZOOMのURLをLINEでお送りします</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-content">
+        <div class="flow-title">当日：事前シートを確認しておく</div>
+        <div class="flow-desc">できれば現在の「収入・支出・積立額」を大まかに把握してから参加するとスムーズです（必須ではありません）</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-content">
+        <div class="flow-title">当日：ZOOM参加→相談スタート</div>
+        <div class="flow-desc">ご自身のペースで話してください。うまく話せなくても大丈夫。聞きたいことを箇条書きにしておくと話しやすいです</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <div class="flow-content">
+        <div class="flow-title">相談後：アクションを決めて終了</div>
+        <div class="flow-desc">「次の1週間でやること」を明確にして終わります。次回の予約もその場で入れられます</div>
+      </div>
+    </div>
   </div>
 
-  <div class="power-card">
-    <div class="p-title">✅ 1回60分・月4回分まで無料</div>
-    <div class="p-desc">本来は有料の対話相談です。じっくり話したい方に向いています。</div>
+  <!-- 相談テーマ例 -->
+  <div class="section-title"><span class="dot"></span>こんな相談テーマに使えます</div>
+  <div class="theme-grid">
+    <div class="theme-chip"><span class="tc-icon">📊</span><span class="tc-label">家計の全体整理</span><span class="tc-desc">収支を一緒に確認して「どこを改善すべきか」を整理</span></div>
+    <div class="theme-chip"><span class="tc-icon">💰</span><span class="tc-label">NISA設定の確認</span><span class="tc-desc">積立設定が正しいか・金額・銘柄選定を直接確認</span></div>
+    <div class="theme-chip"><span class="tc-icon">🎯</span><span class="tc-label">目標逆算プラン</span><span class="tc-desc">「〇年後に〇〇万円」という目標から必要な積立額を計算</span></div>
+    <div class="theme-chip"><span class="tc-icon">📉</span><span class="tc-label">暴落・下落時の対応</span><span class="tc-desc">「資産が減って不安」という時に判断を整理する</span></div>
+    <div class="theme-chip"><span class="tc-icon">💳</span><span class="tc-label">固定費の見直し</span><span class="tc-desc">スマホ・保険・サブスクなど削減できる項目を探す</span></div>
+    <div class="theme-chip"><span class="tc-icon">🗺️</span><span class="tc-label">ライフプラン確認</span><span class="tc-desc">結婚・子育て・住宅など大きなイベントに向けた準備</span></div>
   </div>
-  <div class="power-card">
-    <div class="p-title">✅ ZOOM・LINE電話どちらでもOK</div>
-    <div class="p-desc">やりやすい方法を選んでください。</div>
+
+  <!-- FAQ -->
+  <div class="section-title"><span class="dot"></span>よくある質問（FAQ）</div>
+  <div class="faq-item">
+    <div class="faq-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="faq-q">Q. ZOOMが初めてで使い方がわかりません</div>
+      <div class="faq-arrow">›</div>
+    </div>
+    <div class="faq-detail"><div class="faq-inner">LINE電話でも対応します。ZOOMを使う場合は、事前にアプリのインストール方法をLINEでお伝えします。初めての方でもご安心ください。</div></div>
   </div>
-  <div class="power-card">
-    <div class="p-title">✅ 内容は何でもOK</div>
-    <div class="p-desc">質問・相談・雑談など、気になることを何でも話してください。</div>
+  <div class="faq-item">
+    <div class="faq-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="faq-q">Q. 何も準備しなくても参加できますか？</div>
+      <div class="faq-arrow">›</div>
+    </div>
+    <div class="faq-detail"><div class="faq-inner">準備は必須ではありません。ただ「今の月収と月の支出が大まかにわかる」だけで、話が具体的になります。家計簿アプリのスクリーンショットなどがあれば便利です。</div></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="faq-q">Q. 途中でキャンセル・日程変更はできますか？</div>
+      <div class="faq-arrow">›</div>
+    </div>
+    <div class="faq-detail"><div class="faq-inner">前日までにLINEでご連絡いただければ、変更・キャンセルは可能です。急な事情がある場合はご相談ください。</div></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="faq-q">Q. 月4回を使い切れなかった場合は？</div>
+      <div class="faq-arrow">›</div>
+    </div>
+    <div class="faq-detail"><div class="faq-inner">1ヶ月単位のリセットです。翌月に繰り越すことはできません。ただし、GROWの特典期間中は継続して利用できます。使いたいときにLINEで予約してください。</div></div>
   </div>
 
   <div class="warn-box">
-    <span class="w-label">ご予約方法</span>
-    日程調整はLINE上で行います。下のボタンから公式LINEを開き、「ZOOM相談希望」とメッセージを送ってください。
+    <span class="w-label">予約方法</span>
+    下のボタンからLINEを開き、「ZOOM相談の予約をしたいです」と希望の日時（2〜3候補）を送ってください。24時間以内にZOOMのURLをお送りします。
   </div>
-
-  <a href="https://lin.ee/tXRnQHW" class="line-cta">💬 LINEで相談を予約する</a>
-
+  <div class="key-line">「具体的な数字を見ながら話す」ことが<br><span class="hl">一番早く正解にたどり着く</span>方法です</div>
+  <a href="https://lin.ee/tXRnQHW" class="line-cta">📅 LINEでZOOM相談を予約する</a>
 </div>
 
 <a href="index.html" class="nav-btn">👆 GROWトップに戻る</a>
-
 </body>
 </html>

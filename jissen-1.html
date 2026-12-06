@@ -7,143 +7,317 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
 
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .info-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(30,45,77,.05);}
+  .info-card .ic-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:8px;}
+  .info-card p{font-size:12.5px;line-height:1.85;color:#4a4536;}
 
-  .power-card{
-    background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;
-    padding:16px;margin-bottom:10px;
-  }
-  .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
-  .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
+  /* 3法則カード */
+  .law-card{background:#fff;border:1px solid #e3d4ad;border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 16px rgba(30,45,77,.07);}
+  .law-head{background:#1e2d4d;padding:12px 16px;display:flex;align-items:center;gap:10px;}
+  .law-head .lh-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1.5px solid #c9a250;color:#e9d9ad;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+  .law-head .lh-title{font-size:14px;font-weight:900;color:#fff;}
+  .law-body{padding:14px 16px;}
+  .law-body p{font-size:12.5px;line-height:1.85;color:#4a4536;margin-bottom:10px;}
+  .compare-row{display:flex;gap:8px;margin:10px 0;}
+  .compare-item{flex:1;border-radius:10px;padding:11px 12px;font-size:12px;line-height:1.65;}
+  .compare-item.bad{background:#fbe9e9;color:#8a3a35;}
+  .compare-item.good{background:#eef7ee;color:#2f6b3a;}
+  .compare-item .ci-label{font-size:11px;font-weight:900;display:block;margin-bottom:5px;}
 
-  .warn-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
-  }
+  /* 3口座設計図 */
+  .account-flow{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin:14px 0;}
+  .af-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;}
+  .af-income{background:#1e2d4d;color:#fff;border-radius:10px;padding:10px 14px;text-align:center;font-size:13px;font-weight:900;margin-bottom:10px;}
+  .af-income small{display:block;font-size:11px;color:#c9a250;margin-bottom:3px;}
+  .af-arrow{text-align:center;font-size:18px;color:#c9a250;margin:4px 0;}
+  .af-accounts{display:flex;gap:8px;}
+  .af-account{flex:1;border-radius:12px;padding:12px;border:1.5px solid;}
+  .af-account.main{border-color:#e3d4ad;background:#fff;}
+  .af-account.save{border-color:#c9a250;background:#fffcf4;}
+  .af-account.invest{border-color:#1e2d4d;background:#f0f2f8;}
+  .af-account .aa-icon{font-size:18px;margin-bottom:6px;}
+  .af-account .aa-name{font-size:11px;font-weight:900;color:#1e2d4d;margin-bottom:3px;}
+  .af-account .aa-role{font-size:11px;color:#9a9282;line-height:1.5;}
+  .af-account .aa-ex{font-size:11px;color:#a5791f;margin-top:5px;font-weight:700;}
+
+  /* 収支設計シート（入力フォーム） */
+  .design-sheet{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(30,45,77,.06);}
+  .ds-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;}
+  .ds-inc-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f7f3ea;margin-bottom:6px;}
+  .ds-inc-label{font-size:12.5px;font-weight:700;color:#1e2d4d;flex:1;}
+  .ds-num{width:100px;border:none;border-bottom:1.5px solid #c9a250;background:transparent;font-size:14px;font-weight:900;color:#1e2d4d;font-family:'Hiragino Sans',sans-serif;text-align:right;padding:3px 4px;outline:none;-moz-appearance:textfield;}
+  .ds-num::-webkit-inner-spin-button,.ds-num::-webkit-outer-spin-button{-webkit-appearance:none;}
+  .ds-num::placeholder{color:#c9b88a;font-size:12px;font-weight:400;}
+  .ds-num:focus{border-bottom-color:#a5791f;}
+  .ds-unit{font-size:12px;color:#9a9282;}
+  .ds-alloc-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f7f3ea;font-size:12.5px;color:#4a4536;}
+  .ds-alloc-row:last-child{border-bottom:none;}
+  .ds-alloc-row .dal-label{flex:1;line-height:1.5;}
+  .ds-alloc-row .dal-label small{display:block;font-size:11px;color:#9a9282;margin-top:2px;}
+  .ds-alloc-row .dal-pct{font-size:11px;color:#9a9282;width:36px;text-align:right;}
+  .ds-alloc-row .dal-val{font-size:14px;font-weight:900;color:#1e2d4d;min-width:90px;text-align:right;}
+  .ds-alloc-row .dal-val.gold{color:#a5791f;}
+  .ds-alloc-row .dal-val.red{color:#c0392b;}
+  .ds-alloc-row .dal-val.green{color:#1a7a4a;}
+  .ds-total{background:#f7f3ea;border-radius:8px;padding:10px 12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:900;}
+  .ds-total .dt-label{color:#1e2d4d;}
+  .ds-total .dt-val{color:#a5791f;}
+
+  /* 先取り設定ステップ */
+  .flow-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin-bottom:12px;}
+  .flow-card .fc-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;}
+  .flow-step{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f7f3ea;}
+  .flow-step:last-child{border-bottom:none;}
+  .flow-step .fs-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+  .flow-step .fs-body{font-size:12.5px;color:#4a4536;line-height:1.7;}
+  .flow-step .fs-body b{color:#1e2d4d;}
+  .flow-step .fs-body .sub{display:block;font-size:11px;color:#9a9282;margin-top:3px;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
-
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
-
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .point-box{background:#eef7ee;border-left:3px solid #22a05e;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#2f4a35;}
+  .point-box .p-label{font-weight:900;color:#1a7a4a;margin-bottom:4px;display:block;}
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
+  .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=jissen">← 実践編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📘 実践編 ①</div>
   <h1>増える家計の極意</h1>
-  <p>自己分析をもとに、実際にお金の流れを設計する</p>
+  <p>自己分析をもとに、実際にお金の流れを設計する<br>「残ったら貯める」をやめて「仕組みで増やす」へ</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ 知識ゼロでもちゃんと増やせるのかな？そんなあなたに「増える」家計の極意をお伝えします。</div>
-    <p>ここではあなたが書き出した自己分析と「基礎編」の資料を基に、実際に月の支出と貯蓄額、投資額を決めてお金の流れを全て把握していきます。どんな人でも、「増える家計」に変えていくことができます！確実に増える家計について、1から丁寧に解説します。</p>
+    <div class="q">💡 「増える家計」は収入が高いから作れるものではない</div>
+    <p>月収30万円でも資産を積み上げられる人がいる一方、月収50万円でも貯まらない人がいます。差は「金額」ではなく<b>お金の流れの順番</b>です。<br><br>「いくら残るか」ではなく「先に何を確保するか」の設計をするだけで、同じ収入でも結果は大きく変わります。</p>
   </div>
-
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">収入より支出を上回らない額を設定し、先取り貯金の仕組みで自動的に増える家計をつくる</div>
+    <div class="text">法則① ボーナスをないものとして扱う → 法則② 給与入金日に先取り → 法則③ 固定費を先に削る。この3つで家計は自動的に増え始める。</div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>極意：収入より支出をうわまらない支出額設定</div>
+  <!-- 3法則 -->
+  <div class="section-title"><span class="num">1</span>増える家計の3法則</div>
 
-  <div class="power-card">
-    <div class="p-title">ボーナスをないものとして扱う</div>
-    <div class="p-desc">毎月の生活はボーナスに頼らず組み立てる、というマインドです。ボーナスは「増やす」ための追加資金として扱います。</div>
+  <div class="law-card">
+    <div class="law-head">
+      <span class="lh-num">法①</span>
+      <span class="lh-title">ボーナスをないものとして扱う</span>
+    </div>
+    <div class="law-body">
+      <p>ボーナスがあることを前提にした生活設計は、ボーナスが減った年に収支が崩れます。毎月の生活はボーナス抜きで成立させ、ボーナスは「追加の投資資金」として扱います。</p>
+      <div class="compare-row">
+        <div class="compare-item bad">
+          <span class="ci-label">❌ NG パターン</span>
+          月収30万＋ボーナス月換算5万円＝35万円で生活設計<br><br>→ ボーナスが出なかった月に赤字になる
+        </div>
+        <div class="compare-item good">
+          <span class="ci-label">✅ 正しいパターン</span>
+          毎月30万円だけで生活設計<br><br>→ ボーナス60万円は一括NISA投資 or 防衛資金に全額回す
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="section-title"><span class="num">2</span>先取り貯金の仕組みづくり</div>
+  <div class="law-card">
+    <div class="law-head">
+      <span class="lh-num">法②</span>
+      <span class="lh-title">給与入金日に「先取り」を自動実行する</span>
+    </div>
+    <div class="law-body">
+      <p>「残ったら貯める」は永遠に貯まりません。人間は「あるだけ使う」という習性があるため、先に分けてしまうことが必須です。</p>
+      <div class="compare-row">
+        <div class="compare-item bad">
+          <span class="ci-label">❌ 後取り（増えない）</span>
+          収入 → 生活 → 「余ったら貯蓄」<br><br>→ 月末にはほぼ残らない。年間ゼロ成長。
+        </div>
+        <div class="compare-item good">
+          <span class="ci-label">✅ 先取り（増える）</span>
+          収入 → <b>すぐに積立・貯蓄を移動</b> → 残りで生活<br><br>→ 意識せずに自動で増えていく
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <div class="power-card">
-    <div class="p-title">口座を分ける</div>
-    <div class="p-desc">銀行口座をもう一個開設し、給与が入ったら先に貯蓄・投資分を移してしまう仕組みを作ります。金利の高いところを選ぶのがポイントです。</div>
+  <div class="law-card">
+    <div class="law-head">
+      <span class="lh-num">法③</span>
+      <span class="lh-title">削るなら「固定費」から先に</span>
+    </div>
+    <div class="law-body">
+      <p>「外食を我慢する」より「通信費を格安SIMに変える」の方が効果が大きく、しかも一度やれば毎月自動で節約が続きます。固定費の削減は「毎月継続して効く節約」です。</p>
+      <div class="compare-row">
+        <div class="compare-item bad">
+          <span class="ci-label">❌ 間違えやすい順番</span>
+          変動費（食費・娯楽）を我慢<br><br>→ 月々1,000〜2,000円の削減。ストレスがたまって長続きしない
+        </div>
+        <div class="compare-item good">
+          <span class="ci-label">✅ 正しい順番</span>
+          固定費（通信費・保険・サブスク）を削る<br><br>→ 一度設定するだけで月3,000〜10,000円が継続して浮く
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3口座設計 -->
+  <div class="section-title"><span class="num">2</span>「3口座分け」の設計図</div>
+
+  <div class="account-flow">
+    <div class="af-title">🏦 お金の流れを3つの口座で管理する</div>
+    <div class="af-income">
+      <small>給与入金</small>
+      毎月の手取り収入
+    </div>
+    <div class="af-arrow">↓ 給与入金日翌日に自動振替</div>
+    <div class="af-accounts">
+      <div class="af-account main">
+        <div class="aa-icon">💳</div>
+        <div class="aa-name">生活口座</div>
+        <div class="aa-role">日常の生活費を入れる口座。ここだけで生活する。</div>
+        <div class="aa-ex">例：楽天銀行・三菱UFJ・地銀など</div>
+      </div>
+      <div class="af-account save">
+        <div class="aa-icon">🛡️</div>
+        <div class="aa-name">積立口座</div>
+        <div class="aa-role">防衛資金を貯める口座。生活口座とは別銀行が◎。</div>
+        <div class="aa-ex">例：住信SBI・楽天銀行（別口座）</div>
+      </div>
+      <div class="af-account invest">
+        <div class="aa-icon">📈</div>
+        <div class="aa-name">NISA口座</div>
+        <div class="aa-role">証券会社のNISA口座。積立設定で自動引き落とし。</div>
+        <div class="aa-ex">例：楽天証券・SBI証券</div>
+      </div>
+    </div>
   </div>
 
   <div class="warn-box">
-    <span class="w-label">💡 実際に見直すときの進め方</span>
-    家計を実際に見直して、無駄を省き、具体的な行動に落とし込んでいきます。通信費・保険などの固定費の見直しは実践編③「固定費削減早見表」で扱います。
+    <span class="w-label">💡 積立口座は「メインバンクとは別の銀行」が理想</span>
+    同じ銀行内に積立口座があると「つい引き出してしまう」ことが起きやすくなります。別の銀行にすることで心理的なハードルが上がり、使いにくくなります。
   </div>
 
-  <div class="divider-note">収入より支出を上回らない額を決め、先取りで仕組み化する</div>
-
-  <div class="key-line">
-    増える家計とは<br>
-    <span class="hl">「仕組み」で自動的に増える家計</span>
+  <!-- 収支設計シート（入力フォーム） -->
+  <div class="section-title"><span class="num">3</span>自分の収支設計シート（入力して確認）</div>
+  <div class="design-sheet">
+    <div class="ds-title">📊 月の手取り収入を入力してください</div>
+    <div class="ds-inc-row">
+      <span class="ds-inc-label">月の手取り収入</span>
+      <input class="ds-num" type="number" id="income" placeholder="250000" oninput="calcDesign()">
+      <span class="ds-unit">円</span>
+    </div>
+    <div class="ds-alloc-row">
+      <div class="dal-label">📈 NISA積立（先取り）<small>収入の10%が目安</small></div>
+      <span class="dal-pct">10%</span>
+      <span class="dal-val gold" id="d-nisa">— 円</span>
+    </div>
+    <div class="ds-alloc-row">
+      <div class="dal-label">🛡️ 防衛資金積立（先取り）<small>収入の8%が目安</small></div>
+      <span class="dal-pct">8%</span>
+      <span class="dal-val gold" id="d-defense">— 円</span>
+    </div>
+    <div class="ds-alloc-row">
+      <div class="dal-label">🏠 固定費<small>収入の35%が目安上限</small></div>
+      <span class="dal-pct">35%</span>
+      <span class="dal-val red" id="d-fixed">— 円</span>
+    </div>
+    <div class="ds-alloc-row">
+      <div class="dal-label">🛒 変動費<small>収入の35%が目安上限</small></div>
+      <span class="dal-pct">35%</span>
+      <span class="dal-val red" id="d-variable">— 円</span>
+    </div>
+    <div class="ds-alloc-row">
+      <div class="dal-label">🎉 自由費・バッファ<small>残り（余裕があれば積立増額へ）</small></div>
+      <span class="dal-pct">12%</span>
+      <span class="dal-val green" id="d-free">— 円</span>
+    </div>
+    <div class="ds-total">
+      <span class="dt-label">合計確認</span>
+      <span class="dt-val" id="d-check">収入を入力してください</span>
+    </div>
   </div>
 
-  <div class="next-box">
-    <b>次に進むには：</b> 家計管理で挫折しないための考え方は実践編②「3つのポイント（家計編）」、固定費の具体的な見直し方は実践編③「固定費削減早見表」で扱います。
+  <div class="point-box">
+    <span class="p-label">✅ 最初から完璧な配分を目指さなくていい</span>
+    NISAが月5,000円・防衛資金が月1万円からでも構いません。「先取りの仕組みを作る」こと自体が最重要。金額は収入が増えたり固定費が減ったりするたびに少しずつ増やしていけばOK。
   </div>
 
+  <!-- 先取り設定ステップ -->
+  <div class="section-title"><span class="num">4</span>先取り設定の具体的な手順</div>
+  <div class="flow-card">
+    <div class="fc-title">📋 給与日に自動で「先取り」が動く仕組みを作る</div>
+    <div class="flow-step">
+      <span class="fs-num">1</span>
+      <div class="fs-body"><b>積立用の別口座を開設する</b><span class="sub">住信SBIネット銀行・楽天銀行（別口座）など。生活口座とは別の銀行が理想。</span></div>
+    </div>
+    <div class="flow-step">
+      <span class="fs-num">2</span>
+      <div class="fs-body"><b>給与入金日の翌日を「自動振替日」に設定する</b><span class="sub">給与日が25日なら26日を振替日に設定。入金直後に自動で移動させる。金額は防衛資金の目標額を入力。</span></div>
+    </div>
+    <div class="flow-step">
+      <span class="fs-num">3</span>
+      <div class="fs-body"><b>証券会社で積立設定（引落日を同じ日に合わせる）</b><span class="sub">楽天証券なら「カード積立」設定。SBI証券なら「SBIカード積立」。月1回同じ日に引き落とされる。</span></div>
+    </div>
+    <div class="flow-step">
+      <span class="fs-num">4</span>
+      <div class="fs-body"><b>生活口座に残った金額だけで生活する</b><span class="sub">積立口座・NISA口座には原則手をつけない。急な出費は防衛資金（積立口座）から出して、翌月補充する。</span></div>
+    </div>
+    <div class="flow-step">
+      <span class="fs-num">5</span>
+      <div class="fs-body"><b>月1回、設定通りに動いているか確認する</b><span class="sub">積立・自動振替が実行されているかだけ確認。残高の増減は見ない。5分で完了する作業。</span></div>
+    </div>
+  </div>
+
+  <div class="divider-note">「残ったら貯める」をやめて「先に分ける仕組み」を今日作る</div>
+  <div class="key-line">増える家計とは<br><span class="hl">「仕組み」が自動で増やし続ける家計</span></div>
+  <div class="next-box"><b>次に進むには：</b> 実践編②「家計管理3つのポイント」へ。家計管理で挫折しないための思考法・月1チェックの仕方を解説します。</div>
 </div>
 
 <a href="index.html?open=jissen" class="nav-btn">👆 実践編に戻る</a>
 
+<script>
+  function fmt(n){ return Math.round(n).toLocaleString(); }
+  function calcDesign(){
+    const inc = parseFloat(document.getElementById('income').value)||0;
+    if(inc<=0){
+      ['d-nisa','d-defense','d-fixed','d-variable','d-free'].forEach(id=>document.getElementById(id).textContent='— 円');
+      document.getElementById('d-check').textContent='収入を入力してください';
+      return;
+    }
+    const nisa = inc*0.10, def = inc*0.08, fix = inc*0.35, vari = inc*0.35, free = inc*0.12;
+    document.getElementById('d-nisa').textContent = fmt(nisa)+' 円';
+    document.getElementById('d-defense').textContent = fmt(def)+' 円';
+    document.getElementById('d-fixed').textContent = fmt(fix)+' 円（以内）';
+    document.getElementById('d-variable').textContent = fmt(vari)+' 円（以内）';
+    document.getElementById('d-free').textContent = fmt(free)+' 円';
+    const total = nisa+def+fix+vari+free;
+    document.getElementById('d-check').textContent = '合計 '+fmt(total)+'円（入力値の100%）';
+  }
+</script>
 </body>
 </html>

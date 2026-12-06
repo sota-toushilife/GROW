@@ -7,157 +7,294 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
-
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .info-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin-bottom:12px;box-shadow:0 2px 8px rgba(30,45,77,.05);}
+  .info-card .ic-head{background:#1e2d4d;padding:11px 14px;}
+  .info-card .ic-title{font-size:13.5px;font-weight:900;color:#fff;}
+  .info-card .ic-sub{font-size:11px;color:#c9a250;margin-top:2px;}
+  .info-card .ic-body{padding:14px;}
+  .info-card .ic-body p{font-size:12.5px;line-height:1.85;color:#4a4536;margin-bottom:10px;}
+  .info-card .ic-body p:last-child{margin-bottom:0;}
+  .insight-box{background:#fbf3e3;border-radius:10px;padding:12px 14px;margin-top:10px;font-size:12px;color:#a5791f;line-height:1.75;}
+  .insight-box b{display:block;margin-bottom:3px;font-size:12.5px;}
 
-  .power-card{
-    background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;
-    padding:16px;margin-bottom:10px;
-  }
-  .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
-  .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
+  .compare-row{display:flex;gap:8px;margin:10px 0;}
+  .compare-item{flex:1;border-radius:10px;padding:12px;font-size:12px;line-height:1.65;}
+  .compare-item.bad{background:#fbe9e9;color:#8a3a35;}
+  .compare-item.good{background:#eef7ee;color:#2f6b3a;}
+  .compare-item .ci-label{font-size:11px;font-weight:900;display:block;margin-bottom:5px;}
+  .compare-item b{display:block;margin-bottom:3px;}
 
-  .story-box{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:16px 0;
-    font-size:12.5px;line-height:1.9;color:#4a4536;
-  }
-  .story-box .s-label{font-weight:900;color:#1e2d4d;margin-bottom:8px;display:block;font-size:13px;}
+  /* ポイント投資シミュレーター */
+  .sim-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 4px 16px rgba(30,45,77,.08);}
+  .sim-card .sc-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:3px;}
+  .sim-card .sc-sub{font-size:11px;color:#9a9282;margin-bottom:14px;}
+  .sim-input-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f7f3ea;margin-bottom:14px;}
+  .sim-label{font-size:12.5px;font-weight:700;color:#1e2d4d;flex:1;}
+  .sim-num{width:100px;border:none;border-bottom:1.5px solid #c9a250;background:transparent;font-size:14px;font-weight:900;color:#1e2d4d;font-family:'Hiragino Sans',sans-serif;text-align:right;padding:3px 4px;outline:none;-moz-appearance:textfield;}
+  .sim-num::-webkit-inner-spin-button,.sim-num::-webkit-outer-spin-button{-webkit-appearance:none;}
+  .sim-num::placeholder{color:#c9b88a;font-size:12px;font-weight:400;}
+  .sim-results{display:flex;gap:8px;margin-bottom:10px;}
+  .sim-result-box{flex:1;border-radius:12px;padding:12px 8px;text-align:center;border:1px solid #e3d4ad;background:#f7f3ea;}
+  .sim-result-box .srb-year{font-size:11px;color:#9a9282;margin-bottom:4px;}
+  .sim-result-box .srb-val{font-size:16px;font-weight:900;color:#1e2d4d;}
+  .sim-result-box .srb-unit{font-size:11px;color:#9a9282;}
+  .sim-result-box.gold{background:#fffcf4;border-color:#c9a250;}
+  .sim-result-box.gold .srb-val{color:#a5791f;}
+  .sim-detail{background:#f0f2f8;border-radius:8px;padding:10px 12px;font-size:11.5px;color:#4a4536;line-height:1.7;}
+  .sim-detail span{color:#1e2d4d;font-weight:700;}
 
-  .sheet-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin-bottom:12px;
-  }
-  .sheet-card .sc-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
-  .sheet-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0e9d6;font-size:12.5px;color:#4a4536;}
-  .sheet-row:last-child{border-bottom:none;}
-  .sheet-row .fill{color:#9a9282;font-size:11.5px;}
+  /* 楽天SPU */
+  .spu-table{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin:12px 0;}
+  .spu-head{background:#1e2d4d;padding:10px 14px;font-size:11px;font-weight:900;color:#c9a250;}
+  .spu-row{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid #f0e9d6;gap:10px;}
+  .spu-row:last-child{border-bottom:none;}
+  .spu-service{font-size:12.5px;font-weight:700;color:#1e2d4d;flex:1;}
+  .spu-pt{font-size:12px;font-weight:900;color:#a5791f;white-space:nowrap;}
+  .spu-note{font-size:11px;color:#9a9282;white-space:nowrap;}
 
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
+  /* インタラクティブチェック */
+  .check-wrap{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 8px rgba(30,45,77,.05);}
+  .check-wrap .cw-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;}
+  .prog-wrap{background:#f0e9d6;border-radius:99px;height:7px;margin-bottom:8px;overflow:hidden;}
+  .prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#c9a250,#e9d9ad);transition:width .4s;}
+  .prog-txt{text-align:right;font-size:11px;color:#9a9282;margin-bottom:14px;}
+  .wc-item{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:10px;margin-bottom:8px;cursor:pointer;transition:all .2s;background:#f7f3ea;border:1px solid transparent;user-select:none;}
+  .wc-item:last-child{margin-bottom:0;}
+  .wc-item.checked{background:#eef7ee;border-color:#72b880;}
+  .wc-circle{flex-shrink:0;width:20px;height:20px;border-radius:50%;border:2px solid #c9a250;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .2s;}
+  .wc-item.checked .wc-circle{background:#22a05e;border-color:#22a05e;color:#fff;}
+  .wc-label{font-size:12.5px;color:#4a4536;line-height:1.65;}
+  .wc-label b{display:block;color:#1e2d4d;margin-bottom:2px;}
+  .wc-label small{font-size:11px;color:#9a9282;}
+  .wc-item.checked .wc-label b{color:#1a7a4a;}
+  .result-box{border-radius:12px;padding:14px;text-align:center;font-size:13px;font-weight:700;margin-top:14px;display:none;}
+  .result-box.show{display:block;}
+  .result-done{background:#eef7ee;color:#1a7a4a;border:1px solid #72b880;}
+  .result-partial{background:#fbf3e3;color:#a5791f;border:1px solid #c9a250;}
 
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
+  .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
+  .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=jissen">← 実践編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📘 実践編 ④</div>
   <h1>生活の質を変えずに増やす方法</h1>
-  <p>気づいたらお金が増えている状態を作る</p>
+  <p>節約でも我慢でもなく「買い方の最適化」と「ポイント設計」で<br>気づいたらお金が増えている状態を作る</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ 悪用厳禁！気づいたら生活の質は変わらないのにこんなに増えるの？前代未聞の方法とは！？</div>
-    <p>生活の質は大して変わってないのに、あなたは安定してお金を貯めることができ、増やせるようになります。ここでは気づいたらお金が増えている状態を作り出す前代未聞の方法を公開します！</p>
+    <div class="q">💡 「節約しなきゃ」という発想自体が間違いである</div>
+    <p>同じものを買うのに、どこで・どう買うかを最適化するだけで年間5〜10万円の差が生まれます。外食を我慢する必要はなく、欲しいものを諦める必要もありません。<br><br>ポイントを投資に回す仕組みを作れば、生活水準はそのまま資産だけが積み上がります。</p>
   </div>
-
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">支出を減らさず資産を増やす仕組み</div>
+    <div class="text">① 価格比較で無駄を消す ② 中古ファーストで価値の下落を避ける ③ ポイントを投資に変換する、3つで生活水準そのまま資産が増える</div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>ネットと実店舗、必ず両方見る</div>
-
-  <div class="power-card">
-    <div class="p-title">欲しいものは必ず価格を比較する</div>
-    <div class="p-desc">欲しいものがあったら必ずネット（アマゾン、楽天市場、Yahoo!ショッピング）と実店舗を見て、一番安いところで買うことを徹底します。</div>
+  <!-- 1. 価格比較 -->
+  <div class="section-title"><span class="num">1</span>価格比較で「見えない損」を消す</div>
+  <div class="info-card">
+    <div class="ic-head">
+      <div class="ic-title">🔍 同じものを高く買わない原則</div>
+      <div class="ic-sub">「検索3分」が生涯100万円を変える</div>
+    </div>
+    <div class="ic-body">
+      <p>欲しいものがあったら「Amazon・楽天市場・Yahoo!ショッピング・実店舗」の最低4箇所を比較してから購入します。試着が必要な衣料品は、店舗で試着 → 型番をメモ → 最安値で購入が鉄則です。</p>
+      <div class="insight-box">
+        <b>📊 価格差の30年シミュレーション（実例）</b>
+        ドライヤー（実店舗13,000円 / Amazon9,800円）→差額3,200円。年5回こういう購入をすると年間16,000円の差。これを年利5%で30年複利運用すると<b>約106万円の差</b>になる。同じものを買っているのに「どこで買うか」だけで生涯100万円超が変わる。
+      </div>
+    </div>
   </div>
-  <div class="power-card">
-    <div class="p-title">試着してから最安値を探す</div>
-    <div class="p-desc">服が欲しいときは、試着を店舗でして型番をメモしておきます。実店舗で欲しいもの（日用品も含む）があったら、その場でアマゾンなどで検索してどっちが安いかを確認します。</div>
-  </div>
-
-  <div class="section-title"><span class="num">2</span>まずは中古で考える</div>
-
-  <div class="story-box">
-    <span class="s-label">中古ベースで考える偉大さ</span>
-    物を買うときはまず中古で考えてメルカリで見ます。1000万円の新品の車を買ったとして、シートのビニールを外すこともなく1回も乗らなくても、人の手に渡ったという事実だけで1000万円より確実に価値が下がります。これが中古ベースで考えることの偉大さです。
-  </div>
-
-  <div class="sheet-card">
-    <div class="sc-title">✅ 比較チェック欄</div>
-    <div class="sheet-row"><span>まず中古（メルカリ等）を確認したか</span><span class="fill">□</span></div>
-    <div class="sheet-row"><span>ネット（Amazon・楽天・Yahoo!）を確認したか</span><span class="fill">□</span></div>
-    <div class="sheet-row"><span>実店舗の価格と比較したか</span><span class="fill">□</span></div>
-  </div>
-
-  <div class="divider-note">同じ生活の質でも、買い方次第で手元に残るお金は変わる</div>
-
-  <div class="key-line">
-    生活の質は変えずに<br>
-    <span class="hl">買い方だけを変える</span>
+  <div class="compare-row">
+    <div class="compare-item bad">
+      <span class="ci-label">❌ NG行動</span>
+      <b>そのまま実店舗で購入</b>
+      「ここで買えばいいや」で検索なし。平均20〜30%割高になることが多い。
+    </div>
+    <div class="compare-item good">
+      <span class="ci-label">✅ OK行動</span>
+      <b>比較→最安値で購入</b>
+      3分の検索で数千〜数万円の節約。積み重ねると年5〜10万円変わる。
+    </div>
   </div>
 
-  <div class="next-box">
-    <b>次に進むには：</b> 欲しいものを「今すぐ買うか・1週間待つか」の判断軸は基礎編⑧「買う前の判断法則」で扱っています。
+  <!-- 2. 中古ファースト -->
+  <div class="section-title"><span class="num">2</span>中古ファーストで価値の下落を避ける</div>
+  <div class="info-card">
+    <div class="ic-head">
+      <div class="ic-title">📦 まずメルカリ・ラクマで検索する習慣</div>
+      <div class="ic-sub">「新品プレミアム」に気づいたら中古が選択肢に入る</div>
+    </div>
+    <div class="ic-body">
+      <p>物を買うときは新品を見る前に中古を確認します。「新品を開封した瞬間に価値が落ちる」という事実を知っておくと、中古でも十分なものが多いことに気づきます。</p>
+      <div class="insight-box">
+        <b>💡 中古活用で差が出るカテゴリ（相場参考）</b>
+        家電：新品より30〜50%安。1〜2年落ちでも機能は同じ<br>
+        ブランド品・バッグ：定価の50〜70%で状態A品が多数<br>
+        教科書・本：中古で90%引きも。読んだら売れば実質ほぼ無料<br>
+        子ども用品：使用期間が短いので中古が特に有利（おもちゃ・洋服等）
+      </div>
+    </div>
+  </div>
+  <div class="warn-box">
+    <span class="w-label">💡 1,000万円の新車も「人の手に渡った」だけで価値が落ちる</span>
+    シートのビニールを外すこともなく1回も乗らなくても、所有者が変わった瞬間に中古扱いになり価格が下がる。これが「新品プレミアム」の正体。消耗品でなければ中古で十分なケースが圧倒的に多い。
   </div>
 
+  <!-- 3. ポイント投資 -->
+  <div class="section-title"><span class="num">3</span>ポイントを「第2の投資」に変える</div>
+  <div class="info-card">
+    <div class="ic-head">
+      <div class="ic-title">💳 楽天経済圏でポイントを最大化する</div>
+      <div class="ic-sub">使ったお金が一部戻ってきて投資になる仕組み</div>
+    </div>
+    <div class="ic-body">
+      <p>楽天カードで日常の買い物をするだけでポイントが貯まり、そのポイントで楽天証券のNISA積立に使えます。生活費を使いながら自動で投資が進む仕組みです。</p>
+      <p>さらに「楽天SPU（スーパーポイントアッププログラム）」を活用すると、楽天市場での買い物倍率が上がり、ポイント獲得量が大幅に増えます。</p>
+    </div>
+  </div>
+
+  <div class="spu-table">
+    <div class="spu-head">楽天SPU 主要サービスの倍率（2024年現在）</div>
+    <div class="spu-row"><span class="spu-service">楽天カード（通常利用）</span><span class="spu-pt">+1倍</span><span class="spu-note">基本</span></div>
+    <div class="spu-row"><span class="spu-service">楽天銀行＋楽天カード</span><span class="spu-pt">+1倍</span><span class="spu-note">口座連携</span></div>
+    <div class="spu-row"><span class="spu-service">楽天証券（月1回投信購入）</span><span class="spu-pt">+0.5倍</span><span class="spu-note">NISAも対象</span></div>
+    <div class="spu-row"><span class="spu-service">楽天モバイル</span><span class="spu-pt">+4倍</span><span class="spu-note">最大効果</span></div>
+    <div class="spu-row"><span class="spu-service">楽天市場での買い物</span><span class="spu-pt">基本3倍〜</span><span class="spu-note">SPU適用で上乗せ</span></div>
+  </div>
+
+  <!-- ポイント投資シミュレーター -->
+  <div class="section-title"><span class="num">4</span>ポイント投資シミュレーター</div>
+  <div class="sim-card">
+    <div class="sc-title">📊 毎月のポイント投資額を入力してください</div>
+    <div class="sc-sub">年利5%で複利運用した場合の将来資産を自動計算します</div>
+    <div class="sim-input-row">
+      <span class="sim-label">月のポイント投資額</span>
+      <input class="sim-num" type="number" id="sim-pt" placeholder="3000" oninput="calcSim()">
+      <span style="font-size:12px;color:#9a9282;">P/月</span>
+    </div>
+    <div class="sim-results">
+      <div class="sim-result-box">
+        <div class="srb-year">10年後</div>
+        <div class="srb-val" id="sim-10">—</div>
+        <div class="srb-unit">万円</div>
+      </div>
+      <div class="sim-result-box">
+        <div class="srb-year">20年後</div>
+        <div class="srb-val" id="sim-20">—</div>
+        <div class="srb-unit">万円</div>
+      </div>
+      <div class="sim-result-box gold">
+        <div class="srb-year">30年後</div>
+        <div class="srb-val" id="sim-30">—</div>
+        <div class="srb-unit">万円</div>
+      </div>
+    </div>
+    <div class="sim-detail" id="sim-detail">例：月3,000P投資 → 30年後 約249万円（元本108万円・利益141万円）</div>
+  </div>
+
+  <!-- インタラクティブチェック -->
+  <div class="section-title"><span class="num">5</span>「買い方最適化」チェックリスト</div>
+  <div class="check-wrap">
+    <div class="cw-title">📋 タップしてチェック（全5項目）</div>
+    <div class="prog-wrap"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="prog-txt" id="prog-txt">0 / 5</div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle">✓</div>
+      <div class="wc-label"><b>楽天カードをメインカードにした</b><small>年会費無料・還元率1%・NISA積立でポイント付与</small></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle">✓</div>
+      <div class="wc-label"><b>楽天ポイントをNISA積立に設定した</b><small>楽天証券の積立設定でポイント払いを選択できる</small></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle">✓</div>
+      <div class="wc-label"><b>5,000円以上の購入前に必ず3箇所比較している</b><small>Amazon・楽天・実店舗の最低3箇所を確認する習慣</small></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle">✓</div>
+      <div class="wc-label"><b>家電・ブランド品はまずメルカリで検索している</b><small>状態Aの中古なら新品の50〜70%で同じ品質が手に入る</small></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle">✓</div>
+      <div class="wc-label"><b>楽天銀行・楽天証券を連携してSPUを上げている</b><small>連携するだけでポイント倍率が上がる</small></div>
+    </div>
+    <div class="result-box result-done" id="result-done">🎉 完璧です！生活の質を変えずに資産が増える仕組みが整っています。</div>
+    <div class="result-box result-partial" id="result-partial">チェックできていない項目から1つ選んで、今週中に設定しましょう。</div>
+  </div>
+
+  <div class="divider-note">我慢しない。ただ「買い方」を変えるだけで毎年10万円変わる</div>
+  <div class="key-line">生活の質は変えずに<br><span class="hl">「買い方の最適化」だけで資産が増える</span></div>
+  <div class="next-box"><b>次に進むには：</b> 実践編⑤「NISA口座の最適活用法」へ。積立設定だけで終わっていないか？NISAを最大限に使い切るための設定と考え方を解説します。</div>
 </div>
 
 <a href="index.html?open=jissen" class="nav-btn">👆 実践編に戻る</a>
 
+<script>
+  function fmt(n){ return Math.round(n).toLocaleString(); }
+  function fv(pmt, r, n){ return pmt * ((Math.pow(1+r, n)-1) / r); }
+  function calcSim(){
+    const pt = parseFloat(document.getElementById('sim-pt').value)||0;
+    if(pt<=0){
+      document.getElementById('sim-10').textContent='—';
+      document.getElementById('sim-20').textContent='—';
+      document.getElementById('sim-30').textContent='—';
+      document.getElementById('sim-detail').textContent='例：月3,000P投資 → 30年後 約249万円（元本108万円・利益141万円）';
+      return;
+    }
+    const r = 0.05/12;
+    const v10 = Math.round(fv(pt, r, 120)/10000);
+    const v20 = Math.round(fv(pt, r, 240)/10000);
+    const v30 = Math.round(fv(pt, r, 360)/10000);
+    const principal = Math.round(pt * 360 / 10000);
+    const gain = v30 - principal;
+    document.getElementById('sim-10').textContent = fmt(v10);
+    document.getElementById('sim-20').textContent = fmt(v20);
+    document.getElementById('sim-30').textContent = fmt(v30);
+    document.getElementById('sim-detail').textContent = '月'+fmt(pt)+'P投資 → 30年後 約'+fmt(v30)+'万円（元本'+fmt(principal)+'万円・利益'+fmt(gain)+'万円）';
+  }
+
+  const total = 5;
+  function toggle(el){ el.classList.toggle('checked'); update(); }
+  function update(){
+    const checked = document.querySelectorAll('.wc-item.checked').length;
+    document.getElementById('prog-fill').style.width = (checked/total*100)+'%';
+    document.getElementById('prog-txt').textContent = checked+' / '+total;
+    const done = document.getElementById('result-done');
+    const partial = document.getElementById('result-partial');
+    done.classList.remove('show'); partial.classList.remove('show');
+    if(checked===0) return;
+    if(checked===total) done.classList.add('show');
+    else partial.classList.add('show');
+  }
+</script>
 </body>
 </html>

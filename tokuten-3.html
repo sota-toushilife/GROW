@@ -4,123 +4,261 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>③週一振り返り添削 - GROW</title>
+<title>③家計振り返り添削（週一）- GROW</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
   .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
-
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .icon-circle{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,#f3ead6,#e9d9ad);border:1px solid #c9a250;display:flex;align-items:center;justify-content:center;font-size:32px;}
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
+  .power-card{background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;padding:16px;margin-bottom:10px;}
+  .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
+  .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .dot{width:8px;height:8px;border-radius:50%;background:#c9a250;flex-shrink:0;}
 
-  .icon-circle{
-    width:72px;height:72px;border-radius:50%;margin:0 auto 18px;
-    background:linear-gradient(135deg,#f3ead6,#e9d9ad);border:1px solid #c9a250;
-    display:flex;align-items:center;justify-content:center;font-size:32px;
-  }
+  /* フォームエリア */
+  .form-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 4px 16px rgba(30,45,77,.06);}
+  .form-card .fc-title{font-size:14px;font-weight:900;color:#1e2d4d;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #f0e9d6;}
+  .form-row{margin-bottom:14px;}
+  .form-label{font-size:11.5px;font-weight:700;color:#1e2d4d;margin-bottom:6px;display:block;}
+  .form-label .fl-hint{font-weight:400;color:#8a7f6e;font-size:11px;margin-left:6px;}
+  .form-input{width:100%;padding:10px 12px;border:1.5px solid #e3d4ad;border-radius:8px;font-size:13px;color:#1e2d4d;background:#fdfaf4;font-family:'Hiragino Sans',sans-serif;outline:none;transition:border-color .2s;}
+  .form-input:focus{border-color:#c9a250;}
+  .input-unit{display:flex;align-items:center;gap:6px;}
+  .input-unit .form-input{flex:1;}
+  .input-unit .unit{font-size:13px;color:#5c5748;white-space:nowrap;font-weight:700;}
+  .form-textarea{width:100%;padding:10px 12px;border:1.5px solid #e3d4ad;border-radius:8px;font-size:13px;color:#1e2d4d;background:#fdfaf4;font-family:'Hiragino Sans',sans-serif;outline:none;min-height:72px;resize:vertical;transition:border-color .2s;}
+  .form-textarea:focus{border-color:#c9a250;}
+  .select-wrap select{width:100%;padding:10px 12px;border:1.5px solid #e3d4ad;border-radius:8px;font-size:13px;color:#1e2d4d;background:#fdfaf4;font-family:'Hiragino Sans',sans-serif;outline:none;appearance:none;transition:border-color .2s;}
+  .select-wrap select:focus{border-color:#c9a250;}
+  .radio-group{display:flex;gap:8px;flex-wrap:wrap;}
+  .radio-btn{flex:1;min-width:calc(33% - 6px);}
+  .radio-btn input{display:none;}
+  .radio-btn label{display:block;text-align:center;padding:9px 6px;border:1.5px solid #e3d4ad;border-radius:8px;font-size:12px;font-weight:700;color:#5c5748;cursor:pointer;transition:all .2s;background:#fdfaf4;}
+  .radio-btn input:checked + label{border-color:#c9a250;background:#fbf3e3;color:#a5791f;}
 
-  .flow-box{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:16px 0;
-  }
-  .flow-step{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#3c3828;padding:6px 0;}
-  .flow-step .fn{color:#1e2d4d;font-weight:900;flex-shrink:0;}
-  .flow-arrow{text-align:center;color:#c9a250;font-size:14px;padding:2px 0;}
+  /* 生成ボタン */
+  .gen-btn{width:100%;padding:16px;border:none;border-radius:12px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(90deg,#1e2d4d,#2d4270);cursor:pointer;margin-top:4px;border:1px solid #c9a250;}
 
-  .warn-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
-  }
+  /* 生成されたテキスト */
+  .output-wrap{background:#fff;border:1px solid #c9a250;border-radius:14px;padding:16px;margin:16px 0;display:none;}
+  .output-wrap.show{display:block;}
+  .output-label{font-size:11px;font-weight:700;color:#a5791f;margin-bottom:8px;}
+  .output-text{font-size:13px;line-height:1.9;color:#1e2d4d;white-space:pre-wrap;background:#fbf3e3;border-radius:8px;padding:14px;border:1px solid #e3d4ad;}
+  .copy-btn{width:100%;margin-top:12px;padding:14px;border:1.5px solid #c9a250;border-radius:10px;background:#fff;font-size:14px;font-weight:900;color:#a5791f;cursor:pointer;}
+  .copy-btn.copied{background:#fbf3e3;color:#1e2d4d;}
+
+  /* フロー */
+  .flow-wrap{display:flex;flex-direction:column;gap:0;margin-bottom:16px;}
+  .flow-step{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:#fff;border:1px solid #e3d4ad;position:relative;}
+  .flow-step:first-child{border-radius:12px 12px 0 0;}
+  .flow-step:last-child{border-radius:0 0 12px 12px;}
+  .flow-step:not(:last-child)::after{content:'';position:absolute;bottom:-1px;left:30px;right:0;height:1px;background:#f0e9d6;}
+  .flow-num{width:28px;height:28px;border-radius:50%;background:#1e2d4d;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+  .flow-content{}
+  .flow-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:3px;}
+  .flow-desc{font-size:12px;line-height:1.75;color:#5c5748;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
-
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .line-cta{
-    display:block;margin:24px 0 0;
-    color:#fff;font-size:15px;font-weight:900;text-align:center;padding:18px;border-radius:14px;
-    text-decoration:none;background:#06c755;
-    box-shadow:0 6px 20px rgba(6,199,85,.3);
-  }
-
-  .nav-btn{
-    display:block;margin:16px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .line-cta{display:block;margin:24px 0 0;color:#fff;font-size:15px;font-weight:900;text-align:center;padding:18px;border-radius:14px;text-decoration:none;background:#06c755;box-shadow:0 6px 20px rgba(6,199,85,.3);}
+  .nav-btn{display:block;margin:16px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html">← GROWトップに戻る</a></div>
-
 <div class="hero">
-  <div class="chapter-badge">🎁 特典③ 参加者限定・週一</div>
+  <div class="chapter-badge">🎁 特典③ 週1回 添削フィードバック</div>
   <h1>家計管理の振り返り添削</h1>
-  <p>あなたの進捗を、丁寧に1人ずつ添削します</p>
+  <p>毎週の家計を「報告→添削」で確実に改善していく<br>継続することで、自然とお金が増える体質になります</p>
 </div>
 
 <div class="section-wrap">
-
-  <div class="icon-circle">📝</div>
-
+  <div class="icon-circle">📋</div>
   <div class="intro-card">
-    <div class="q">参加者限定！家計管理の振り返り添削（週一）</div>
-    <p>あなたの資産形成の進捗などから、アドバイスをフィードバックします。今の状況の把握から改善点がわかるように、丁寧に1人ずつ添削します。</p>
+    <div class="q">週1回の家計振り返り添削とは？</div>
+    <p>毎週1回、今週の収支や行動を「週次報告」としてLINEで送っていただき、フィードバックをお返しします。「何がよかったか」「どこを改善すべきか」を継続して指摘することで、少しずつお金の扱い方が変わっていきます。</p>
+  </div>
+  <div class="power-card">
+    <div class="p-title">✅ 継続で習慣化できる</div>
+    <div class="p-desc">「週1回報告する」という仕組みが習慣を作ります。自分だけだと続かない振り返りを、仕組みで解決します。</div>
+  </div>
+  <div class="power-card">
+    <div class="p-title">✅ 専門家のコメントで視点が広がる</div>
+    <div class="p-desc">「これは問題ない」「ここはもったいない」という具体的なコメントで、自分では気づけないポイントを発見できます。</div>
+  </div>
+  <div class="power-card">
+    <div class="p-title">✅ テンプレートを使えばすぐ送れる</div>
+    <div class="p-desc">下の「週次報告テンプレート」を使えば、毎週2〜3分で報告文が完成します。</div>
   </div>
 
-  <div class="flow-box">
-    <div class="flow-step"><span class="fn">①</span> 週に一度、家計状況をLINEで報告</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">②</span> そうたが収支・進捗を確認</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">③</span> 改善点・次の一手を個別にフィードバック</div>
+  <!-- テンプレート生成フォーム -->
+  <div class="section-title"><span class="dot"></span>週次報告テンプレート（入力して送れます）</div>
+  <div class="form-card">
+    <div class="fc-title">📝 今週の家計を入力してください</div>
+    <div class="form-row">
+      <span class="form-label">今週の収入合計<span class="fl-hint">（給与・副収入など）</span></span>
+      <div class="input-unit">
+        <input type="number" class="form-input" id="f-income" placeholder="例: 250000" min="0">
+        <span class="unit">円</span>
+      </div>
+    </div>
+    <div class="form-row">
+      <span class="form-label">今週の支出合計<span class="fl-hint">（固定費・変動費など）</span></span>
+      <div class="input-unit">
+        <input type="number" class="form-input" id="f-expense" placeholder="例: 180000" min="0">
+        <span class="unit">円</span>
+      </div>
+    </div>
+    <div class="form-row">
+      <span class="form-label">支出の内訳（気になる項目）<span class="fl-hint">（大まかでOK）</span></span>
+      <textarea class="form-textarea" id="f-breakdown" placeholder="例: 食費35,000円・外食12,000円・サブスク5,000円・衣類8,000円"></textarea>
+    </div>
+    <div class="form-row">
+      <span class="form-label">今週のNISA・貯蓄状況</span>
+      <div class="select-wrap">
+        <select id="f-nisa">
+          <option value="予定通り積立できた">予定通り積立できた</option>
+          <option value="積立はできたが手動で確認した">積立はできたが手動で確認した</option>
+          <option value="まだ積立設定が完了していない">まだ積立設定が完了していない</option>
+          <option value="今月は積立を見送った">今月は積立を見送った</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <span class="form-label">今週よかったこと（お金の行動）</span>
+      <textarea class="form-textarea" id="f-good" placeholder="例: 外食を2回減らせた。楽天カードを使ってポイントを貯めた。固定費の見直しで電気代を削減した。"></textarea>
+    </div>
+    <div class="form-row">
+      <span class="form-label">今週の反省・できなかったこと</span>
+      <textarea class="form-textarea" id="f-bad" placeholder="例: コンビニ利用が増えてしまった。衝動買いをしてしまった。"></textarea>
+    </div>
+    <div class="form-row">
+      <span class="form-label">来週やろうと思っていること</span>
+      <textarea class="form-textarea" id="f-next" placeholder="例: 食費を週7,000円以内に抑えたい。ふるさと納税の申込みをする。"></textarea>
+    </div>
+    <div class="form-row">
+      <span class="form-label">今の気持ち・モチベーション</span>
+      <div class="radio-group">
+        <div class="radio-btn"><input type="radio" name="mood" id="m1" value="好調！続けられている"><label for="m1">😊 好調！</label></div>
+        <div class="radio-btn"><input type="radio" name="mood" id="m2" value="まあまあ普通" checked><label for="m2">😐 普通</label></div>
+        <div class="radio-btn"><input type="radio" name="mood" id="m3" value="少し落ちている…"><label for="m3">😔 落ち気味</label></div>
+      </div>
+    </div>
+    <button class="gen-btn" onclick="generate()">📋 LINEに送る報告文を作成する</button>
+  </div>
+
+  <!-- 生成出力 -->
+  <div class="output-wrap" id="output-wrap">
+    <div class="output-label">📤 このテキストをそのままLINEに貼り付けて送ってください</div>
+    <div class="output-text" id="output-text"></div>
+    <button class="copy-btn" id="copy-btn" onclick="copyText()">📋 テキストをコピーする</button>
+  </div>
+
+  <!-- 添削の流れ -->
+  <div class="section-title"><span class="dot"></span>添削の流れ</div>
+  <div class="flow-wrap">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-content">
+        <div class="flow-title">毎週（好きなタイミングで）報告を送る</div>
+        <div class="flow-desc">上のテンプレートを使ってLINEに送信。週末か週初めがオススメです</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-content">
+        <div class="flow-title">そうたから添削コメントが届く</div>
+        <div class="flow-desc">24時間以内に「よかった点・改善点・来週のアドバイス」をLINEで返信します</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-content">
+        <div class="flow-title">来週の行動に活かす</div>
+        <div class="flow-desc">コメントを踏まえて、来週1つだけ改善してみましょう。積み重ねが資産形成の力になります</div>
+      </div>
+    </div>
   </div>
 
   <div class="warn-box">
-    <span class="w-label">報告方法</span>
-    報告フォーマットは特に決まっていません。週に一度、今の家計の状況や悩んでいることをLINEで送ってください。そこから一人ひとり丁寧に添削します。
+    <span class="w-label">報告はゆるくて大丈夫です</span>
+    完璧な記録じゃなくていいです。「今週なんとなく使いすぎた気がする」くらいの感覚でも送ってください。毎週続けることが一番大切です。
   </div>
-
-  <div class="key-line">
-    一人で振り返るより、<br>
-    <span class="hl">第三者の視点</span>が入ることで改善が早まります
-  </div>
-
-  <a href="https://lin.ee/tXRnQHW" class="line-cta">💬 LINEで振り返りを報告する</a>
-
+  <div class="key-line">「記録して添削してもらう」を続けると<br><span class="hl">半年後に別人のように変わります</span></div>
+  <a href="https://lin.ee/tXRnQHW" class="line-cta">📋 LINEで週次報告を送る</a>
 </div>
 
 <a href="index.html" class="nav-btn">👆 GROWトップに戻る</a>
 
+<script>
+function generate(){
+  const income = document.getElementById('f-income').value;
+  const expense = document.getElementById('f-expense').value;
+  const breakdown = document.getElementById('f-breakdown').value;
+  const nisa = document.getElementById('f-nisa').value;
+  const good = document.getElementById('f-good').value;
+  const bad = document.getElementById('f-bad').value;
+  const next = document.getElementById('f-next').value;
+  const mood = document.querySelector('input[name="mood"]:checked');
+  const moodVal = mood ? mood.value : 'まあまあ普通';
+
+  const balance = (income && expense) ? (parseInt(income.replace(/,/g,'')||0) - parseInt(expense.replace(/,/g,'')||0)).toLocaleString() : '—';
+
+  const today = new Date();
+  const dateStr = `${today.getFullYear()}/${today.getMonth()+1}/${today.getDate()}`;
+
+  let text = `【週次振り返り報告 ${dateStr}】\n\n`;
+  if(income || expense){
+    text += `📊 今週の収支\n`;
+    if(income) text += `・収入: ${parseInt(income.replace(/,/g,'')).toLocaleString()}円\n`;
+    if(expense) text += `・支出: ${parseInt(expense.replace(/,/g,'')).toLocaleString()}円\n`;
+    if(income && expense) text += `・収支: ${balance}円\n`;
+    text += `\n`;
+  }
+  if(breakdown){
+    text += `💸 支出内訳（主なもの）\n${breakdown}\n\n`;
+  }
+  text += `💰 NISA・積立状況\n${nisa}\n\n`;
+  if(good){
+    text += `✅ 今週よかったこと\n${good}\n\n`;
+  }
+  if(bad){
+    text += `📉 今週の反省\n${bad}\n\n`;
+  }
+  if(next){
+    text += `🎯 来週やること\n${next}\n\n`;
+  }
+  text += `💭 モチベーション\n${moodVal}`;
+
+  document.getElementById('output-text').textContent = text;
+  document.getElementById('output-wrap').classList.add('show');
+  document.getElementById('copy-btn').textContent = '📋 テキストをコピーする';
+  document.getElementById('copy-btn').classList.remove('copied');
+  document.getElementById('output-wrap').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function copyText(){
+  const text = document.getElementById('output-text').textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = '✅ コピーしました！LINEに貼り付けて送ってください';
+    btn.classList.add('copied');
+  });
+}
+</script>
 </body>
 </html>

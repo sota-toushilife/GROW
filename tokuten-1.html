@@ -8,99 +8,66 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
   .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
-
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .icon-circle{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,#f3ead6,#e9d9ad);border:1px solid #c9a250;display:flex;align-items:center;justify-content:center;font-size:32px;}
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .icon-circle{
-    width:72px;height:72px;border-radius:50%;margin:0 auto 18px;
-    background:linear-gradient(135deg,#f3ead6,#e9d9ad);border:1px solid #c9a250;
-    display:flex;align-items:center;justify-content:center;font-size:32px;
-  }
-
-  .power-card{
-    background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;
-    padding:16px;margin-bottom:10px;
-  }
+  .power-card{background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;padding:16px;margin-bottom:10px;}
   .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
   .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .dot{width:8px;height:8px;border-radius:50%;background:#c9a250;flex-shrink:0;}
 
-  .warn-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
-  }
+  /* 質問例グリッド */
+  .q-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+  .q-chip{background:#fff;border:1px solid #e3d4ad;border-radius:10px;padding:12px 10px;font-size:11.5px;line-height:1.65;color:#4a4536;}
+  .q-chip .qc-icon{font-size:14px;display:block;margin-bottom:4px;}
+  .q-chip .qc-label{font-weight:900;color:#1e2d4d;font-size:11px;display:block;margin-bottom:3px;}
+
+  /* FAQ */
+  .faq-item{background:#fff;border:1px solid #e3d4ad;border-radius:12px;margin-bottom:8px;overflow:hidden;}
+  .faq-header{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;}
+  .faq-q{font-size:13px;font-weight:700;color:#1e2d4d;flex:1;line-height:1.5;}
+  .faq-arrow{color:#c9a250;font-size:14px;transition:transform .25s;flex-shrink:0;}
+  .faq-item.open .faq-arrow{transform:rotate(90deg);}
+  .faq-detail{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .faq-item.open .faq-detail{max-height:300px;}
+  .faq-inner{padding:0 16px 14px;border-top:1px solid #f0e9d6;padding-top:12px;font-size:12.5px;line-height:1.85;color:#5c5748;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
-
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .line-cta{
-    display:block;margin:24px 0 0;
-    color:#fff;font-size:15px;font-weight:900;text-align:center;padding:18px;border-radius:14px;
-    text-decoration:none;background:#06c755;
-    box-shadow:0 6px 20px rgba(6,199,85,.3);
-  }
-
-  .nav-btn{
-    display:block;margin:16px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .line-cta{display:block;margin:24px 0 0;color:#fff;font-size:15px;font-weight:900;text-align:center;padding:18px;border-radius:14px;text-decoration:none;background:#06c755;box-shadow:0 6px 20px rgba(6,199,85,.3);}
+  .nav-btn{display:block;margin:16px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html">← GROWトップに戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">🎁 特典① 回数無制限</div>
   <h1>1ヶ月間LINEサポート</h1>
-  <p>あなたの疑問・不安に、いつでもチャットでお答えします</p>
+  <p>あなたの疑問・不安に、いつでもチャットでお答えします<br>「こんなこと聞いていいのかな」も全部OK</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="icon-circle">💬</div>
-
   <div class="intro-card">
     <div class="q">回数無制限！1ヶ月間LINEサポート</div>
-    <p>“GROW”にご参加いただいた方へ、1ヶ月間のLINE個別対応を行います。あなたの資産形成の疑問や不安に、チャットでいつでもお答えします。どんな小さな質問でも大丈夫です。</p>
+    <p>"GROW"にご参加いただいた方へ、1ヶ月間のLINE個別対応を行います。あなたの資産形成の疑問や不安に、チャットでいつでもお答えします。どんな小さな質問でも大丈夫です。</p>
   </div>
-
   <div class="power-card">
     <div class="p-title">✅ 回数制限なし</div>
-    <div class="p-desc">1ヶ月間、何度でもLINEでご質問いただけます。</div>
+    <div class="p-desc">1ヶ月間、何度でもLINEでご質問いただけます。毎日でも構いません。</div>
   </div>
   <div class="power-card">
     <div class="p-title">✅ どんな内容でもOK</div>
@@ -111,21 +78,51 @@
     <div class="p-desc">ZOOM相談（特典②）と違い、好きなタイミングで文章でやり取りできます。</div>
   </div>
 
+  <!-- 質問例 -->
+  <div class="section-title"><span class="dot"></span>こんな質問が来ています（例）</div>
+  <div class="q-grid">
+    <div class="q-chip"><span class="qc-icon">📊</span><span class="qc-label">NISA設定</span>「楽天証券の積立設定、自分でやったんですが合ってますか？」</div>
+    <div class="q-chip"><span class="qc-icon">💸</span><span class="qc-label">積立額</span>「月3万と5万どっちにするか迷っています…」</div>
+    <div class="q-chip"><span class="qc-icon">📉</span><span class="qc-label">暴落・下落</span>「最近資産が減ってきて不安です。売ったほうがいいですか？」</div>
+    <div class="q-chip"><span class="qc-icon">🏦</span><span class="qc-label">銀行口座</span>「楽天銀行とゆうちょ、どっちをメインにすべきですか？」</div>
+    <div class="q-chip"><span class="qc-icon">💳</span><span class="qc-label">カード</span>「楽天カード作りました。設定で気をつけることありますか？」</div>
+    <div class="q-chip"><span class="qc-icon">🎁</span><span class="qc-label">ふるさと納税</span>「ふるさと納税、いつやるのがベストですか？」</div>
+    <div class="q-chip"><span class="qc-icon">💰</span><span class="qc-label">家計管理</span>「固定費を見直したいけどどこから手をつければいいですか？」</div>
+    <div class="q-chip"><span class="qc-icon">📱</span><span class="qc-label">その他</span>「スマホ代を安くしたいんですが、格安SIMに変えて大丈夫ですか？」</div>
+  </div>
+
+  <!-- よくある質問 -->
+  <div class="section-title"><span class="dot"></span>よくある質問（FAQ）</div>
+  <div class="faq-item">
+    <div class="faq-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="faq-q">Q. 返信はどのくらいで来ますか？</div>
+      <div class="faq-arrow">›</div>
+    </div>
+    <div class="faq-detail"><div class="faq-inner">基本的に24時間以内を目標に返信しています。早い場合は数時間以内に返信します。夜間・早朝は翌日になることもありますのでご了承ください。</div></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="faq-q">Q. どこまでの質問をしていいですか？</div>
+      <div class="faq-arrow">›</div>
+    </div>
+    <div class="faq-detail"><div class="faq-inner">GROWで扱う家計管理・NISA・資産形成に関することは何でもお気軽に聞いてください。「こんなこと聞いていいのか」と思うような些細な疑問でも大丈夫です。個別の銘柄選定や投資の「いくら買ったらいい」などの個別投資判断は、ご本人の意思決定をサポートする形でお答えします。</div></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-header" onclick="this.parentElement.classList.toggle('open')">
+      <div class="faq-q">Q. 1ヶ月以降もサポートを続けてもらえますか？</div>
+      <div class="faq-arrow">›</div>
+    </div>
+    <div class="faq-detail"><div class="faq-inner">1ヶ月のサポート期間終了後は、GROWのLINE公式アカウント上で引き続き連絡いただけます。緊急の相談（暴落時など）は優先的に対応します。継続的なサポートについては期間終了時にご相談ください。</div></div>
+  </div>
+
   <div class="warn-box">
     <span class="w-label">ご利用方法</span>
-    このサポートはLINE上で直接対応します。下のボタンから公式LINEを開き、メッセージを送ってください。
+    このサポートはLINE上で直接対応します。下のボタンから公式LINEを開き、メッセージを送ってください。「GROWで〇〇について聞きたいです」と送ってもらうとスムーズです。
   </div>
-
-  <div class="key-line">
-    一人で抱え込まず、<br>
-    <span class="hl">迷ったらすぐ聞く</span>ことが資産形成の近道です
-  </div>
-
+  <div class="key-line">一人で抱え込まず、<br><span class="hl">迷ったらすぐ聞く</span>ことが資産形成の近道です</div>
   <a href="https://lin.ee/tXRnQHW" class="line-cta">💬 LINEでそうたに質問する</a>
-
 </div>
 
 <a href="index.html" class="nav-btn">👆 GROWトップに戻る</a>
-
 </body>
 </html>

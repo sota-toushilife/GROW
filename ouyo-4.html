@@ -7,141 +7,336 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
-
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .rule-item{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(30,45,77,.06);}
+  .rule-item .ri-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .rule-item .ri-num{width:28px;height:28px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .rule-item .ri-title{font-size:14px;font-weight:900;color:#1e2d4d;}
+  .rule-item .ri-desc{font-size:12.5px;line-height:1.85;color:#4a4536;margin-bottom:8px;}
+  .rule-item .ri-reason{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 8px 8px 0;padding:10px 12px;margin-top:8px;font-size:12px;line-height:1.85;color:#5c5748;}
+  .rule-item .ri-reason b{color:#a5791f;}
 
-  .sheet-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin-bottom:12px;
-  }
-  .sheet-card .sc-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
-  .sheet-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0e9d6;font-size:12.5px;color:#4a4536;}
-  .sheet-row:last-child{border-bottom:none;}
-  .sheet-row .fill{color:#9a9282;font-size:11.5px;}
+  .compare-wrap{display:flex;gap:8px;margin:10px 0 0;}
+  .compare-item{flex:1;border-radius:10px;padding:12px 10px;}
+  .compare-item.bad{background:#fbe9e9;border:1px solid #f0b8b8;}
+  .compare-item.good{background:#edf7ed;border:1px solid #a8d8a8;}
+  .compare-item .ci-mark{font-size:14px;display:block;margin-bottom:4px;}
+  .compare-item .ci-label{font-size:11px;font-weight:900;color:#1e2d4d;margin-bottom:4px;}
+  .compare-item .ci-desc{font-size:11px;line-height:1.65;color:#5c5748;}
 
-  .warn-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
-  }
+  /* リボ払い計算ツール */
+  .ribo-card{background:#fff;border:1.5px solid #e06060;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 4px 16px rgba(200,60,60,.08);}
+  .ribo-card .rc-title{font-size:13px;font-weight:900;color:#c0392b;margin-bottom:3px;}
+  .ribo-card .rc-sub{font-size:11px;color:#9a9282;margin-bottom:14px;}
+  .sim-input-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f7f3ea;}
+  .sim-input-row:last-of-type{border-bottom:none;margin-bottom:12px;}
+  .sim-label{font-size:12.5px;font-weight:700;color:#1e2d4d;flex:1;}
+  .sim-num{width:100px;border:none;border-bottom:1.5px solid #e06060;background:transparent;font-size:14px;font-weight:900;color:#1e2d4d;font-family:'Hiragino Sans',sans-serif;text-align:right;padding:3px 4px;outline:none;-moz-appearance:textfield;}
+  .sim-num::-webkit-inner-spin-button,.sim-num::-webkit-outer-spin-button{-webkit-appearance:none;}
+  .sim-num::placeholder{color:#c9b88a;font-size:12px;font-weight:400;}
+  .sim-unit{font-size:12px;color:#9a9282;white-space:nowrap;}
+  .ribo-results{background:#3c1515;border-radius:12px;padding:16px;margin-top:4px;}
+  .ribo-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(240,100,100,.2);}
+  .ribo-row:last-child{border-bottom:none;}
+  .ribo-row .rr-label{font-size:12px;color:#f0b8b8;}
+  .ribo-row .rr-val{font-size:14px;font-weight:900;color:#fff;}
+  .ribo-row .rr-val.bad{color:#ff9999;font-size:16px;}
+  .ribo-compare{background:#1e2d4d;border-radius:10px;padding:12px;margin-top:10px;font-size:12px;color:#cdd3e0;line-height:1.75;text-align:center;}
+  .ribo-compare b{color:#f3d98a;}
+
+  /* チェックリスト */
+  .wc-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:14px 0;}
+  .wc-card .wc-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:12px;}
+  .prog-wrap{background:#f0e9d6;border-radius:99px;height:8px;margin-bottom:14px;overflow:hidden;}
+  .prog-fill{height:100%;background:linear-gradient(90deg,#c9a250,#f3d98a);border-radius:99px;transition:width .3s;}
+  .prog-txt{font-size:11px;color:#9a9282;margin-top:4px;margin-bottom:14px;text-align:right;}
+  .wc-item{display:flex;align-items:flex-start;gap:10px;padding:11px 10px;border-radius:10px;margin-bottom:6px;border:1.5px solid #e3d4ad;background:#fdf9f2;cursor:pointer;transition:all .2s;user-select:none;}
+  .wc-item.checked{background:#f0f8f0;border-color:#a8d8a8;}
+  .wc-item .wc-circle{width:22px;height:22px;border-radius:50%;border:2px solid #c9a250;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;margin-top:1px;}
+  .wc-item.checked .wc-circle{background:#22c55e;border-color:#22c55e;}
+  .wc-circle-check{font-size:13px;color:#fff;display:none;}
+  .wc-item.checked .wc-circle-check{display:block;}
+  .wc-item .wc-text{font-size:12.5px;color:#1e2d4d;line-height:1.65;}
+  .wc-item.checked .wc-text{color:#9a9282;text-decoration:line-through;}
+  .wc-done{display:none;background:#1e2d4d;border-radius:12px;padding:14px;text-align:center;margin-top:10px;font-size:13px;font-weight:900;color:#f3d98a;line-height:1.7;}
+  .wc-done.show{display:block;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
-
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
-
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
+  .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=ouyo">← 応用編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📙 応用編 ④</div>
   <h1>守るべき禁断のルール</h1>
-  <p>これだけはやってはいけない</p>
+  <p>これを破ると資産形成の全てが台無しになる<br>たった5つのルールで大半の失敗は防げる</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ これだけはやってはいけない！お金を増やす時に守るべきルール！</div>
-    <p>お金を増やす時には絶対に守らなければならない禁断のルールがあります。あなたがこのルールを破ると、今の支出が倍以上に。また、節約できない自分にイライラし散財してしまい、最悪の場合、借金地獄になります。このルールをしっかりと守ることで、堅実的、着実にお金を増やすことができます。</p>
+    <div class="q">✅ どんなに正しく積み立てていても、このルールを1つ破ると全てが崩れる</div>
+    <p>「そんなの知ってる」と思うかもしれませんが、現実に多くの人がここで失敗しています。大事なのは「やってはいけない」と知るだけでなく、「なぜダメなのか」を理解して体に染み込ませることです。</p>
   </div>
-
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">資産形成で絶対に破ってはいけない注意点（総集編チェックシート）</div>
+    <div class="text">ルールを守るだけで大半の失敗は防げる。大事なのは「なぜダメなのか」を理解すること。</div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>絶対に破ってはいけないルール</div>
+  <!-- ルール1: リボ払い -->
+  <div class="rule-item">
+    <div class="ri-header">
+      <div class="ri-num">1</div>
+      <div class="ri-title">🚫 リボ払いは絶対に使わない</div>
+    </div>
+    <div class="ri-desc">「月々の支払いが一定で楽」という宣伝文句に騙されてはいけません。リボ払いは実質年率15〜18%という、投資の平均リターンをはるかに上回る金利がかかります。</div>
+    <div class="compare-wrap">
+      <div class="compare-item bad">
+        <span class="ci-mark">❌</span>
+        <div class="ci-label">リボ払い（年利18%）</div>
+        <div class="ci-desc">10万円を借りると月3,000円返済で3年以上かかり、利息だけで2〜3万円以上支払う</div>
+      </div>
+      <div class="compare-item good">
+        <span class="ci-mark">✅</span>
+        <div class="ci-label">1回払い（金利0%）</div>
+        <div class="ci-desc">使った分だけ翌月払い。金利は一切かからない。これが原則</div>
+      </div>
+    </div>
+  </div>
 
-  <div class="sheet-card">
-    <div class="sc-title">🚫 禁断のルール チェックシート</div>
-    <div class="sheet-row"><span>リボ払いは絶対に使わない</span><span class="fill">□</span></div>
-    <div class="sheet-row"><span>投資資金を生活防衛資金から出さない</span><span class="fill">□</span></div>
-    <div class="sheet-row"><span>個別株・話題の銘柄に手を出さない</span><span class="fill">□</span></div>
-    <div class="sheet-row"><span>暴落時に慌てて売らない（一人で判断しない）</span><span class="fill">□</span></div>
-    <div class="sheet-row"><span>1週間ルールを無視して衝動買いしない</span><span class="fill">□</span></div>
+  <!-- リボ払いコスト計算ツール -->
+  <div class="ribo-card">
+    <div class="rc-title">💸 リボ払いの恐怖を数字で確認する</div>
+    <div class="rc-sub">借入額を入力すると、実際の損失額がわかります（年利18%・最低返済額3,000円の場合）</div>
+    <div class="sim-input-row">
+      <span class="sim-label">リボ払い借入額</span>
+      <input class="sim-num" type="number" id="ribo-amount" placeholder="100" oninput="calcRibo()" style="border-bottom-color:#e06060;">
+      <span class="sim-unit">万円</span>
+    </div>
+    <div class="ribo-results" id="ribo-results" style="display:none;">
+      <div class="ribo-row">
+        <span class="rr-label">月の最低返済額</span>
+        <span class="rr-val" id="r-monthly">—</span>
+      </div>
+      <div class="ribo-row">
+        <span class="rr-label">完済までの期間</span>
+        <span class="rr-val" id="r-months">—</span>
+      </div>
+      <div class="ribo-row">
+        <span class="rr-label">支払う利息の合計</span>
+        <span class="rr-val bad" id="r-interest">—</span>
+      </div>
+      <div class="ribo-row">
+        <span class="rr-label">総支払額（元本＋利息）</span>
+        <span class="rr-val" id="r-total">—</span>
+      </div>
+    </div>
+    <div id="ribo-placeholder" style="background:#3c1515;border-radius:12px;padding:12px;text-align:center;font-size:12px;color:#f0b8b8;margin-top:4px;">借入額を入力してください</div>
+    <div class="ribo-compare" id="ribo-compare" style="display:none;"></div>
+  </div>
+
+  <!-- ルール2: 生活防衛資金 -->
+  <div class="rule-item">
+    <div class="ri-header">
+      <div class="ri-num">2</div>
+      <div class="ri-title">🚫 投資資金を生活防衛資金から出さない</div>
+    </div>
+    <div class="ri-desc">生活防衛資金（生活費3〜6ヶ月分）は「投資しない」お金です。これを崩して投資に回してはいけません。</div>
+    <div class="ri-reason">急な出費（医療費・失業・機器故障など）が起きたとき、生活防衛資金がないと<b>投資中の資産を暴落時に売却せざるを得なくなる</b>。最悪のタイミングで売る羽目になる。</div>
+    <div class="compare-wrap">
+      <div class="compare-item bad">
+        <span class="ci-mark">❌</span>
+        <div class="ci-label">生活防衛資金を崩す</div>
+        <div class="ci-desc">急な出費で投資資産を暴落時に売却→損失確定。積み立て中断→複利の恩恵を失う</div>
+      </div>
+      <div class="compare-item good">
+        <span class="ci-mark">✅</span>
+        <div class="ci-label">別口座で確保する</div>
+        <div class="ci-desc">生活費3〜6ヶ月分を普通預金で確保。急な出費でも投資はそのまま継続</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ルール3: 個別株 -->
+  <div class="rule-item">
+    <div class="ri-header">
+      <div class="ri-num">3</div>
+      <div class="ri-title">🚫 個別株・話題の銘柄に手を出さない</div>
+    </div>
+    <div class="ri-desc">「この株が上がる」「今〇〇株が熱い」という情報でプロ以外が個別株で勝ち続けるのは極めて難しいことが統計的に示されています。</div>
+    <div class="ri-reason">NISAの1,800万円枠を使い切る前から個別株に手を出す必要はありません。<b>インデックス投資で着実に増やすことを徹底</b>した後、余裕資金で挑戦するのが正しい順序。</div>
+    <div class="compare-wrap">
+      <div class="compare-item bad">
+        <span class="ci-mark">❌</span>
+        <div class="ci-label">話題の銘柄に飛びつく</div>
+        <div class="ci-desc">情報が出た時点で株価は既に高騰済み。乗り遅れた高値で買って急落するパターンが多い</div>
+      </div>
+      <div class="compare-item good">
+        <span class="ci-mark">✅</span>
+        <div class="ci-label">インデックス投資を優先</div>
+        <div class="ci-desc">NISA枠を全額オルカン・S&P500に。個別株は余裕資金から・NISA枠使い切った後で</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ルール4: 暴落時に売らない -->
+  <div class="rule-item">
+    <div class="ri-header">
+      <div class="ri-num">4</div>
+      <div class="ri-title">🚫 暴落時に慌てて売らない</div>
+    </div>
+    <div class="ri-desc">暴落は怖いですが、長期投資においては「当たり前に起きること」です。歴史的に見て、どの暴落もその後必ず回復しています。</div>
+    <div class="ri-reason">暴落時に売ることは「<b>安値で売って損を確定させる</b>」行為です。逆に言えば、暴落時に売らずに持ち続けることができれば、それだけで多くの人より資産が増えます。迷ったらまずそうたへ連絡すること。</div>
+    <div class="compare-wrap">
+      <div class="compare-item bad">
+        <span class="ci-mark">❌</span>
+        <div class="ci-label">「もう売ろう」と慌てる</div>
+        <div class="ci-desc">安値で損失確定→その後回復を指をくわえて見るだけになる。最もやってはいけない行動</div>
+      </div>
+      <div class="compare-item good">
+        <span class="ci-mark">✅</span>
+        <div class="ci-label">何もしないか、追加で買う</div>
+        <div class="ci-desc">暴落はセール。積み立ては止めずに継続。余裕があれば追加購入のチャンスでもある</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ルール5: 衝動買い -->
+  <div class="rule-item">
+    <div class="ri-header">
+      <div class="ri-num">5</div>
+      <div class="ri-title">🚫 1週間ルールを無視して衝動買いしない</div>
+    </div>
+    <div class="ri-desc">「欲しい」という感情は強力ですが、一時的なものです。基礎編⑧で学んだ1週間ルールを常に適用してください。</div>
+    <div class="ri-reason">衝動買いを繰り返すことで<b>毎月の投資余力が削られていく</b>。積み立て額を下げたくなる心理が生まれ、長期的な資産形成の軸がブレていく。</div>
+    <div class="compare-wrap">
+      <div class="compare-item bad">
+        <span class="ci-mark">❌</span>
+        <div class="ci-label">「欲しい」ですぐ買う</div>
+        <div class="ci-desc">月3,000円の衝動買いを続けると、30年で元本だけで108万円。複利効果も失う</div>
+      </div>
+      <div class="compare-item good">
+        <span class="ci-mark">✅</span>
+        <div class="ci-label">1週間待ってから判断</div>
+        <div class="ci-desc">1週間後も欲しければ本物の欲求。多くの場合は「別に要らなかった」に変わる</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- インタラクティブチェックリスト -->
+  <div class="section-title"><span class="num">✓</span>禁断ルール 定期チェックシート</div>
+  <div class="wc-card">
+    <div class="wc-title">📋 タップしてチェック（定期的に確認しよう）</div>
+    <div class="prog-wrap"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="prog-txt" id="prog-txt">0 / 5</div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">リボ払いを使っていない（クレジットカードは1回払いのみ）</div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">生活防衛資金（3〜6ヶ月分）を別口座で確保できている</div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">個別株・話題の銘柄に手を出していない（NISA枠はインデックスのみ）</div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">暴落・下落時に「売ろうかな」という気持ちになっていない</div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">衝動買いの前に1週間待てている（1週間ルールを実践中）</div>
+    </div>
+    <div class="wc-done" id="wc-done">🎉 全てクリア！<br>このルールを守り続ける限り、大きな失敗はしない</div>
   </div>
 
   <div class="warn-box">
-    <span class="w-label">⚠️ ルールを破るとどうなるか</span>
-    このルールを破ると、今の支出が倍以上になります。また、節約できない自分にイライラし散財してしまい、最悪の場合、借金地獄になります。
+    <span class="w-label">⚠️ 迷ったらすぐそうたへ</span>
+    「これってやってもいい？」という判断に迷ったとき、一人で決めないでください。特に大きな支出・投資の変更は必ず相談を。LINEでいつでも受け付けています。
   </div>
-
-  <div class="divider-note">ルールを守ることで、堅実的・着実にお金を増やす</div>
-
-  <div class="key-line">
-    守るべきルールを守るだけで<br>
-    <span class="hl">堅実にお金は増えていく</span>
-  </div>
-
-  <div class="next-box">
-    <b>次に進むには：</b> 知っているだけで得をする「資産形成の神器」は応用編⑤「隠れ神器3選」で扱います。
-  </div>
-
+  <div class="divider-note">ルールを守ることで、堅実・着実にお金は増えていく</div>
+  <div class="key-line">守るべきルールを守るだけで<br><span class="hl">大半の失敗は防げる</span></div>
+  <div class="next-box"><b>次に進むには：</b> 知っているだけで得をする「資産形成の神器」は応用編⑤「隠れ神器3選」で扱います。</div>
 </div>
 
 <a href="index.html?open=ouyo" class="nav-btn">👆 応用編に戻る</a>
 
+<script>
+  const total = 5;
+  function toggle(el){ el.classList.toggle('checked'); update(); }
+  function update(){
+    const checked = document.querySelectorAll('.wc-item.checked').length;
+    document.getElementById('prog-fill').style.width = (checked/total*100)+'%';
+    document.getElementById('prog-txt').textContent = checked+' / '+total;
+    document.getElementById('wc-done').className = 'wc-done' + (checked===total ? ' show' : '');
+  }
+
+  function fmt(n){ return Math.round(n).toLocaleString(); }
+  function calcRibo(){
+    const a = parseFloat(document.getElementById('ribo-amount').value)||0;
+    const ph = document.getElementById('ribo-placeholder');
+    const res = document.getElementById('ribo-results');
+    const comp = document.getElementById('ribo-compare');
+    if(a<=0){ ph.style.display='block'; res.style.display='none'; comp.style.display='none'; return; }
+    ph.style.display='none'; res.style.display='block'; comp.style.display='block';
+
+    const principal = a * 10000;
+    const monthlyRate = 0.18 / 12;
+    const minPayment = Math.max(3000, principal * 0.03); // 借入額の3%か3000円の大きい方
+
+    // シミュレーション
+    let balance = principal;
+    let totalInterest = 0;
+    let months = 0;
+    while(balance > 0 && months < 600){
+      const interest = balance * monthlyRate;
+      totalInterest += interest;
+      const payment = Math.min(minPayment, balance + interest);
+      balance = balance + interest - payment;
+      months++;
+      if(balance < 1) balance = 0;
+    }
+
+    const totalPayment = principal + totalInterest;
+    const years = Math.floor(months/12);
+    const rem = months % 12;
+    const periodStr = years > 0 ? years+'年'+(rem>0?rem+'ヶ月':'') : months+'ヶ月';
+
+    document.getElementById('r-monthly').textContent = fmt(Math.round(minPayment))+'円';
+    document.getElementById('r-months').textContent = periodStr;
+    document.getElementById('r-interest').textContent = fmt(Math.round(totalInterest))+'円';
+    document.getElementById('r-total').textContent = fmt(Math.round(totalPayment))+'円';
+
+    // 年利5%投資との比較
+    const r = 0.05/12;
+    const fvInvest = minPayment * ((Math.pow(1+r, months)-1)/r);
+    comp.innerHTML = '<b>もし毎月'+fmt(Math.round(minPayment))+'円を投資に回していたら？</b><br>同じ'+periodStr+'後に年利5%複利で <b>約'+fmt(Math.round(fvInvest/10000))+'万円</b> になっていた。<br>リボ払いは資産形成の最大の敵。';
+  }
+</script>
 </body>
 </html>

@@ -3,147 +3,310 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>⑥投資の基礎基本（NISAの仕組み） - GROW</title>
+<title>⑥NISAを始める前に知っておくこと - GROW</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
-
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .info-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin-bottom:12px;box-shadow:0 2px 8px rgba(30,45,77,.05);}
+  .info-card .ic-head{background:#1e2d4d;padding:11px 14px;}
+  .info-card .ic-title{font-size:13.5px;font-weight:900;color:#fff;}
+  .info-card .ic-sub{font-size:11px;color:#c9a250;margin-top:2px;}
+  .info-card .ic-body{padding:14px;}
+  .info-card .ic-body p{font-size:12.5px;line-height:1.85;color:#4a4536;margin-bottom:8px;}
+  .info-card .ic-body p:last-child{margin-bottom:0;}
 
-  .power-card{
-    background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;
-    padding:16px;margin-bottom:10px;
-  }
-  .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
-  .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
+  /* 非課税比較 */
+  .tax-compare{display:flex;gap:8px;margin:12px 0;}
+  .tax-box{flex:1;border-radius:12px;padding:14px 10px;text-align:center;}
+  .tax-box.bad{background:#fbe9e9;border:1px solid #f0b8b8;}
+  .tax-box.good{background:#edf7ed;border:1px solid #a8d8a8;}
+  .tax-box .tb-label{font-size:11px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
+  .tax-box .tb-val{font-size:16px;font-weight:900;color:#1e2d4d;margin-bottom:4px;}
+  .tax-box .tb-desc{font-size:10.5px;color:#5c5748;line-height:1.5;}
 
-  .warn-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
-  }
+  /* NISA枠テーブル */
+  .nisa-table{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin:12px 0;}
+  .nisa-head{background:#1e2d4d;display:flex;padding:9px 14px;font-size:11px;font-weight:900;color:#c9a250;gap:0;}
+  .nisa-head span{flex:1;}
+  .nisa-row{display:flex;padding:11px 14px;border-bottom:1px solid #f0e9d6;gap:0;align-items:center;}
+  .nisa-row:last-child{border-bottom:none;background:#fffcf4;}
+  .nisa-cell{flex:1;font-size:12.5px;color:#4a4536;}
+  .nisa-cell.name{font-weight:700;color:#1e2d4d;}
+  .nisa-cell.gold{font-weight:900;color:#a5791f;}
+
+  /* 積立シミュレーター */
+  .sim-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 4px 16px rgba(30,45,77,.08);}
+  .sim-card .sc-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:3px;}
+  .sim-card .sc-sub{font-size:11px;color:#9a9282;margin-bottom:14px;}
+  .sim-input-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f7f3ea;margin-bottom:14px;}
+  .sim-label{font-size:12.5px;font-weight:700;color:#1e2d4d;flex:1;}
+  .sim-num{width:100px;border:none;border-bottom:1.5px solid #c9a250;background:transparent;font-size:14px;font-weight:900;color:#1e2d4d;font-family:'Hiragino Sans',sans-serif;text-align:right;padding:3px 4px;outline:none;-moz-appearance:textfield;}
+  .sim-num::-webkit-inner-spin-button,.sim-num::-webkit-outer-spin-button{-webkit-appearance:none;}
+  .sim-num::placeholder{color:#c9b88a;font-size:12px;font-weight:400;}
+  .sim-results{display:flex;gap:8px;margin-bottom:10px;}
+  .sim-result-box{flex:1;border-radius:12px;padding:12px 8px;text-align:center;border:1px solid #e3d4ad;background:#f7f3ea;}
+  .sim-result-box .srb-year{font-size:11px;color:#9a9282;margin-bottom:4px;}
+  .sim-result-box .srb-val{font-size:16px;font-weight:900;color:#1e2d4d;}
+  .sim-result-box .srb-unit{font-size:11px;color:#9a9282;}
+  .sim-result-box.gold{background:#fffcf4;border-color:#c9a250;}
+  .sim-result-box.gold .srb-val{color:#a5791f;}
+  .sim-detail{background:#f0f2f8;border-radius:8px;padding:10px 12px;font-size:11.5px;color:#4a4536;line-height:1.7;}
+  .sim-detail span{color:#1e2d4d;font-weight:700;}
+
+  /* オルカンvsSP500 */
+  .fund-compare{display:flex;gap:8px;margin:12px 0;}
+  .fund-card{flex:1;border-radius:14px;padding:14px 12px;border:1.5px solid;}
+  .fund-card.orukan{border-color:#90c7f0;background:#e8f4fd;}
+  .fund-card.sp{border-color:#f0c890;background:#fdf4e8;}
+  .fund-card .fc-name{font-size:14px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
+  .fund-card .fc-desc{font-size:12px;color:#4a4536;line-height:1.65;margin-bottom:8px;}
+  .fc-row{font-size:11.5px;color:#5c5748;padding:3px 0;display:flex;gap:4px;}
+  .fc-row::before{content:"▸";color:#c9a250;}
+
+  /* 暴落対応 */
+  .panic-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin:12px 0;}
+  .panic-head{background:#c0392b;padding:11px 14px;}
+  .panic-head .ph-title{font-size:13.5px;font-weight:900;color:#fff;}
+  .panic-head .ph-sub{font-size:11px;color:#f5c6c0;margin-top:2px;}
+  .panic-body{padding:14px;}
+  .panic-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f7f3ea;}
+  .panic-row:last-child{border-bottom:none;}
+  .panic-tag{flex-shrink:0;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:900;}
+  .panic-tag.ng{background:#fbe9e9;color:#8a3a35;}
+  .panic-tag.ok{background:#eef7ee;color:#2f6b3a;}
+  .panic-text{font-size:12.5px;color:#4a4536;line-height:1.65;padding-top:2px;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
-
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
-
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
+  .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=jissen">← 実践編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📘 実践編 ⑥</div>
-  <h1>投資の基礎基本（NISAの仕組み）</h1>
-  <p>これさえ押さえれば失敗しない</p>
+  <h1>NISAを始める前に知っておくこと</h1>
+  <p>家計を整えたら、次はNISAで増やす番。<br>「なぜ増えるのか」を理解してから始めれば、暴落時にも慌てず続けられる</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ これさえ押さえれば失敗しない。投資の基礎基本を初心者でもわかるように説明します！</div>
-    <p>そもそもNISAって何？なんで増えるの？何を変えればいいの？資産形成初心者がいきなり投資に飛びついて失敗するのは、この基礎基本を飛ばしてしまうからです。ここでは中学生にも分かるレベルで噛み砕いた、NISAの仕組みとお金が増える理由を1から丁寧に解説します。この土台を押さえてから口座開設に進むことで、迷わず自分に合った判断ができるようになります。</p>
+    <div class="q">💡 仕組みを理解せず始めると「暴落でパニックになって売る」が起きる</div>
+    <p>「NISAって何？」「なんで増えるの？」という基礎を飛ばして口座開設すると、暴落のたびにパニックになり途中で辞めてしまいます。これが最大の失敗パターンです。<br><br>仕組みを理解していれば「今は安く買えている」という視点で続けられます。</p>
   </div>
-
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">NISAの仕組みとお金が増える理由</div>
+    <div class="text">NISAは「税金ゼロで複利を使える」最強の制度。仕組みを理解 → 口座開設 → 積立設定 → あとは放置するだけで資産が育つ。</div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>NISAの概要と投資の仕組み</div>
-
-  <div class="power-card">
-    <div class="p-title">NISAとは</div>
-    <div class="p-desc">本来、投資で得た利益には約20%の税金がかかりますが、NISA口座で運用すればその利益がまるごと非課税になる、国が用意した制度です。NISAの概要と投資の仕組みを、わかりやすく解説していきます。</div>
+  <!-- NISA概要 -->
+  <div class="section-title"><span class="num">1</span>NISAとは何か（税金ゼロの国の制度）</div>
+  <div class="info-card">
+    <div class="ic-head">
+      <div class="ic-title">投資の利益に税金がかからない口座</div>
+      <div class="ic-sub">通常は利益の約20%が税金で引かれる → NISAではゼロ</div>
+    </div>
+    <div class="ic-body">
+      <p>本来、投資で得た利益には約20.315%の税金がかかります。100万円の利益が出ても、手元に残るのは約80万円です。NISA口座で運用した利益は<b>まるごと非課税</b>になります。</p>
+    </div>
+  </div>
+  <div class="tax-compare">
+    <div class="tax-box bad">
+      <div class="tb-label">❌ 通常口座</div>
+      <div class="tb-val">100万円の利益</div>
+      <div class="tb-desc">税金（約20%）引かれて<br>手元に約80万円</div>
+    </div>
+    <div class="tax-box good">
+      <div class="tb-label">✅ NISA口座</div>
+      <div class="tb-val">100万円の利益</div>
+      <div class="tb-desc">税金ゼロ！<br>手元に100万円まるごと</div>
+    </div>
   </div>
 
-  <div class="section-title"><span class="num">2</span>オルカン・S&P500が最強な理由</div>
-
-  <div class="power-card">
-    <div class="p-title">世界中・米国の成長にまるごと乗る</div>
-    <div class="p-desc">オルカン（全世界株式）とS&P500（米国の主要企業500社）は、個別の会社を選ぶのではなく、世界や米国経済全体の成長に合わせて資産が増えていく仕組みです。これが「オルカンとS&P500が最強な理由」です。</div>
+  <!-- NISA枠 -->
+  <div class="section-title"><span class="num">2</span>新NISA（2024〜）の枠と使い方</div>
+  <div class="nisa-table">
+    <div class="nisa-head"><span>区分</span><span>年間上限</span><span>月換算</span><span>対象商品</span></div>
+    <div class="nisa-row">
+      <div class="nisa-cell name">つみたて投資枠</div>
+      <div class="nisa-cell">120万円</div>
+      <div class="nisa-cell">月10万円</div>
+      <div class="nisa-cell">投資信託のみ</div>
+    </div>
+    <div class="nisa-row">
+      <div class="nisa-cell name">成長投資枠</div>
+      <div class="nisa-cell">240万円</div>
+      <div class="nisa-cell">月20万円</div>
+      <div class="nisa-cell">株・投信等</div>
+    </div>
+    <div class="nisa-row">
+      <div class="nisa-cell name">生涯上限（合計）</div>
+      <div class="nisa-cell gold">1,800万円</div>
+      <div class="nisa-cell gold">—</div>
+      <div class="nisa-cell">非課税で運用</div>
+    </div>
   </div>
-
   <div class="warn-box">
-    <span class="w-label">⚠️ 基礎を飛ばすと失敗する</span>
-    資産形成初心者がいきなり投資に飛びついて失敗するのは、この基礎基本を飛ばしてしまうからです。仕組みを理解してから始めることが、迷わない判断につながります。
+    <span class="w-label">💡 ほとんどの人は「つみたて投資枠」だけ使えばOK</span>
+    月10万円（年120万円）の積立投資信託（オルカン・S&P500）を設定するだけ。成長投資枠は株式個別銘柄投資など上級者向けなので、最初は気にしなくてよい。
   </div>
 
-  <div class="divider-note">中学生にも分かるレベルで、NISAの仕組みを理解する</div>
-
-  <div class="key-line">
-    仕組みを理解してから<br>
-    <span class="hl">口座開設に進む</span>
+  <!-- 複利 -->
+  <div class="section-title"><span class="num">3</span>複利でお金が増える仕組み</div>
+  <div class="info-card">
+    <div class="ic-head">
+      <div class="ic-title">「利益にも利益がつく」雪だるま効果</div>
+      <div class="ic-sub">時間が長いほど指数関数的に増える</div>
+    </div>
+    <div class="ic-body">
+      <p>元本100万円が年5%増えると105万円。次の年はこの<b>105万円が</b>5%増えて110.25万円。さらに次の年は110.25万円が5%増えて…という「雪だるま式」の成長です。</p>
+      <p>単利（元本だけに利息）なら30年で250万円。複利なら同じ条件で<b>約432万円</b>になります。この差が時間をかけることの価値です。</p>
+    </div>
   </div>
 
-  <div class="next-box">
-    <b>次に進むには：</b> 実際のNISA口座開設から積立設定までの実務は実践編⑦「増やすの核心（NISA口座開設〜積立）」で扱います。
+  <!-- 積立シミュレーター -->
+  <div class="section-title"><span class="num">4</span>積立シミュレーター（自分の金額で試す）</div>
+  <div class="sim-card">
+    <div class="sc-title">📊 毎月の積立額を入力してください</div>
+    <div class="sc-sub">年利5%で複利運用した場合の将来資産を自動計算します</div>
+    <div class="sim-input-row">
+      <span class="sim-label">月の積立額</span>
+      <input class="sim-num" type="number" id="sim-m" placeholder="30000" oninput="calcSim()">
+      <span style="font-size:12px;color:#9a9282;">円/月</span>
+    </div>
+    <div class="sim-results">
+      <div class="sim-result-box">
+        <div class="srb-year">10年後</div>
+        <div class="srb-val" id="sim-10">—</div>
+        <div class="srb-unit">万円</div>
+      </div>
+      <div class="sim-result-box">
+        <div class="srb-year">20年後</div>
+        <div class="srb-val" id="sim-20">—</div>
+        <div class="srb-unit">万円</div>
+      </div>
+      <div class="sim-result-box gold">
+        <div class="srb-year">30年後</div>
+        <div class="srb-val" id="sim-30">—</div>
+        <div class="srb-unit">万円</div>
+      </div>
+    </div>
+    <div class="sim-detail" id="sim-detail">例：月3万円 → 30年後 約2,496万円（元本1,080万円・利益1,416万円）</div>
   </div>
 
+  <!-- オルカンvsSP500 -->
+  <div class="section-title"><span class="num">5</span>オルカン vs S&P500 どちらを選ぶか</div>
+  <div class="fund-compare">
+    <div class="fund-card orukan">
+      <div class="fc-name">🌍 オルカン（全世界株式）</div>
+      <div class="fc-desc">47カ国・約3,000社に分散投資。世界経済全体の成長に乗る。</div>
+      <div class="fc-row">リスク分散が最大</div>
+      <div class="fc-row">1本で全世界に投資済み</div>
+      <div class="fc-row">「とりあえずこれ」でOK</div>
+    </div>
+    <div class="fund-card sp">
+      <div class="fc-name">🇺🇸 S&P500（米国500社）</div>
+      <div class="fc-desc">米国主要500社のみ。現代経済をリードする企業に集中投資。</div>
+      <div class="fc-row">過去実績はオルカンより若干高め</div>
+      <div class="fc-row">米国集中リスクあり</div>
+      <div class="fc-row">米国経済を信じるならこちら</div>
+    </div>
+  </div>
+  <div class="info-card">
+    <div class="ic-head">
+      <div class="ic-title">どちらが正解か？</div>
+      <div class="ic-sub">「選んで長期で続けること」が唯一の正解</div>
+    </div>
+    <div class="ic-body">
+      <p>「どちらが正解か」に正解はありません。重要なのは<b>どちらかを選んで、変えずに長期で続けること</b>です。迷ったら分散が最大のオルカンでOKです。</p>
+      <p>オルカンとS&P500を両方買う必要もありません。オルカンの約60%はすでに米国株です。1本選んで積立設定したら、あとは放置するだけ。</p>
+    </div>
+  </div>
+
+  <!-- 暴落対応 -->
+  <div class="section-title"><span class="num">6</span>暴落が来たときの正しい行動</div>
+  <div class="panic-card">
+    <div class="panic-head">
+      <div class="ph-title">📉 暴落時のNG行動 vs 正しい行動</div>
+      <div class="ph-sub">仕組みを知っていれば「暴落＝チャンス」に見える</div>
+    </div>
+    <div class="panic-body">
+      <div class="panic-row">
+        <span class="panic-tag ng">NG</span>
+        <span class="panic-text">「下がってる！損失が怖い。今すぐ売ろう」→ 安値で売って確定損失。その後の回復を逃す。</span>
+      </div>
+      <div class="panic-row">
+        <span class="panic-tag ng">NG</span>
+        <span class="panic-text">「暴落が続きそうだから積立を一時停止しよう」→ 最も安い時期に買えない。長期リターンを大きく下げる。</span>
+      </div>
+      <div class="panic-row">
+        <span class="panic-tag ok">OK</span>
+        <span class="panic-text">「今は安く買えている。ドルコスト平均法で多く口数が買えるチャンス」→ 設定通りに継続。</span>
+      </div>
+      <div class="panic-row">
+        <span class="panic-tag ok">OK</span>
+        <span class="panic-text">「過去の暴落（リーマン・コロナ等）は全て回復している。長期では上がり続けてきた」→ 歴史を根拠に継続を選択。</span>
+      </div>
+    </div>
+  </div>
+  <div class="warn-box">
+    <span class="w-label">💡 暴落を乗り越えられるのは「仕組みを知っている人」だけ</span>
+    「なぜ積立を続けると増えるのか」を理解していれば、暴落は怖くない。理解がないと感情で動いて最悪のタイミングで売ってしまう。このページを読んだあなたはもう大丈夫。
+  </div>
+
+  <div class="divider-note">仕組みを理解 → 口座開設 → 積立設定 → あとは放置するだけ</div>
+  <div class="key-line">仕組みを知っていれば<br><span class="hl">暴落も「安く買えるチャンス」に見えてくる</span></div>
+  <div class="next-box"><b>次に進むには：</b> 実践編⑦「NISA口座開設〜積立設定の実務」へ。実際の口座開設から積立設定完了までの全ステップを解説します。</div>
 </div>
 
 <a href="index.html?open=jissen" class="nav-btn">👆 実践編に戻る</a>
 
+<script>
+  function fmt(n){ return Math.round(n).toLocaleString(); }
+  function fv(pmt, r, n){ return pmt * ((Math.pow(1+r, n)-1) / r); }
+  function calcSim(){
+    const m = parseFloat(document.getElementById('sim-m').value)||0;
+    if(m<=0){
+      document.getElementById('sim-10').textContent='—';
+      document.getElementById('sim-20').textContent='—';
+      document.getElementById('sim-30').textContent='—';
+      document.getElementById('sim-detail').textContent='例：月3万円 → 30年後 約2,496万円（元本1,080万円・利益1,416万円）';
+      return;
+    }
+    const r = 0.05/12;
+    const v10 = Math.round(fv(m, r, 120)/10000);
+    const v20 = Math.round(fv(m, r, 240)/10000);
+    const v30 = Math.round(fv(m, r, 360)/10000);
+    const p30 = Math.round(m*360/10000);
+    const g30 = v30 - p30;
+    document.getElementById('sim-10').textContent = fmt(v10);
+    document.getElementById('sim-20').textContent = fmt(v20);
+    document.getElementById('sim-30').textContent = fmt(v30);
+    document.getElementById('sim-detail').textContent = '月'+fmt(m)+'円 → 30年後 約'+fmt(v30)+'万円（元本'+fmt(p30)+'万円・利益'+fmt(g30)+'万円）';
+  }
+</script>
 </body>
 </html>

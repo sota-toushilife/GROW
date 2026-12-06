@@ -7,141 +7,243 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
-
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  /* 暴落テーブル */
+  .history-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin:12px 0;}
+  .history-head{background:#1e2d4d;padding:11px 14px;}
+  .history-head .hh-title{font-size:13px;font-weight:900;color:#fff;}
+  .history-head .hh-sub{font-size:11px;color:#c9a250;margin-top:2px;}
+  .h-row{padding:11px 14px;border-bottom:1px solid #f0e9d6;display:flex;flex-direction:column;gap:4px;}
+  .h-row:last-child{border-bottom:none;}
+  .h-event{font-size:12.5px;font-weight:900;color:#1e2d4d;}
+  .h-row-data{display:flex;gap:6px;flex-wrap:wrap;}
+  .h-chip{font-size:11px;padding:2px 9px;border-radius:99px;font-weight:700;}
+  .h-chip.down{background:#fbe9e9;color:#8a3a35;}
+  .h-chip.time{background:#f0f2f8;color:#4a4536;}
+  .h-chip.up{background:#edf7ed;color:#27ae60;}
 
-  .sheet-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin-bottom:12px;
-  }
-  .sheet-card .sc-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
-  .sheet-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0e9d6;font-size:12.5px;color:#4a4536;}
-  .sheet-row:last-child{border-bottom:none;}
-  .sheet-row .fill{color:#9a9282;font-size:11.5px;}
+  /* 比較カード */
+  .compare-wrap{display:flex;gap:8px;margin:12px 0;}
+  .cmp-box{flex:1;border-radius:12px;padding:14px 10px;text-align:center;border:1px solid;}
+  .cmp-box.bad{background:#fbe9e9;border-color:#f0b8b8;}
+  .cmp-box.good{background:#edf7ed;border-color:#a8d8a8;}
+  .cmp-label{font-size:11px;font-weight:900;margin-bottom:8px;}
+  .cmp-box.bad .cmp-label{color:#8a3a35;}
+  .cmp-box.good .cmp-label{color:#2f6b3a;}
+  .cmp-val{font-size:18px;font-weight:900;color:#1e2d4d;margin-bottom:4px;}
+  .cmp-desc{font-size:11px;color:#5c5748;line-height:1.5;}
 
-  .tokuten-link-card{
-    background:#1e2d4d;border-radius:14px;padding:18px;margin:18px 0;color:#fff;
-    box-shadow:0 4px 16px rgba(30,45,77,.2);border:1px solid #c9a250;
-  }
-  .tokuten-link-card .t-label{font-size:11px;color:#c9a250;font-weight:900;letter-spacing:.06em;margin-bottom:6px;}
-  .tokuten-link-card .t-text{font-size:13px;line-height:1.85;}
+  /* 間違い4パターン */
+  .mindset-item{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin-bottom:12px;}
+  .mindset-item .mi-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .mindset-item .mi-num{width:26px;height:26px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .mindset-item .mi-title{font-size:13.5px;font-weight:900;color:#1e2d4d;}
+  .mindset-item .mi-desc{font-size:12.5px;line-height:1.85;color:#4a4536;}
+  .mindset-item .mi-reason{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 8px 8px 0;padding:8px 12px;margin-top:8px;font-size:12px;line-height:1.85;color:#5c5748;}
 
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
+  /* インタラクティブチェックリスト */
+  .wc-list{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin:12px 0;}
+  .wc-head{background:#1e2d4d;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;}
+  .wc-head-title{font-size:13px;font-weight:900;color:#fff;}
+  .wc-head-sub{font-size:11px;color:#c9a250;}
+  .prog-wrap{background:#f7f3ea;padding:10px 14px;border-bottom:1px solid #e3d4ad;display:flex;align-items:center;gap:8px;}
+  .prog-bar{flex:1;height:7px;background:#e3d4ad;border-radius:4px;overflow:hidden;}
+  .prog-fill{height:100%;background:linear-gradient(90deg,#c9a250,#e9d9ad);border-radius:4px;transition:width .3s;}
+  .prog-txt{font-size:11.5px;font-weight:700;color:#a5791f;min-width:36px;text-align:right;}
+  .wc-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-bottom:1px solid #f7f3ea;cursor:pointer;transition:background .15s;user-select:none;}
+  .wc-item:last-child{border-bottom:none;}
+  .wc-item:active{background:#f7f3ea;}
+  .wc-circle{width:22px;height:22px;border-radius:50%;border:2px solid #c9a250;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .2s;}
+  .wc-item.checked .wc-circle{background:#22c55e;border-color:#22c55e;}
+  .wc-circle-check{font-size:13px;color:transparent;}
+  .wc-item.checked .wc-circle-check{color:#fff;}
+  .wc-text{font-size:12.5px;color:#4a4536;line-height:1.65;transition:all .2s;}
+  .wc-subtext{font-size:11px;color:#9a9282;display:block;margin-top:2px;}
+  .wc-item.checked .wc-text{color:#9a9282;text-decoration:line-through;}
+  .wc-done{display:none;background:#edf7ed;border:1px solid #a8d8a8;border-radius:10px;padding:12px 14px;margin:10px 14px 14px;text-align:center;font-size:12.5px;color:#27ae60;font-weight:700;}
+  .wc-done.show{display:block;}
 
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
+  .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
+  .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=ouyo">← 応用編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📙 応用編 ②</div>
   <h1>暴落時の心構え</h1>
-  <p>慌てて売ることが、資産を増やすチャンスを手放す行為</p>
+  <p>暴落は脅威ではなく、資産を加速させるチャンス<br>歴史と数字で「慌てない理由」を理解する</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ 暴落が来ても慌てない！資産形成初心者が絶対に知っておくべき「暴落時の心構え」とは！？</div>
-    <p>資産形成を続けていく中で、必ず訪れるのが株の暴落です。この時にパニックになって売ってしまう人がほとんどですが、それこそが資産を増やすチャンスを自ら手放す行為です。ここでは暴落時に慌てないための心構えと、そのときに見返すべきチェックシートを公開します。これさえあれば、どんな状況や誘惑があっても、自分の投資軸をブラすことなく、淡々と資産を増やし続けられます。</p>
+    <div class="q">💡 「株が下がった！売ろう！」が、資産形成失敗のパターンNo.1</div>
+    <p>暴落のたびに積立を止め、安値で売ってきた人は毎回資産を失います。しかし「暴落は必ず起きる」し「必ず回復してきた」というのが100年以上の歴史的事実です。事実を知っていれば、次の暴落が来ても慌てずに続けられます。</p>
   </div>
-
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">暴落時のチェックシートとメンタル管理</div>
+    <div class="text">暴落は「当たり前の出来事」。歴史を知れば慌てず続けられる。暴落時こそ積み立てのチャンス——止めた人が最も損をする。</div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>暴落時チェックシート</div>
-
-  <div class="sheet-card">
-    <div class="sc-title">📉 暴落時に見返す項目</div>
-    <div class="sheet-row"><span>自分の目標資産額・期間は変わっていないか</span><span class="fill">□</span></div>
-    <div class="sheet-row"><span>長期積み立て分散の方針は変わっていないか</span><span class="fill">□</span></div>
-    <div class="sheet-row"><span>今すぐお金が必要な状況ではないか</span><span class="fill">□</span></div>
-    <div class="sheet-row"><span>売却を考える前に、そうたに連絡したか</span><span class="fill">□</span></div>
+  <!-- 歴史データ -->
+  <div class="section-title"><span class="num">1</span>歴史が証明する「暴落後は必ず回復する」</div>
+  <div class="history-card">
+    <div class="history-head">
+      <div class="hh-title">📊 過去の主な暴落と回復（S&P500ベース）</div>
+      <div class="hh-sub">どの暴落もその後に最高値を更新してきた</div>
+    </div>
+    <div class="h-row">
+      <div class="h-event">2000年 ITバブル崩壊</div>
+      <div class="h-row-data">
+        <span class="h-chip down">▼約49%下落</span>
+        <span class="h-chip time">回復まで約7年</span>
+        <span class="h-chip up">✅ 最高値更新</span>
+      </div>
+    </div>
+    <div class="h-row">
+      <div class="h-event">2008年 リーマンショック</div>
+      <div class="h-row-data">
+        <span class="h-chip down">▼約57%下落</span>
+        <span class="h-chip time">回復まで約5年</span>
+        <span class="h-chip up">✅ 最高値更新</span>
+      </div>
+    </div>
+    <div class="h-row">
+      <div class="h-event">2020年 コロナショック</div>
+      <div class="h-row-data">
+        <span class="h-chip down">▼約34%下落</span>
+        <span class="h-chip time">回復まで約6ヶ月</span>
+        <span class="h-chip up">✅ 最高値更新</span>
+      </div>
+    </div>
+    <div class="h-row">
+      <div class="h-event">2022年 インフレ・利上げ局面</div>
+      <div class="h-row-data">
+        <span class="h-chip down">▼約25%下落</span>
+        <span class="h-chip time">回復まで約2年</span>
+        <span class="h-chip up">✅ 最高値更新</span>
+      </div>
+    </div>
+  </div>
+  <div class="warn-box">
+    <span class="w-label">💡 長期で見ると「暴落は一時的な揺れ」でしかない</span>
+    1950年以降のS&P500の年平均リターンは約10%（インフレ調整後でも約7%）。途中の暴落がいくつあっても、長期保有した人は全員プラスになっています。短期の下落を怖がって売ることが最大の損失原因です。
   </div>
 
-  <div class="tokuten-link-card">
-    <div class="t-label">📞 一人で抱え込まないこと</div>
-    <div class="t-text">暴落のときほど一人で判断すると感情に流されやすくなります。一人で抱え込まず、私への連絡をしてください。</div>
+  <!-- 継続 vs 中断の差 -->
+  <div class="section-title"><span class="num">2</span>「積み立てを止めた人」が実際にどれだけ損をするか</div>
+  <div class="compare-wrap">
+    <div class="cmp-box bad">
+      <div class="cmp-label">❌ 暴落時に6ヶ月止めた人</div>
+      <div class="cmp-val">▲18万円</div>
+      <div class="cmp-desc">月3万円×6ヶ月＝18万円を最安値付近で買い逃す。その後の上昇で購入コストが上がり、取得単価が高止まり。</div>
+    </div>
+    <div class="cmp-box good">
+      <div class="cmp-label">✅ 暴落時も積み立て続けた人</div>
+      <div class="cmp-val">低コスト取得</div>
+      <div class="cmp-desc">下落中は同じ3万円でより多くの口数を購入。「安売りセールで多く買った状態」になり、回復時の利益が増える。</div>
+    </div>
+  </div>
+  <div class="warn-box">
+    <span class="w-label">💡 月3万円積立・コロナショック時の実例で計算すると</span>
+    2020年2〜3月に-34%暴落。同じ3万円で購入できる口数が約1.5倍に増えた。もし積立を6ヶ月止めていたら、その後の回復（+70%超）を最安値付近の口数なしで迎えることになる。継続した人との差は数十万円規模になる。
   </div>
 
-  <div class="divider-note">自分の投資軸をブラさず、淡々と資産を増やし続ける</div>
-
-  <div class="key-line">
-    暴落は、慌てて売る人から<br>
-    <span class="hl">淡々と続ける人へ資産が移る瞬間</span>
+  <!-- 間違い4パターン -->
+  <div class="section-title"><span class="num">3</span>暴落時に陥りやすい4つの間違い</div>
+  <div class="mindset-item">
+    <div class="mi-header"><div class="mi-num">1</div><div class="mi-title">「早く売れば損が少ない」という勘違い</div></div>
+    <div class="mi-desc">暴落の底値は誰にもわかりません。「今が底だ」と思っても、まだ下がり続けることもある。</div>
+    <div class="mi-reason">安値で売って損を確定させた後、回復していくのを見ながら「あのまま持っていれば…」と後悔するのが典型的なパターン。損切りは個別株なら有効な場合もあるが、インデックスファンドには当てはまらない。</div>
+  </div>
+  <div class="mindset-item">
+    <div class="mi-header"><div class="mi-num">2</div><div class="mi-title">「今だけ積み立てを止める」</div></div>
+    <div class="mi-desc">暴落時に積み立てを止めることは、「割安で買えるタイミングをわざわざ逃す」行為です。</div>
+    <div class="mi-reason">ドルコスト平均法の恩恵は「暴落時も買い続けること」で発揮される。止めることで平均取得単価が下がらなくなり、回復後のリターンが大きく落ちる。</div>
+  </div>
+  <div class="mindset-item">
+    <div class="mi-header"><div class="mi-num">3</div><div class="mi-title">SNSやニュースを見て感情的になる</div></div>
+    <div class="mi-desc">暴落時はSNSやニュースが「株価崩壊」「リーマン超え」という煽り見出しで溢れます。これを見るほど感情が揺さぶられます。</div>
+    <div class="mi-reason">暴落時はあえてニュースを見ない・SNSを開かないことを意識する。見るべきは自分のロードマップと目標だけ。媒体は「今が不安な人」に向けて煽ることで収益を得ている。</div>
+  </div>
+  <div class="mindset-item">
+    <div class="mi-header"><div class="mi-num">4</div><div class="mi-title">一人で判断しようとする</div></div>
+    <div class="mi-desc">「自分だけで考えて決断する」ことが最も危険です。感情に流された判断は、後から見ると間違いであることがほとんどです。</div>
+    <div class="mi-reason">迷ったらまず相談。一人で決めないことが最初のルール。暴落時に「売るべきか」という判断を一人でするのは、感情バイアスの影響を最も強く受けるタイミング。</div>
   </div>
 
-  <div class="next-box">
-    <b>次に進むには：</b> 増やしたお金をどう取り崩していくか、その出口戦略は応用編③「NISAの終わり方（出口戦略）」で扱います。
+  <!-- インタラクティブチェックリスト -->
+  <div class="section-title"><span class="num">4</span>暴落時に見返すチェックリスト（タップで確認）</div>
+  <div class="wc-list">
+    <div class="wc-head">
+      <span class="wc-head-title">📉 暴落が来たら必ず確認する</span>
+      <span class="wc-head-sub" id="prog-txt">0 / 5</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">自分の目標資産額・期間は変わっていないか確認した<span class="wc-subtext">暴落で目標が変わるわけではない。ゴールは同じ</span></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">長期・積み立て・分散の方針は変わっていないか確認した<span class="wc-subtext">方針が変わっていないなら何もしなくていい</span></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">今すぐお金が必要な状況ではないか確認した<span class="wc-subtext">生活防衛資金は別口座にある。NISAはまだ触らなくていい</span></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">過去の暴落が全て回復してきた事実を思い出した<span class="wc-subtext">ITバブル・リーマン・コロナ——全部回復して最高値更新</span></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-circle"><span class="wc-circle-check">✓</span></div>
+      <div class="wc-text">売却・積立中断を考える前に相談することにした<span class="wc-subtext">一人で動かない。感情バイアスが最も強いタイミング</span></div>
+    </div>
+    <div class="wc-done" id="wc-done">✅ 全て確認できました。このまま積立を続けてください。暴落時に何もしないことが正解です。</div>
   </div>
 
+  <div class="divider-note">暴落時こそ、積み立てを止めずに続けることが最強の戦略</div>
+  <div class="key-line">暴落は、慌てて売る人から<br><span class="hl">淡々と続ける人へ資産が移る瞬間</span></div>
+  <div class="next-box"><b>次に進むには：</b> 増やしたお金をどう取り崩すか、出口戦略は応用編③「NISAの終わり方（出口戦略）」で扱います。</div>
 </div>
 
 <a href="index.html?open=ouyo" class="nav-btn">👆 応用編に戻る</a>
 
+<script>
+  const total = 5;
+  function toggle(el){ el.classList.toggle('checked'); update(); }
+  function update(){
+    const checked = document.querySelectorAll('.wc-item.checked').length;
+    document.getElementById('prog-fill').style.width = (checked/total*100)+'%';
+    document.getElementById('prog-txt').textContent = checked+' / '+total;
+    document.getElementById('wc-done').className = 'wc-done' + (checked===total ? ' show' : '');
+  }
+</script>
 </body>
 </html>

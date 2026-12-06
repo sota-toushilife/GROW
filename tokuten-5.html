@@ -181,8 +181,10 @@
       <label>想定利回り（年率）</label>
       <select id="rate">
         <option value="2">2%（低リスク想定）</option>
-        <option value="4" selected>4%（標準）</option>
-        <option value="6">6%（やや高リスク想定）</option>
+        <option value="4">4%</option>
+        <option value="5" selected>5%（このコースの基準：オルカン長期平均）</option>
+        <option value="6">6%</option>
+        <option value="7">7%（S&P500長期平均）</option>
       </select>
     </div>
   </div>
@@ -294,24 +296,26 @@
     let advice = '';
     const expenseRatio = income > 0 ? (expense / income) * 100 : 0;
     if(diff < 0){
-      advice = '支出が収入を上回っています。まずは固定費（家賃・通信費・保険・サブスク）から見直し、月の支出を収入の80%以内に収めることを目標にしましょう。';
+      advice = '支出が収入を上回っています。まずは固定費（スマホ・保険・サブスク）から見直しましょう。格安SIMへの変更だけで月5,000〜10,000円の節約になるケースも多いです。収入の80%以内に支出を収めることを最初の目標にしてください。';
     } else if(expenseRatio > 80){
-      advice = '黒字ですが、支出割合がやや高めです。固定費を中心に見直し、投資に回せる金額を増やせる余地があります。';
+      advice = '黒字ですが支出割合が80%超えで、投資に回せる余力が少ない状態です。固定費（特に保険・サブスク・通信費）を1〜2つ見直すだけで、月の投資額を大きく増やせる可能性があります。';
     } else if(expenseRatio > 60){
-      advice = '良いバランスです。この黒字分を毎月自動でNISA口座に積み立てる仕組みを作ると、さらに効率よく資産が増えていきます。';
+      advice = '良いバランスです！黒字' + yen(diff) + '/月を毎月NISAに積み立てる仕組みを作れば、自動で資産が増え続けます。楽天証券の「毎月自動積立」設定をぜひ確認してみてください。';
     } else {
-      advice = '非常に良い収支バランスです。投資額を増やすことで、目標達成までの期間を大きく短縮できる可能性があります。';
+      advice = '非常に優秀な収支バランスです。黒字分の一部をNISAの非課税枠（年360万円）に積極的に使うと、節税しながら資産を増やせます。積立額の増額も検討してみましょう。';
     }
     document.getElementById('rAdvice').textContent = advice;
 
     // 目標別アドバイス
     let goalAdvice = '';
     if(selectedGoal === 'fire'){
-      goalAdvice = 'FIREを目指す場合、一般的に「年間支出の25倍の資産」が一つの目安とされています。年間支出が' + yen(expense*12) + 'なら、目標資産額は約' + yen(expense*12*25) + 'です。黒字分をすべて投資に回すペースで、下記シミュレーションの運用年数を参考にしてください。';
+      const fireTarget = expense * 12 * 25;
+      goalAdvice = 'FIREには「年間支出の25倍の資産（4%ルール）」が目安です。あなたの場合、年間支出' + yen(expense*12) + 'に対して目標資産額は約' + yen(fireTarget) + 'です。黒字分をすべて積み立てるペースで、下記シミュレーションをご確認ください。';
     } else if(selectedGoal === 'semi'){
-      goalAdvice = 'セミリタイアは、生活費の一部を資産収入（配当・取り崩し）でまかない、労働時間を減らす働き方です。まずは生活費の半分程度を資産収入でカバーできる金額を目標にすると現実的です。';
+      const semiTarget = expense * 12 * 12.5;
+      goalAdvice = 'セミリタイアは生活費の半分を資産収入でまかなう状態です。目標資産額の目安は約' + yen(semiTarget) + '（生活費の半分×25倍）です。現在の黒字' + yen(Math.max(diff,0)) + '/月を積み立て続ければ、達成は十分可能です。';
     } else {
-      goalAdvice = '着実な資産形成では、無理のない金額を長期間続けることが最も重要です。黒字分の中から、生活に支障のない範囲で毎月の積立額を決めましょう。';
+      goalAdvice = '着実な資産形成では「続けること」が最優先です。黒字' + yen(Math.max(diff,0)) + '/月を無理なく毎月積み立てるだけで、30年後には大きな差が生まれます。まずは現在の生活を維持しながら積立額を固定しましょう。';
     }
     document.getElementById('rGoalAdvice').textContent = goalAdvice;
 

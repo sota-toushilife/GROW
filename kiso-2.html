@@ -14,10 +14,8 @@
       radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
       #f7f3ea;
   }
-
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
   .hero{
     position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
     border-bottom:3px solid #c9a250;
@@ -28,7 +26,6 @@
   }
   .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
 
   .intro-card{
@@ -51,12 +48,75 @@
     color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
   }
 
-  .power-card{
-    background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;
-    padding:16px;margin-bottom:10px;
+  /* 目標例チップ */
+  .goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}
+  .goal-chip{
+    background:#fff;border:1px solid #e3d4ad;border-radius:12px;padding:14px 12px;
+    text-align:center;cursor:pointer;transition:all .18s ease;
+    box-shadow:0 2px 8px rgba(30,45,77,.06);
   }
-  .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
-  .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
+  .goal-chip:active,.goal-chip.selected{
+    background:#1e2d4d;border-color:#c9a250;
+    box-shadow:0 0 0 2px rgba(201,162,80,.4);
+  }
+  .goal-chip .gc-icon{font-size:22px;margin-bottom:6px;}
+  .goal-chip .gc-name{font-size:11.5px;font-weight:700;color:#4a4536;margin-bottom:4px;}
+  .goal-chip .gc-num{font-size:13px;font-weight:900;color:#1e2d4d;}
+  .goal-chip.selected .gc-name,.goal-chip.selected .gc-num{color:#e9d9ad;}
+  .goal-chip.selected .gc-icon{filter:grayscale(0);}
+
+  /* 計算ツール本体 */
+  .calc-card{
+    background:#fff;border:2px solid #c9a250;border-radius:16px;padding:20px;margin:14px 0;
+    box-shadow:0 6px 24px rgba(30,45,77,.1);
+  }
+  .calc-card .cc-title{
+    font-size:14px;font-weight:900;color:#1e2d4d;margin-bottom:18px;text-align:center;
+  }
+  .input-group{margin-bottom:18px;}
+  .input-group label{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:12.5px;font-weight:700;color:#1e2d4d;margin-bottom:8px;
+  }
+  .input-group label .cur-val{
+    font-size:16px;font-weight:900;color:#a5791f;
+  }
+  input[type=range]{
+    width:100%;-webkit-appearance:none;height:6px;border-radius:3px;
+    background:linear-gradient(90deg, #c9a250 var(--pct,50%), #e3d4ad var(--pct,50%));
+    outline:none;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:22px;height:22px;border-radius:50%;
+    background:#1e2d4d;border:3px solid #c9a250;cursor:pointer;
+  }
+  .rate-row{display:flex;gap:6px;margin-top:4px;}
+  .rate-btn{
+    flex:1;padding:8px 0;border-radius:8px;border:1.5px solid #e3d4ad;
+    background:#fff;font-size:12px;font-weight:700;color:#9a9282;cursor:pointer;
+    transition:all .15s ease;text-align:center;
+  }
+  .rate-btn.active{
+    background:#1e2d4d;border-color:#c9a250;color:#e9d9ad;
+  }
+
+  /* 計算結果 */
+  .result-box{
+    background:#1e2d4d;border-radius:14px;padding:18px;margin-top:16px;
+    text-align:center;
+    transition:all .3s ease;
+  }
+  .result-box .rb-label{font-size:11px;color:#c9a250;font-weight:900;letter-spacing:.08em;margin-bottom:4px;}
+  .result-box .rb-main{font-size:36px;font-weight:900;color:#fff;line-height:1.1;}
+  .result-box .rb-unit{font-size:16px;font-weight:700;}
+  .result-box .rb-sub{font-size:11.5px;color:#a8b4cc;margin-top:8px;line-height:1.6;}
+  .result-box .rb-breakdown{
+    display:flex;justify-content:space-around;margin-top:12px;padding-top:12px;
+    border-top:1px solid rgba(201,162,80,.3);
+  }
+  .result-box .rb-item{text-align:center;}
+  .result-box .rb-item .ri-label{font-size:10.5px;color:#c9a250;font-weight:700;margin-bottom:3px;}
+  .result-box .rb-item .ri-val{font-size:15px;font-weight:900;color:#fff;}
 
   .warn-box{
     background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
@@ -64,42 +124,64 @@
   }
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
 
-  .flow-box{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:16px 0;
+  /* 目標設定シート */
+  .sheet-card{
+    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:14px 0;
   }
-  .flow-step{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#3c3828;padding:6px 0;}
-  .flow-step .fn{color:#1e2d4d;font-weight:900;flex-shrink:0;}
-  .flow-arrow{text-align:center;color:#c9a250;font-size:14px;padding:2px 0;}
+  .sc-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:14px;}
+  .sheet-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:11px 0;border-bottom:1px solid #f0e9d6;font-size:12.5px;color:#4a4536;gap:8px;
+  }
+  .sheet-row:last-child{border-bottom:none;}
+  .sheet-row .sr-label{font-weight:600;flex-shrink:0;}
+  .sr-input{
+    flex:1;border:none;border-bottom:1.5px solid #c9a250;background:transparent;
+    font-size:13px;color:#1e2d4d;font-family:'Hiragino Sans',sans-serif;
+    text-align:right;padding:2px 4px;outline:none;min-width:0;
+  }
+  .sr-input::placeholder{color:#c9b88a;font-size:12px;}
 
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
-
-  .goal-grid{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
-  .goal-chip{
-    background:#fff;border:1px solid #e3d4ad;border-radius:99px;padding:8px 14px;
-    font-size:12px;font-weight:700;color:#1e2d4d;
-  }
+  /* テーブル */
+  .table-wrap{overflow-x:auto;margin:12px 0;}
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  th{background:#1e2d4d;color:#e9d9ad;padding:9px 8px;text-align:center;font-weight:900;}
+  td{padding:8px;text-align:center;border-bottom:1px solid #e3d4ad;color:#4a4536;}
+  tr:nth-child(even) td{background:#faf6ed;}
+  td.hl{font-weight:900;color:#1e2d4d;}
 
   .key-line{
     text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
     padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
   }
   .key-line .hl{color:#a5791f;}
-
+  .divider-note{
+    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
+    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
+  }
   .next-box{
     margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
     font-size:12px;color:#5c5748;line-height:1.85;
   }
   .next-box b{color:#1e2d4d;}
-
   .nav-btn{
     display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
     color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
     text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
     box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
   }
+
+  .tip-row{display:flex;gap:8px;flex-direction:column;margin:12px 0;}
+  .tip-item{
+    display:flex;gap:10px;align-items:flex-start;
+    background:#fff;border:1px solid #e3d4ad;border-radius:10px;padding:12px 14px;
+  }
+  .tip-item .ti-num{
+    flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#1e2d4d;
+    color:#e9d9ad;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;
+  }
+  .tip-item .ti-text{font-size:12.5px;line-height:1.75;color:#4a4536;}
+  .tip-item .ti-text b{color:#1e2d4d;}
 </style>
 </head>
 <body>
@@ -109,62 +191,225 @@
 <div class="hero">
   <div class="chapter-badge">📗 基礎編 ②</div>
   <h1>目標設定の立て方</h1>
-  <p>「いつまでにいくら、何のために」を明確にする技術</p>
+  <p>「いくら・いつまでに」を数字で決めれば<br>月の積立額が自動的に決まる</p>
 </div>
 
 <div class="section-wrap">
 
   <div class="intro-card">
-    <div class="q">✅ 資産形成初心者がやるべき、明確な「目標設定」とは？</div>
-    <p>資産を増やすためには「目標設定」を明確にしていく必要があります。ここが曖昧になってしまうと、途中で挫折してしまいます。そのため、目標は明確に決めておくことが大切です。どうやって目標を立てればいいのかについて詳しく解説します。</p>
+    <div class="q">「なんとなく老後のために貯めたい」では続かない理由</div>
+    <p>「お金を貯めたい」という気持ちはあっても、目標が漠然としている間は行動できません。なぜなら<b>「今月いくら貯めればいいか」がわからない</b>からです。<br><br>「30年後に2,500万円」と決まれば、逆算で「月3万円積み立てれば達成できる」とわかります。目標が数字になった瞬間、行動が変わります。</p>
   </div>
 
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">いつまでにいくら、何のためにを明確にする技術</div>
+    <div class="text">目標を「金額×期間」で数値化 → 逆算で月の積立額を決める → あとは仕組みを作るだけ</div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>なぜ目標設定が必要なのか</div>
+  <!-- STEP1: 目標を選ぶ -->
+  <div class="section-title"><span class="num">1</span>まず「何のために貯めるか」を決める</div>
 
-  <div class="power-card">
-    <div class="p-title">目標があいまいだと、途中で元に戻ってしまう</div>
-    <div class="p-desc">そもそも、なんのために資産形成をしたいかを決めないと、途中で何のために資産形成をしているかわからなくなり、途中で元の自分に戻ってしまいます。「今じゃなくていいや」と先延ばしにしてしまうので、心から本音で絶対に手に入れたい目標を立てることが大事です。</p>
+  <p style="font-size:12.5px;color:#4a4536;line-height:1.8;margin-bottom:12px;">下のカードをタップして、今一番近い目標を選んでみましょう。</p>
+
+  <div class="goal-grid" id="goalGrid">
+    <div class="goal-chip" onclick="selectGoal(this, 2500, 30)" data-amt="2500" data-yr="30">
+      <div class="gc-icon">🏠</div>
+      <div class="gc-name">老後資金</div>
+      <div class="gc-num">2,000〜3,000万円</div>
+    </div>
+    <div class="goal-chip" onclick="selectGoal(this, 800, 18)" data-amt="800" data-yr="18">
+      <div class="gc-icon">🎓</div>
+      <div class="gc-name">教育費（子1人）</div>
+      <div class="gc-num">約800万円</div>
+    </div>
+    <div class="goal-chip" onclick="selectGoal(this, 700, 10)" data-amt="700" data-yr="10">
+      <div class="gc-icon">🏡</div>
+      <div class="gc-name">住宅頭金</div>
+      <div class="gc-num">500〜1,000万円</div>
+    </div>
+    <div class="goal-chip" onclick="selectGoal(this, 0, 0)">
+      <div class="gc-icon">🎯</div>
+      <div class="gc-name">自分で決める</div>
+      <div class="gc-num">↓ 下で入力</div>
+    </div>
   </div>
 
-  <div class="section-title"><span class="num">2</span>目標の立て方：2つのステップ</div>
+  <!-- STEP2: 計算ツール -->
+  <div class="section-title"><span class="num">2</span>逆算計算ツール — 月いくら積み立てれば届く？</div>
 
-  <div class="flow-box">
-    <div class="flow-step"><span class="fn">①</span> まず何のために資産形成をしたいのか決める</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">②</span> それはいつまでにいくら必要なのかを計算する</div>
+  <div class="calc-card">
+    <div class="cc-title">📐 目標から月の積立額を逆算する</div>
+
+    <div class="input-group">
+      <label>目標金額<span class="cur-val" id="dispAmt">2,500万円</span></label>
+      <input type="range" id="sliderAmt" min="100" max="5000" step="50" value="2500"
+        oninput="updateCalc()" style="--pct:48%">
+    </div>
+
+    <div class="input-group">
+      <label>積立期間<span class="cur-val" id="dispYr">30年</span></label>
+      <input type="range" id="sliderYr" min="5" max="40" step="1" value="30"
+        oninput="updateCalc()" style="--pct:62.5%">
+    </div>
+
+    <div class="input-group">
+      <label>想定年利（運用成果は変動します）</label>
+      <div class="rate-row" id="rateRow">
+        <div class="rate-btn" onclick="setRate(3)">3%<br><span style="font-size:10px;font-weight:400;">やや保守的</span></div>
+        <div class="rate-btn active" onclick="setRate(5)">5%<br><span style="font-size:10px;font-weight:400;">標準</span></div>
+        <div class="rate-btn" onclick="setRate(7)">7%<br><span style="font-size:10px;font-weight:400;">長期平均</span></div>
+      </div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="rb-label">必要な月の積立額</div>
+      <div class="rb-main" id="resultMain">―<span class="rb-unit">万円</span></div>
+      <div class="rb-sub" id="resultSub">スライダーを動かすと自動計算されます</div>
+      <div class="rb-breakdown" id="resultBreakdown" style="display:none">
+        <div class="rb-item"><div class="ri-label">元本合計</div><div class="ri-val" id="brkPrincipal">―</div></div>
+        <div class="rb-item"><div class="ri-label">運用で増える分</div><div class="ri-val" id="brkGain">―</div></div>
+        <div class="rb-item"><div class="ri-label">最終資産</div><div class="ri-val" id="brkTotal">―</div></div>
+      </div>
+    </div>
   </div>
 
   <div class="warn-box">
-    <span class="w-label">💡 最初から完璧じゃなくていい</span>
-    老後資金なのか、今使えるお金を増やしたいのか、子供の教育費なのか、FIREして仕事を辞めたいのか。人によって目標はさまざまでOKです。
+    <span class="w-label">💡 月1万円でも始める価値がある</span>
+    月1万円×30年（年利5%）＝約832万円。目標金額に届かなくても、「積み立て続ける習慣」そのものに大きな価値があります。金額は後から増やせます。まず始めることが大事。
   </div>
 
-  <div class="goal-grid">
-    <div class="goal-chip">老後資金</div>
-    <div class="goal-chip">今使えるお金を増やす</div>
-    <div class="goal-chip">子供の教育費</div>
-    <div class="goal-chip">FIRE・仕事を辞める</div>
+  <!-- STEP3: 比較表 -->
+  <div class="section-title"><span class="num">3</span>月の積立額別シミュレーション（年利5%・30年）</div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>月の積立額</th><th>元本合計</th><th>30年後の資産</th><th>運用益</th></tr>
+      <tr><td class="hl">1万円</td><td>360万円</td><td>約832万円</td><td>+472万円</td></tr>
+      <tr><td class="hl">2万円</td><td>720万円</td><td>約1,663万円</td><td>+943万円</td></tr>
+      <tr><td class="hl">3万円</td><td>1,080万円</td><td>約2,495万円</td><td>+1,415万円</td></tr>
+      <tr><td class="hl">5万円</td><td>1,800万円</td><td>約4,159万円</td><td>+2,359万円</td></tr>
+    </table>
+  </div>
+  <div style="font-size:11px;color:#9a9282;text-align:center;margin-top:4px;">※年利5%・30年複利計算。運用成果を保証するものではありません。</div>
+
+  <!-- STEP4: 目標設定のコツ -->
+  <div class="section-title"><span class="num">4</span>目標が続く人の3つのコツ</div>
+
+  <div class="tip-row">
+    <div class="tip-item">
+      <div class="ti-num">1</div>
+      <div class="ti-text"><b>目標は「1つ」に絞る</b><br>老後資金・教育費・住宅頭金を同時に追うと、全部が中途半端になる。まず「今一番大事な目標」に集中して積立額を決める。</div>
+    </div>
+    <div class="tip-item">
+      <div class="ti-num">2</div>
+      <div class="ti-text"><b>「難しい目標」より「続けられる目標」を選ぶ</b><br>月5万円が難しければ月2万円でいい。大事なのは金額より「継続」。続けながら増額するほうが圧倒的に強い。</div>
+    </div>
+    <div class="tip-item">
+      <div class="ti-num">3</div>
+      <div class="ti-text"><b>目標を「見える場所」に置く</b><br>スマホの待ち受けにしたり、メモ帳に書いたりして、定期的に目に入る状態にする。目標を「見る頻度」と「行動の継続率」は比例します。</div>
+    </div>
   </div>
 
-  <div class="divider-note">②で出た数字が、あなたの「目標金額」になる</div>
+  <!-- STEP5: 記入シート -->
+  <div class="section-title"><span class="num">5</span>自分の目標を書き込む</div>
+
+  <div class="sheet-card">
+    <div class="sc-title">📋 私の目標設定シート</div>
+    <div class="sheet-row"><span class="sr-label">何のために貯めるか</span><input class="sr-input" type="text" placeholder="例：老後の安心のため"></div>
+    <div class="sheet-row"><span class="sr-label">目標金額</span><input class="sr-input" type="text" placeholder="例：2,500万円"></div>
+    <div class="sheet-row"><span class="sr-label">目標までの期間</span><input class="sr-input" type="text" placeholder="例：30年後（60歳）"></div>
+    <div class="sheet-row"><span class="sr-label">月の積立額（逆算）</span><input class="sr-input" type="text" placeholder="例：3万円/月"></div>
+    <div class="sheet-row"><span class="sr-label">現在の貯蓄残高</span><input class="sr-input" type="text" placeholder="例：50万円"></div>
+  </div>
+
+  <div class="divider-note">「何のために・いくら・いつまでに」が決まると、行動が変わる</div>
 
   <div class="key-line">
-    心から本音で<br>
-    <span class="hl">絶対に手に入れたい目標</span>を立てることが大事
+    目標は「気持ち」ではなく<br>
+    <span class="hl">「数字」で決める</span>
   </div>
 
   <div class="next-box">
-    <b>次に進むには：</b> ここで出した目標金額を達成するための<b>具体的手順とロードマップの作成</b>は、応用編①「あなただけのロードマップ設計」で扱います。
+    <b>次に進むには：</b> 目標が決まったら、次は余計なお金の流出を止めることが大事です。基礎編③「浪費習慣を断つ方法」で、浪費の仕組みと断ち方を学びましょう。
   </div>
 
 </div>
 
 <a href="index.html?open=kiso" class="nav-btn">👆 基礎編に戻る</a>
+
+<script>
+  let rate = 5;
+
+  function selectGoal(el, amt, yr) {
+    document.querySelectorAll('.goal-chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    if (amt > 0) {
+      document.getElementById('sliderAmt').value = amt;
+      document.getElementById('sliderYr').value = yr;
+    }
+    updateCalc();
+  }
+
+  function setRate(r) {
+    rate = r;
+    document.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    updateCalc();
+  }
+
+  function updateCalc() {
+    const amt = parseInt(document.getElementById('sliderAmt').value);
+    const yr = parseInt(document.getElementById('sliderYr').value);
+    const months = yr * 12;
+    const monthlyRate = rate / 100 / 12;
+
+    document.getElementById('dispAmt').textContent = amt.toLocaleString() + '万円';
+    document.getElementById('dispYr').textContent = yr + '年';
+
+    // スライダーのグラデーション更新
+    const sliderAmt = document.getElementById('sliderAmt');
+    const pctAmt = ((amt - 100) / (5000 - 100)) * 100;
+    sliderAmt.style.setProperty('--pct', pctAmt + '%');
+
+    const sliderYr = document.getElementById('sliderYr');
+    const pctYr = ((yr - 5) / (40 - 5)) * 100;
+    sliderYr.style.setProperty('--pct', pctYr + '%');
+
+    // 逆算: 目標額 = PMT × [(1+r)^n - 1] / r
+    // PMT = 目標額 × r / [(1+r)^n - 1]
+    const targetYen = amt * 10000;
+    let monthlyYen;
+    if (monthlyRate === 0) {
+      monthlyYen = targetYen / months;
+    } else {
+      monthlyYen = targetYen * monthlyRate / (Math.pow(1 + monthlyRate, months) - 1);
+    }
+    const monthlyMan = monthlyYen / 10000;
+
+    // 表示更新
+    const mainEl = document.getElementById('resultMain');
+    if (monthlyMan < 0.1) {
+      mainEl.innerHTML = '約' + Math.round(monthlyYen / 100) * 100 + '<span class="rb-unit">円</span>';
+    } else {
+      mainEl.innerHTML = '約' + Math.round(monthlyMan * 10) / 10 + '<span class="rb-unit">万円</span>/月';
+    }
+
+    // 内訳計算
+    const principal = monthlyYen * months;
+    const gain = targetYen - principal;
+
+    document.getElementById('brkPrincipal').textContent = Math.round(principal / 10000) + '万円';
+    document.getElementById('brkGain').textContent = '+' + Math.round(Math.max(0, gain) / 10000) + '万円';
+    document.getElementById('brkTotal').textContent = amt.toLocaleString() + '万円';
+
+    document.getElementById('resultBreakdown').style.display = 'flex';
+    document.getElementById('resultSub').textContent =
+      '年利' + rate + '%・' + yr + '年間で' + amt.toLocaleString() + '万円を目指す場合';
+  }
+
+  // 初期計算
+  updateCalc();
+</script>
 
 </body>
 </html>

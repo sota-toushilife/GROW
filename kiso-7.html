@@ -7,160 +7,269 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
 
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
-  .flow-box{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:16px 0;
-  }
-  .flow-step{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#3c3828;padding:6px 0;}
-  .flow-step .fn{color:#1e2d4d;font-weight:900;flex-shrink:0;}
-  .flow-arrow{text-align:center;color:#c9a250;font-size:14px;padding:2px 0;}
+  .info-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(30,45,77,.05);}
+  .info-card .ic-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:8px;}
+  .info-card p{font-size:12.5px;line-height:1.85;color:#4a4536;}
 
-  .power-card{
-    background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;
-    padding:16px;margin-bottom:10px;
-  }
-  .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
-  .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
+  .flow-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin-bottom:12px;}
+  .flow-card .fc-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;}
+  .flow-step{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f7f3ea;}
+  .flow-step:last-child{border-bottom:none;}
+  .flow-step .fs-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+  .flow-step .fs-body{font-size:12.5px;color:#4a4536;line-height:1.7;}
+  .flow-step .fs-body b{color:#1e2d4d;}
+  .flow-step .fs-body .sub{display:block;font-size:11px;color:#9a9282;margin-top:3px;}
 
-  .warn-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
-  }
+  /* ケース別カード */
+  .case-card{border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 16px rgba(30,45,77,.07);}
+  .case-head{padding:12px 16px;display:flex;align-items:center;gap:8px;}
+  .case-head.ok{background:#1e4a2d;}
+  .case-head.warn{background:#4a3c1e;}
+  .case-head.bad{background:#4a1e1e;}
+  .case-head .ch-badge{font-size:11px;font-weight:900;padding:3px 10px;border-radius:99px;white-space:nowrap;}
+  .case-head.ok .ch-badge{background:#22a05e;color:#fff;}
+  .case-head.warn .ch-badge{background:#c9a250;color:#1e2d4d;}
+  .case-head.bad .ch-badge{background:#c0392b;color:#fff;}
+  .case-head .ch-title{font-size:13px;font-weight:900;color:#fff;}
+  .case-body{background:#fff;border:1px solid #e3d4ad;border-top:none;padding:14px 16px;}
+  .case-body p{font-size:12.5px;line-height:1.85;color:#4a4536;margin-bottom:10px;}
+  .action-list{margin-top:8px;}
+  .action-item{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid #f7f3ea;font-size:12px;color:#4a4536;line-height:1.65;}
+  .action-item:last-child{border-bottom:none;}
+  .action-item .ai-num{flex-shrink:0;width:18px;height:18px;border-radius:50%;background:#1e2d4d;color:#e9d9ad;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+
+  /* 優先順位表 */
+  .priority-table{background:#fff;border:1px solid #e3d4ad;border-radius:14px;overflow:hidden;margin-bottom:14px;}
+  .pt-head{background:#1e2d4d;padding:12px 16px;font-size:12px;font-weight:900;color:#e9d9ad;display:grid;grid-template-columns:28px 1fr 100px;gap:8px;}
+  .pt-row{padding:11px 16px;display:grid;grid-template-columns:28px 1fr 100px;gap:8px;border-bottom:1px solid #f0e9d6;align-items:center;}
+  .pt-row:last-child{border-bottom:none;}
+  .pt-row .pr-num{font-size:13px;font-weight:900;color:#c9a250;}
+  .pt-row .pr-label{font-size:12.5px;color:#1e2d4d;font-weight:700;line-height:1.5;}
+  .pt-row .pr-label small{display:block;font-size:11px;color:#9a9282;font-weight:400;}
+  .pt-row .pr-cond{font-size:11px;color:#9a9282;line-height:1.5;}
+
+  /* 固定費削減ランキング */
+  .rank-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin-bottom:12px;}
+  .rank-card .rc-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;}
+  .rank-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f7f3ea;}
+  .rank-row:last-child{border-bottom:none;}
+  .rank-row .rr-rank{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#1e2d4d;color:#e9d9ad;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+  .rank-row .rr-label{flex:1;font-size:12.5px;color:#4a4536;line-height:1.5;}
+  .rank-row .rr-label b{color:#1e2d4d;display:block;}
+  .rank-row .rr-effect{font-size:12px;font-weight:700;color:#a5791f;white-space:nowrap;}
+
+  /* 負債判断 */
+  .debt-judge{display:flex;gap:8px;margin:12px 0;}
+  .dj-item{flex:1;border-radius:12px;padding:12px;font-size:12px;line-height:1.7;}
+  .dj-item.red{background:#fbe9e9;color:#8a3a35;border:1px solid #e8b0a8;}
+  .dj-item.yellow{background:#fbf3e3;color:#7a5a1a;border:1px solid #c9a250;}
+  .dj-item.green{background:#eef7ee;color:#2f6b3a;border:1px solid #a8d8a8;}
+  .dj-item .dj-label{font-weight:900;font-size:11px;display:block;margin-bottom:6px;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
+  .point-box{background:#eef7ee;border-left:3px solid #22a05e;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#2f4a35;}
+  .point-box .p-label{font-weight:900;color:#1a7a4a;margin-bottom:4px;display:block;}
 
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
-
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
+  .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=kiso">← 基礎編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📗 基礎編 ⑦</div>
   <h1>自己分析の書き方</h1>
-  <p>⑥のシートを初心者でも迷わず書ける手順</p>
+  <p>⑥のシートを埋めたら、次に何をすればいいか<br>数字の「読み解き方」と「行動への変換」を解説</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ 具体的にどうやって書き出すの？というあなたの不安を解消！初心者でもできる「自己分析」方法を1から解説！</div>
-    <p>資産形成初心者がまずやるべきなのは、自分のお金のことを書き出すこと。分析しやすい、わかりやすい、自己分析シートの書き方を初心者でもわかるように丁寧に解説します。ここではあなたのお金の動きも徹底的に分析します。</p>
+    <div class="q">📊 分析した数字を「行動」に変換する方法</div>
+    <p>⑥のシートに数字を入れただけでは終わりません。大事なのは「この数字から何を読み取って、次に何をするか」です。<br><br>収支がプラスか・防衛資金が足りているか・負債の金利はどのくらいか。これらを組み合わせて「今すぐやるべきことの優先順位」を決めます。</p>
   </div>
-
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">基礎編⑥シートの記入手順を初心者向けに解説</div>
+    <div class="text">① 収支パターンを判断 → ② 優先順位を決める（防衛資金→投資→その他）→ ③ 負債の金利を確認して返済と投資の順序を決める</div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>なぜ「今の現状を知る」ことが大事なのか</div>
-
-  <div class="power-card">
-    <div class="p-title">現状を知らなければ、改善もできない</div>
-    <div class="p-desc">今の自分のお金の流れを知らないまま資産形成を始めても、何を削れば増えるのか、どこにお金が流れているのかが分からず、行動に繋がりません。まず「見える化」することが、すべての第一歩です。</div>
-  </div>
-
-  <div class="section-title"><span class="num">2</span>⑥シートの記入手順</div>
-
-  <div class="flow-box">
-    <div class="flow-step"><span class="fn">①</span> 目標設定シートを書く（目標資産額・いつまでに・何がしたいか）</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">②</span> 資産シートを書く（収入・銀行口座・証券口座の残高）</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">③</span> 支出シートを書く（固定費→変動費の順）</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">④</span> 「収入－支出」でいくら余剰があるか確認する</div>
+  <!-- STEP1: シートの書き方 -->
+  <div class="section-title"><span class="num">1</span>シートの書き方（所要30分）</div>
+  <div class="flow-card">
+    <div class="fc-title">📱 マネーフォワードMEを使った記入手順</div>
+    <div class="flow-step">
+      <span class="fs-num">1</span>
+      <div class="fs-body"><b>「マネーフォワードME」をインストール・口座連携する</b><span class="sub">銀行口座・クレジットカードを連携すると過去の支出が自動で分類される。5〜10分で完了。</span></div>
+    </div>
+    <div class="flow-step">
+      <span class="fs-num">2</span>
+      <div class="fs-body"><b>直近3ヶ月の支出カテゴリを確認する</b><span class="sub">「家計簿」タブ → 月ごとの支出一覧。食費・日用品・娯楽などのカテゴリ別金額を確認。3ヶ月平均を出すと精度が上がる。</span></div>
+    </div>
+    <div class="flow-step">
+      <span class="fs-num">3</span>
+      <div class="fs-body"><b>⑥のシートに実際の金額を入力する</b><span class="sub">アプリの数字を見ながら各欄を埋める。「大体これくらい」で構わない。完璧を目指すより「書き切ること」が先。</span></div>
+    </div>
+    <div class="flow-step">
+      <span class="fs-num">4</span>
+      <div class="fs-body"><b>「月の余剰」を確認する</b><span class="sub">⑥のシートで自動計算される「月収入 − 月支出」の数字を確認。ここから次のステップが決まる。</span></div>
+    </div>
+    <div class="flow-step">
+      <span class="fs-num">5</span>
+      <div class="fs-body"><b>月1回、5分だけ更新する</b><span class="sub">毎月初に「先月の数字」を更新するだけでOK。これだけで家計把握の習慣が続く。</span></div>
+    </div>
   </div>
 
   <div class="warn-box">
-    <span class="w-label">💡 正確さより「まず書く」ことが大事</span>
-    家計簿アプリやクレジットカードの履歴、銀行アプリを見ながら、おおよその数字でいいので書き出しましょう。1円単位の正確さより、全体像を把握することが目的です。
+    <span class="w-label">💡 完璧に書けなくていい</span>
+    最初から全部の金額を正確に把握できる人はいません。まず「大体この金額」で埋めてスタート。毎月更新するうちに精度が上がります。
   </div>
 
-  <div class="power-card">
-    <div class="p-title">固定費から書く理由</div>
-    <div class="p-desc">固定費は毎月ほぼ同じ金額がかかるため、変動費より先に把握しやすく、見直しの効果も大きいからです。基礎編④「資産形成の土台」の「貯める力」とも直結します。</div>
+  <!-- STEP2: 収支パターン別 -->
+  <div class="section-title"><span class="num">2</span>収支パターン別「次にやること」</div>
+
+  <div class="case-card">
+    <div class="case-head ok">
+      <span class="ch-badge">✅ パターンA</span>
+      <span class="ch-title">収支がプラス・余剰が月収入の10%以上ある</span>
+    </div>
+    <div class="case-body">
+      <p>理想的な状態です。すぐに積立を始められます。</p>
+      <div class="action-list">
+        <div class="action-item"><span class="ai-num">1</span>防衛資金（月支出×3〜6ヶ月分）が貯まっているか確認</div>
+        <div class="action-item"><span class="ai-num">2</span>NISA口座を開設して積立設定（余剰の50%を目安）</div>
+        <div class="action-item"><span class="ai-num">3</span>残りの50%を防衛資金の積み増しまたは普通預金に</div>
+        <div class="action-item"><span class="ai-num">4</span>防衛資金が目標額に達したらNISAの積立額を増やす</div>
+      </div>
+    </div>
   </div>
 
-  <div class="divider-note">今の現状を知ることが、資産形成の第一歩</div>
-
-  <div class="key-line">
-    まずは「現状」を<br>
-    <span class="hl">全部書き出す</span>ことから始める
+  <div class="case-card">
+    <div class="case-head warn">
+      <span class="ch-badge">⚠️ パターンB</span>
+      <span class="ch-title">収支プラスだが余剰が月収入の10%未満</span>
+    </div>
+    <div class="case-body">
+      <p>積立は始められますが、原資が少なめ。まず固定費の見直しで余剰を増やします。</p>
+      <div class="action-list">
+        <div class="action-item"><span class="ai-num">1</span>固定費を1項目だけ見直す（通信費・保険・サブスクが削りやすい）</div>
+        <div class="action-item"><span class="ai-num">2</span>月3,000〜5,000円でもいいので今すぐNISAを開始する（少額でも時間が大事）</div>
+        <div class="action-item"><span class="ai-num">3</span>固定費削減が進むたびに積立額を増やしていく</div>
+      </div>
+    </div>
   </div>
 
-  <div class="next-box">
-    <b>次に進むには：</b> 書き出した支出の中から「無駄な浪費」を見つける視点は基礎編③「浪費習慣を断つ方法」、具体的な節約の仕組み化は実践編①「増える家計の極意」で扱います。
+  <div class="case-card">
+    <div class="case-head bad">
+      <span class="ch-badge">🚨 パターンC</span>
+      <span class="ch-title">収支がマイナス（支出 ＞ 収入）</span>
+    </div>
+    <div class="case-body">
+      <p>このまま投資を始めても積立を続けられません。まず家計の立て直しを最優先に。</p>
+      <div class="action-list">
+        <div class="action-item"><span class="ai-num">1</span>固定費を最低2項目削減して収支をプラスにする</div>
+        <div class="action-item"><span class="ai-num">2</span>サブスク・使っていない保険・格安SIMへの乗り換えから手をつける</div>
+        <div class="action-item"><span class="ai-num">3</span>収支がプラスになったら、パターンBの手順へ移行する</div>
+      </div>
+    </div>
   </div>
 
-</div>
+  <!-- STEP3: 優先順位 -->
+  <div class="section-title"><span class="num">3</span>やるべきことの優先順位</div>
 
-<a href="index.html?open=kiso" class="nav-btn">👆 基礎編に戻る</a>
+  <div class="priority-table">
+    <div class="pt-head"><span>順位</span><span>やること</span><span>条件</span></div>
+    <div class="pt-row">
+      <span class="pr-num">①</span>
+      <div class="pr-label">高金利負債の返済<small>消費者金融・カードローンなど</small></div>
+      <div class="pr-cond">金利15%以上の場合は投資より先に</div>
+    </div>
+    <div class="pt-row">
+      <span class="pr-num">②</span>
+      <div class="pr-label">生活防衛資金の積立<small>月支出×3〜6ヶ月分を別口座に</small></div>
+      <div class="pr-cond">投資と並行でOK（同時に積み立てる）</div>
+    </div>
+    <div class="pt-row">
+      <span class="pr-num">③</span>
+      <div class="pr-label">NISA積立を開始<small>少額でも今すぐスタート</small></div>
+      <div class="pr-cond">防衛資金が0円でも少額から始める</div>
+    </div>
+    <div class="pt-row">
+      <span class="pr-num">④</span>
+      <div class="pr-label">積立額を段階的に増やす<small>固定費削減・収入増加に合わせて</small></div>
+      <div class="pr-cond">防衛資金が貯まったら積立額増額</div>
+    </div>
+    <div class="pt-row">
+      <span class="pr-num">⑤</span>
+      <div class="pr-label">低金利負債の返済<small>住宅ローン・奨学金など</small></div>
+      <div class="pr-cond">金利1〜2%は投資と並行でOK</div>
+    </div>
+  </div>
 
-</body>
-</html>
+  <!-- STEP4: 負債の判断 -->
+  <div class="section-title"><span class="num">4</span>負債の「金利」で返済順序を決める</div>
+
+  <div class="info-card">
+    <div class="ic-title">投資の期待リターン（年5%）と比較して判断する</div>
+    <p>「投資に回すべきか」「返済を先にすべきか」は、負債の<b>金利と投資の期待リターン（年5%）を比較</b>することで判断できます。</p>
+  </div>
+
+  <div class="debt-judge">
+    <div class="dj-item red">
+      <span class="dj-label">🚨 返済最優先</span>
+      消費者金融・カードローン<br><br>
+      <b>金利 15〜20%</b><br>
+      年5%の投資リターンより大きく上回る。投資より先に完済する。
+    </div>
+    <div class="dj-item yellow">
+      <span class="dj-label">⚠️ ケースバイケース</span>
+      奨学金・マイカーローン<br><br>
+      <b>金利 3〜7%</b><br>
+      投資リターンと近い。繰り上げ返済と投資を半々で進めるのが一般的。
+    </div>
+    <div class="dj-item green">
+      <span class="dj-label">✅ 並行でOK</span>
+      住宅ローン<br><br>
+      <b>金利 0.5〜2%</b><br>
+      投資の期待リターンの方が高い。返済しながら積立を並行で進める。
+    </div>
+  </div>
+
+  <!-- STEP5: 固定費削減ランキング -->
+  <div class="section-title"><span class="num">5</span>固定費の削減：まず手をつける順番</div>
+
+  <div class="info-card">
+    <div class="ic-head"><div class="ic-title">削りやすい順：スマホ → サブスク → 保険 → 光熱費 → 住居</div></div>
+    <div class="ic-body">
+      <p>「手間が少なく、効果が出やすいもの」から着手するのが鉄則です。スマホ代の格安SIM化は最短1〜2時間の手続きで月3,000〜7,000円の削減になります。</p>
+      <p>各固定費の具体的な削減方法・シミュレーターは<b>実践編③「固定費削減早見表」</b>で詳しく解説しています。ここでは「何から手をつけるか」だけ把握しておけばOKです。</p>
+      <div style="text-align:center;margin-top:12px;">
+        <a href="jissen-3.html" style="display:inline-block;padding:10px 20px;background:#1e2d4d;color:#e9d9ad;border-radius:10px;font-size:13px;font-weight:900;text-decoration:none;border:1px solid #c9a250;">📋 固定費削減早見表（実践編③）を見る →</a>
+      </div>
+    </div>
+  </div>
+
+  

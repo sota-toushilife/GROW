@@ -14,10 +14,8 @@
       radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
       #f7f3ea;
   }
-
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
   .hero{
     position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
     border-bottom:3px solid #c9a250;
@@ -28,88 +26,132 @@
   }
   .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
-
   .intro-card{
     background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
     box-shadow:0 4px 16px rgba(30,45,77,.08);
   }
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
   .summary-box{
     background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
     box-shadow:0 4px 16px rgba(30,45,77,.15);
   }
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
-
   .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
   .section-title .num{
     width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
     color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
   }
-
   .power-card{
     background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;
     padding:16px;margin-bottom:10px;
   }
   .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
   .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
-
+  .power-card .p-num{
+    display:inline-block;font-size:11px;font-weight:900;color:#a5791f;
+    background:#fbf3e3;padding:2px 10px;border-radius:99px;margin-bottom:8px;
+  }
+  .compare-row{display:flex;gap:8px;margin:10px 0;}
+  .compare-item{
+    flex:1;border-radius:10px;padding:12px;font-size:12px;line-height:1.65;
+  }
+  .compare-item.bad{background:#fbe9e9;color:#8a3a35;}
+  .compare-item.good{background:#eef7ee;color:#2f6b3a;}
+  .compare-item .ci-mark{font-weight:900;margin-right:4px;display:block;margin-bottom:4px;}
+  .compare-item .ci-label{font-size:11px;font-weight:900;display:block;margin-bottom:4px;}
+  .story-box{
+    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:16px 0;
+    font-size:12.5px;line-height:1.9;color:#4a4536;
+  }
+  .story-box .s-label{font-weight:900;color:#1e2d4d;margin-bottom:8px;display:block;font-size:13px;}
+  .impact-row{
+    background:#1e2d4d;border-radius:14px;padding:16px;margin:14px 0;
+  }
+  .impact-box{
+    display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(201,162,80,.2);
+  }
+  .impact-box:last-child{border-bottom:none;}
+  .impact-box .ib-label{font-size:11px;color:#c9a250;font-weight:900;min-width:70px;}
+  .impact-box .ib-arrow{color:#e9d9ad;font-size:14px;}
+  .impact-box .ib-val{font-size:13px;font-weight:900;color:#fff;}
   .warn-box{
     background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
     padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
   }
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
-
-  .flow-box{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:16px 0;
+  .table-wrap{overflow-x:auto;margin:14px 0;}
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  th{background:#1e2d4d;color:#e9d9ad;padding:10px 8px;text-align:center;font-weight:900;}
+  td{padding:9px 8px;text-align:center;border-bottom:1px solid #e3d4ad;color:#4a4536;}
+  tr:last-child td{border-bottom:none;}
+  tr:nth-child(even) td{background:#faf6ed;}
+  td.hl{font-weight:900;color:#1e2d4d;}
+  td.good{color:#22a05e;font-weight:900;}
+  td.bad{color:#c0392b;font-weight:900;}
+  .role-card{
+    background:#fff;border:1px solid #e3d4ad;border-radius:16px;padding:20px;margin:14px 0;
+    box-shadow:0 4px 16px rgba(30,45,77,.07);
   }
-  .flow-step{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#3c3828;padding:6px 0;}
-  .flow-step .fn{color:#1e2d4d;font-weight:900;flex-shrink:0;}
-  .flow-arrow{text-align:center;color:#c9a250;font-size:14px;padding:2px 0;}
-
+  .role-card .r-title{font-size:14px;font-weight:900;color:#1e2d4d;margin-bottom:4px;}
+  .role-card .r-sub{font-size:11.5px;color:#9a9282;margin-bottom:14px;}
+  .role-row{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid #f0e9d6;}
+  .role-row:last-child{border-bottom:none;}
+  .role-pill{flex-shrink:0;width:60px;text-align:center;font-size:11.5px;font-weight:900;padding:5px 0;border-radius:8px;margin-top:1px;}
+  .role-pill.a{background:#fbf3e3;color:#a5791f;}
+  .role-pill.b{background:#1e2d4d;color:#e9d9ad;}
+  .role-pill.c{background:#e8f4ee;color:#2f6b3a;}
+  .role-desc{font-size:12.5px;color:#4a4536;line-height:1.75;}
+  .role-desc b{color:#1e2d4d;}
+  .ng-card{
+    background:#fff;border:1px solid #f0d0c8;border-left:3px solid #c0392b;
+    border-radius:0 10px 10px 0;padding:14px 16px;margin-bottom:10px;
+  }
+  .ng-card .ng-title{font-size:13px;font-weight:900;color:#8a3a35;margin-bottom:5px;}
+  .ng-card .ng-desc{font-size:12px;line-height:1.8;color:#4a4536;}
+  .ng-card .ng-why{font-size:11.5px;color:#a5791f;margin-top:6px;line-height:1.7;}
+  .qa-card{
+    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin-bottom:10px;
+    box-shadow:0 2px 8px rgba(30,45,77,.05);
+  }
+  .qa-card .qa-q{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:8px;line-height:1.6;}
+  .qa-card .qa-q::before{content:'Q. ';color:#c9a250;}
+  .qa-card .qa-a{font-size:12.5px;line-height:1.85;color:#4a4536;}
+  .qa-card .qa-a::before{content:'A. ';font-weight:900;color:#1e2d4d;}
   .divider-note{
     text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
     border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
   }
-
-  .role-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:16px;padding:20px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.07);
-  }
-  .role-card .r-title{font-size:14px;font-weight:900;color:#1e2d4d;margin-bottom:4px;}
-  .role-card .r-sub{font-size:11.5px;color:#9a9282;margin-bottom:16px;}
-  .role-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0e9d6;}
-  .role-row:last-child{border-bottom:none;}
-  .role-pill{
-    flex-shrink:0;width:68px;text-align:center;font-size:12px;font-weight:900;padding:5px 0;border-radius:8px;
-  }
-  .role-pill.consume{background:#fbe9e9;color:#b3463f;}
-  .role-pill.save{background:#fbf3e3;color:#a5791f;}
-  .role-pill.invest{background:#1e2d4d;color:#e9d9ad;}
-  .role-desc{font-size:12.5px;color:#4a4536;line-height:1.7;}
-  .role-desc b{color:#1e2d4d;}
-
   .key-line{
     text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
     padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
   }
   .key-line .hl{color:#a5791f;}
-
+  .sim-card{
+    background:#fff;border:2px solid #c9a250;border-radius:14px;padding:18px;margin:14px 0;
+    text-align:center;
+  }
+  .sim-card .sc-label{font-size:11px;font-weight:900;color:#9a9282;letter-spacing:.06em;margin-bottom:6px;}
+  .sim-card .sc-val{font-size:28px;font-weight:900;color:#1e2d4d;line-height:1.2;}
+  .sim-card .sc-sub{font-size:11.5px;color:#9a9282;margin-top:4px;}
+  .sim-card .sc-unit{font-size:14px;font-weight:700;}
   .next-box{
     margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
     font-size:12px;color:#5c5748;line-height:1.85;
   }
   .next-box b{color:#1e2d4d;}
-
   .nav-btn{
     display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
     color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
     text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
     box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
+  }
+  .badge-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
+  .badge-pill{
+    font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:99px;
+    background:#e9e3f7;color:#3d2a7a;border:1px solid #c5bae8;
   }
 </style>
 </head>
@@ -120,92 +162,234 @@
 <div class="hero">
   <div class="chapter-badge">📗 基礎編 ①</div>
   <h1>お金が増える本質</h1>
-  <p>資産形成初心者が最初に身につけるべき「考え方」の土台</p>
+  <p>「貯める・稼ぐ・増やす・守る・使う」5つの力と<br>お金の3つの役割を理解する</p>
 </div>
 
 <div class="section-wrap">
 
   <div class="intro-card">
-    <div class="q">✅ 資産形成の考え方とは？<br>9割の資産形成初心者が知らない「お金が増える本質」を徹底解説します！</div>
-    <p>資産形成初心者がまず最初に身につけるものは「資産形成の考え方」です。「どうしても浪費しちゃう」「節約や収入UPだけに頼っちゃう考え方」から「毎月自動で資産が増えていく考え方」になる方法を徹底的に解説します。あなたの資産形成の道は、考え方を変えるところから始まるのです。</p>
+    <div class="q">✅ なぜ同じ収入なのに、10年後に「豊かな人」と「カツカツな人」に分かれるのか？</div>
+    <p>答えは「知識」でも「才能」でもありません。<br><br>お金が増える人と増えない人の差は、たった一つの「考え方の違い」から生まれます。毎月お金が残らない人のほとんどは、「お金の使い方」を間違えているのではなく、「お金の仕組み」を知らないだけです。<br><br>このページでは、資産形成の土台となる「5つの力」と「3つの役割」を学びます。ここを理解するだけで、あなたのお金に対する考え方が根本から変わります。</p>
   </div>
 
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">お金には「貯める力」「稼ぐ力」「増やす力」「守る力」「使う力」という5つの力がある。</div>
+    <div class="text">資産形成に必要な力は5つ。まず「貯める力」を最大化し、その後「増やす力（投資）」へ進む順番が正しい。</div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>お金を増やす「5つの力」</div>
+  <!-- CHAPTER 1 -->
+  <div class="section-title"><span class="num">1</span>日本人の「お金の現実」を直視する</div>
 
-  <div class="power-card">
-    <div class="p-title">貯める力（支出を減らす力）</div>
-    <div class="p-desc">通信費・光熱費・保険・住居・車・税金などの固定費を見直し、満足度を下げずに支出を抑える力です。</div>
+  <div class="story-box">
+    <span class="s-label">📊 衝撃のデータ</span>
+    日本の30代の平均貯蓄額は約<b>300万円</b>（金融広報中央委員会2023年調査）。しかし中央値（真ん中の人）はわずか<b>100万円</b>以下です。<br><br>
+    一方、アメリカの同世代の平均投資資産は約<b>700万円超</b>。この差はどこから生まれているのでしょうか。<br><br>
+    答えは「投資しているかどうか」です。日本人の家計金融資産に占める現金・預貯金の割合は<b>約54%</b>（FRB・日銀2023年調査）。アメリカは約13%。日本人はお金を「眠らせている」のです。
   </div>
-  <div class="power-card">
-    <div class="p-title">稼ぐ力（収入を増やす力）</div>
-    <div class="p-desc">本業の給与アップや転職、副業・事業などを通じて収入源を育てる力です。</div>
-  </div>
-  <div class="power-card">
-    <div class="p-title">増やす力（資産を増やす力）</div>
-    <div class="p-desc">インデックスファンドや高配当株、不動産などの資産運用で、お金に働いてもらう力です。</div>
-  </div>
-  <div class="power-card">
-    <div class="p-title">守る力（資産を減らさない力）</div>
-    <div class="p-desc">詐欺や悪質な金融商品、浪費、インフレ、災害などのリスクから資産を守る力です。</div>
-  </div>
-  <div class="power-card">
-    <div class="p-title">使う力（人生を豊かに使う力）</div>
-    <div class="p-desc">自分の価値観や幸福度につながる自己投資、経験、寄付などに納得してお金を使う力です。</div>
+
+  <div class="impact-row">
+    <div class="impact-box"><span class="ib-label">日本の平均</span><span class="ib-arrow">→</span><span class="ib-val">30代貯蓄 中央値 約100万円</span></div>
+    <div class="impact-box"><span class="ib-label">現金比率</span><span class="ib-arrow">→</span><span class="ib-val">家計金融資産の54%が現金・預金（米国は13%）</span></div>
+    <div class="impact-box"><span class="ib-label">インフレの現実</span><span class="ib-arrow">→</span><span class="ib-val">年2%のインフレで30年後に資産価値は約55%に目減り</span></div>
   </div>
 
   <div class="warn-box">
-    <span class="w-label">⚠️ 多くの人が落ちる罠</span>
-    多くの人が「稼ぐ力」だと謳っているが、稼げるようになるまで時間がかかり、尚且つ運も絡んでくるので、再現性と即効性がない。また、稼ぎを上げて、上げた分だけ生活の質を上げれば、何も変わらない。その他の力をつけてから、稼ぐ力に手をつけよう。
+    <span class="w-label">💡 銀行に預けても「増えない」どころか「減っている」</span>
+    メガバンクの普通預金金利は年0.02〜0.1%程度。インフレ率が年2%なら、100万円の「実質的な価値」は毎年約2万円ずつ目減りしています。何もしないことが、実はリスクなのです。
   </div>
 
-  <div class="section-title"><span class="num">2</span>お金を増やすための「逆算」</div>
+  <!-- CHAPTER 2 -->
+  <div class="section-title"><span class="num">2</span>資産形成に必要な「5つの力」</div>
 
-  <div class="flow-box">
-    <div class="flow-step"><span class="fn">①</span> お金を増やしたい</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">②</span> 増やすためのお金がいる（投資資金）</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">③</span> 投資資金をどうやって作るか</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">④</span> 固定費削減・節約でお金を生み出す（永続的に生み出せるから超重要）</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">⑤</span> 徹底的な家計見直しが必要</div>
+  <div class="intro-card">
+    <div class="q">「投資さえすればいい」は間違い</div>
+    <p>お金を増やすには「投資をすればいい」と思っている人が多いですが、それは半分正解・半分間違いです。<br><br>投資は「増やす力」の一部に過ぎません。5つの力をバランスよく育てることで、はじめてお金が増え続ける仕組みができあがります。</p>
   </div>
 
-  <div class="divider-note">節約依存・収入依存から「仕組みで増やす」思考への切り替え</div>
+  <div class="power-card">
+    <div class="p-num">力①</div>
+    <div class="p-title">💰 貯める力 — 最優先で鍛える</div>
+    <div class="p-desc">支出を収入より少なくし、差額を積み立てる力。これがすべての土台です。<br><br>月収25万円の人が月2万円貯めるより、月収20万円の人が月5万円貯めるほうが資産形成は速い。<b>収入より支出コントロールが先</b>です。<br><br>手取りの20%を先取り貯金できれば、まず合格ライン。残りをどう使うかは後から考えます。</div>
+  </div>
 
-  <div class="section-title"><span class="num">3</span>お金の「3つの役割」という、もう一つの視点</div>
+  <div class="power-card">
+    <div class="p-num">力②</div>
+    <div class="p-title">📈 稼ぐ力 — 収入の天井を上げる</div>
+    <div class="p-desc">本業での昇給・転職・副業によって収入を増やす力。<br><br>月収が3万円上がれば、年36万円の原資が生まれます。しかし稼ぐ力は「育てるのに時間がかかる力」でもあります。まず貯める力を先に鍛え、稼ぐ力は並行して育てていくのが現実的な順序です。</div>
+  </div>
 
-  <div class="role-card">
-    <div class="r-title">消費・貯金・投資</div>
-    <div class="r-sub">上で紹介した「5つの力」とは別の分類。1つのお金が今どの役割を果たしているかを見る視点です。</div>
+  <div class="power-card">
+    <div class="p-num">力③</div>
+    <div class="p-title">🌱 増やす力 — お金にも働かせる</div>
+    <div class="p-desc">貯めたお金を投資に回して、お金自身に増えてもらう力。<br><br>月3万円を年利5%で30年積み立てると<b>約2,497万円</b>（複利効果込み）になります。同じ3万円を銀行預金（年利0.02%）に30年入れ続けると約<b>1,081万円</b>。その差は約<b>1,416万円</b>。<br><br>投資の具体的な方法はGROWの実践編で詳しく解説します。</div>
+  </div>
 
-    <div class="role-row">
-      <div class="role-pill consume">消費</div>
-      <div class="role-desc"><b>お金を減らす</b>役割。多くの人がここで終わっている。</div>
-    </div>
-    <div class="role-row">
-      <div class="role-pill save">貯金</div>
-      <div class="role-desc"><b>お金を現状維持する</b>役割。ここで止まってしまう人がほとんど。</div>
-    </div>
-    <div class="role-row">
-      <div class="role-pill invest">投資</div>
-      <div class="role-desc"><b>今お金を使って将来のお金を増やす</b>役割。ここを増やしていくことが大事。</div>
-    </div>
+  <div class="power-card">
+    <div class="p-num">力④</div>
+    <div class="p-title">🔒 守る力 — 増やした資産を失わない</div>
+    <div class="p-desc">保険・生活防衛資金・リスク管理によって、ここまで積み上げた資産を守る力。<br><br>不必要な保険に入りすぎて月3万円超の保険料を払っていたり、緊急予備金がないために暴落時に株を売ってしまう人が多い。資産は「増やす」と同時に「守る設計」が必要です。<br><br><b>「怪しい投資・副業スクールから守る」</b>のも守る力のひとつ。「絶対儲かる」「月収100万円保証」「今だけ限定」──こうしたSNSの投資詐欺・高額スクールに騙されると、積み上げた資産が一瞬で消える。正しい知識を持つことが最大の防御になります。</div>
+  </div>
+
+  <div class="power-card">
+    <div class="p-num">力⑤</div>
+    <div class="p-title">🎯 使う力 — お金を人生の豊かさに変える</div>
+    <div class="p-desc">増やした資産を、自分の人生の価値観に沿って使う力。<br><br>お金は増やすことが目的ではなく、「豊かな人生を送ること」が目的です。旅行・家族・健康・経験。ここに使うお金は浪費ではなく「投資」です。使う力を磨くことで、お金の目的が明確になります。</div>
   </div>
 
   <div class="key-line">
-    お金持ちとそうじゃない人の違いは、<br>
-    <span class="hl">「投資」という役割を取り入れているかどうか</span>
+    5つの力は順番が大事。<br>
+    <span class="hl">①貯める → ③増やす → ④守る → ⑤使う</span><br>
+    ②稼ぐは全ステージで並行して育てる
+  </div>
+
+  <!-- CHAPTER 3 -->
+  <div class="section-title"><span class="num">3</span>ほとんどの人が陥る「お金が増えない罠」5つ</div>
+
+  <div class="ng-card">
+    <div class="ng-title">❌ NGパターン① 「残ったら貯金しよう」思考</div>
+    <div class="ng-desc">月末に残ったお金を貯金しようとするパターン。結果：ほぼ残らない。</div>
+    <div class="ng-why">▶ 正解は「先取り貯金」。給料日に自動で別口座に移す仕組みを作ること。</div>
+  </div>
+
+  <div class="ng-card">
+    <div class="ng-title">❌ NGパターン② 収入が上がっても支出も上がる「生活費インフレ」</div>
+    <div class="ng-desc">昇給・ボーナスをもらうたびに「少しくらいいいか」と生活水準を上げてしまう。年収500万円でも年収800万円でも手元に残らない人の典型パターン。</div>
+    <div class="ng-why">▶ 昇給分の50%は必ず投資・貯蓄に回す「昇給ルール」を事前に決める。</div>
+  </div>
+
+  <div class="ng-card">
+    <div class="ng-title">❌ NGパターン③ 「まず投資の知識を完璧にしてから」先延ばし</div>
+    <div class="ng-desc">「もっと勉強してから」と1年間先延ばしにした場合、月3万円の投資開始が遅れると<b>約156万円</b>の機会損失（年利5%・30年vs29年の差）。勉強は始めながら続ければいい。</div>
+    <div class="ng-why">▶ 「完璧に理解してから」ではなく「6割理解したら始める」が正しい。</div>
+  </div>
+
+  <div class="ng-card">
+    <div class="ng-title">⚠️ NGパターン④ 「防衛資金が全部貯まるまで投資しない」と決める</div>
+    <div class="ng-desc">生活防衛資金（生活費3〜6ヶ月分）は大事だが、「全額貯まってから投資を始める」と決めると、積立を始める前に何年も経過してしまう。</div>
+    <div class="ng-why">▶ 正解は<b>「並行して始める」</b>。防衛資金を積み立てながら、同時に少額（月5,000円でもOK）のNISA積立も始める。時間は取り戻せない。</div>
+  </div>
+
+  <div class="ng-card">
+    <div class="ng-title">❌ NGパターン⑤ 「節約=我慢」と考えて長続きしない</div>
+    <div class="ng-desc">「節約は苦しいこと」と勘違いしている人が多い。本来の節約は「本当に価値があることにだけお金を使う」こと。好きなことを我慢する必要はない。</div>
+    <div class="ng-why">▶ 「何にお金を使うと幸福度が上がるか」を明確にすれば、無駄な出費が自然と減る。</div>
+  </div>
+
+  <!-- CHAPTER 4 -->
+  <div class="section-title"><span class="num">4</span>お金の「3つの役割」を知る</div>
+
+  <div class="intro-card">
+    <div class="q">手取り収入は「消費・貯金・投資」の3つに振り分けられる</div>
+    <p>多くの人はお金を「消費か貯金か」の2択で考えています。しかし本当は「消費・貯金・投資」の3つへの振り分けが資産形成の核心です。</p>
+  </div>
+
+  <div class="role-card">
+    <div class="r-title">お金の3つの役割と理想的な比率</div>
+    <div class="r-sub">手取り月収に対する目安（現状に合わせて調整してOK）</div>
+    <div class="role-row">
+      <div class="role-pill a">消費 60%</div>
+      <div class="role-desc"><b>生きるために必要な支出</b><br>家賃・食費・光熱費・通信費・交通費など。生活の質を保つために必要。ただし「固定費の見直し」でここを下げることが最初の一歩。</div>
+    </div>
+    <div class="role-row">
+      <div class="role-pill b">貯金 20%</div>
+      <div class="role-desc"><b>将来の安心のための蓄え</b><br>生活防衛資金（3〜6ヶ月分の生活費）や、近い将来の目的がある貯金（家電・旅行・車など）。まずここを先取りで確保する。</div>
+    </div>
+    <div class="role-row">
+      <div class="role-pill c">投資 20%</div>
+      <div class="role-desc"><b>お金に働いてもらう仕組み</b><br>NISA・iDeCoなどを通じて長期積立投資に回す部分。最初は5%でもいい。ここを「時間と複利」に任せるのが最も効率的な資産形成法。</div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <span class="w-label">💡 最初は「60:20:20」が難しくて当然</span>
+    いきなり完璧な配分にしなくていいです。まず「消費85:貯金10:投資5」でスタートして、固定費を見直しながら少しずつ投資の割合を増やしていく。大事なのは「投資をゼロにしないこと」です。
+  </div>
+
+  <!-- CHAPTER 5 -->
+  <div class="section-title"><span class="num">5</span>「今すぐやるか」vs「10年後にやるか」の差</div>
+
+  <div class="story-box">
+    <span class="s-label">📖 こんな人が実際にいます</span>
+    Aさん（28歳）は毎月3万円をNISAで積み立て始めました。年利5%で運用できたとして、30年後（58歳時点）の資産は約<b>2,497万円</b>。<br><br>
+    Bさん（38歳）は同じことを10年後に始めました。同じく毎月3万円・年利5%で20年間積み立てると、資産は約<b>1,234万円</b>。<br><br>
+    <b>たった10年の差で、約1,263万円もの差</b>が生まれます。これが「複利の力」と「時間の力」です。
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>ケース</th><th>開始年齢</th><th>積立期間</th><th>月3万円の最終資産</th></tr>
+      <tr><td class="hl">今すぐ開始</td><td>28歳</td><td>30年</td><td class="good">約2,497万円</td></tr>
+      <tr><td class="hl">5年後に開始</td><td>33歳</td><td>25年</td><td>約1,786万円</td></tr>
+      <tr><td class="hl">10年後に開始</td><td>38歳</td><td>20年</td><td class="bad">約1,234万円</td></tr>
+    </table>
+  </div>
+  <div style="font-size:11px;color:#9a9282;text-align:center;margin-top:4px;">※年利5%（GROWの標準想定利回り）で計算</div>
+
+  <div class="sim-card">
+    <div class="sc-label">10年の先延ばしで失う資産</div>
+    <div class="sc-val">約1,263<span class="sc-unit">万円</span></div>
+    <div class="sc-sub">月3万円・年利5%・28歳開始と38歳開始の差</div>
+  </div>
+
+  <!-- CHAPTER 6 -->
+  <div class="section-title"><span class="num">6</span>「逆算」で動く人と「積み上げ」で動く人の違い</div>
+
+  <div class="compare-row">
+    <div class="compare-item bad">
+      <span class="ci-label">❌ 積み上げ思考（増えない人）</span>
+      「今月いくら余ったから貯金しよう」「給料が上がったらやろう」「もう少し余裕ができたら投資しよう」→ 永遠に始まらない
+    </div>
+    <div class="compare-item good">
+      <span class="ci-label">✅ 逆算思考（増える人）</span>
+      「60歳で3,000万円を達成するには月いくら必要か？」を先に決めて、今の行動を逆算して設計する。目標が先・行動が後。
+    </div>
+  </div>
+
+  <div class="story-box">
+    <span class="s-label">📖 コンビニのお弁当で考えてみよう</span>
+    「今日もお弁当買っちゃった（600円）」<br><br>
+    これを週5日・1年続けると年間約<b>15.6万円</b>。30年続けると約<b>468万円</b>。<br>さらにこの分（月約1.2万円）を積み立てていた場合（年利5%・30年）→ 約<b>1,000万円</b>。<br><br>
+    「お弁当代を全部やめろ」という話ではありません。「何のためにお金を使うか」を意識するかどうかで、30年後に1,000万円近い差が生まれる、ということです。
+  </div>
+
+  <!-- CHAPTER 7: Q&A -->
+  <div class="section-title"><span class="num">7</span>よくある疑問・Q&A</div>
+
+  <div class="qa-card">
+    <div class="qa-q">手取りが少ないので投資に回せるお金がない。どうすれば？</div>
+    <div class="qa-a">月1,000円からでも始めることに意味があります。大事なのは「投資をゼロにしない」こと。まず固定費（通信費・保険・サブスク）を見直して月3,000〜5,000円を作り、そこから始めましょう。金額より「習慣を作る」ことが先です。</div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">貯金と投資はどちらを先にやるべき？</div>
+    <div class="qa-a">「どちらか先」ではなく、<b>両方を並行して始めるのが正解</b>です。たとえば「月3万円を積み立てる余裕があるなら、2万円を防衛資金・1万円をNISA」といった形で同時に進める。生活防衛資金が全部貯まるまで投資を待つ必要はありません。時間は取り戻せないので、少額でも早く始めることが大事です。<br>ただし、急な出費に備えられる最低限の手元資金（1〜2ヶ月分）は先に確保しておきましょう。</div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">「5つの力」のうち、まず何から鍛えればいい？</div>
+    <div class="qa-a">ほぼ全員「①貯める力」から始めるべきです。収入を増やす（②稼ぐ力）より、今ある収入から残す割合を上げる方が即効性があります。家計の固定費を見直すだけで月2〜5万円の余裕が生まれることは珍しくありません。</div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">「増やす力（投資）」は何から始めればいい？</div>
+    <div class="qa-a">GROWの実践編⑥「投資の基礎基本（NISAの仕組み）」以降で詳しく解説します。まずはこの基礎編を通じて「考え方の土台」を固めてください。正しい土台があれば、投資の判断ミスは劇的に減ります。</div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q">節約が苦手で続かない。どうすれば？</div>
+    <div class="qa-a">「節約=我慢」という勘違いが原因です。節約の本質は「本当に価値があるものにだけお金を使うこと」。自分の価値観を明確にして、価値のある支出には堂々とお金を使い、価値のない支出（なんとなく使ってたサブスクなど）だけを削る。これが継続できる節約です。</div>
+  </div>
+
+  <div class="divider-note">「知っている」と「実行する」の間には大きな壁がある。GROWはその壁を越えるための実践プログラムです。</div>
+
+  <div class="key-line">
+    お金の知識より先に<br>
+    <span class="hl">「お金への姿勢・考え方」を整える</span><br>
+    これがGROW基礎編の目的です
   </div>
 
   <div class="next-box">
-    <b>次に進むには：</b> ここで整理した「5つの力」のうち、まず鍵になるのは「貯める力」です。具体的な家計の見直し方は<b>実践編①「増える家計の極意」</b>へ。目標金額から逆算した具体的なロードマップは<b>応用編①「あなただけのロードマップ設計」</b>で扱います。
+    <b>次に進むには：</b> 基礎②「目標設定の立て方」へ。資産形成は「いくら、いつまでに、何のために」という目標を先に決めることから始まります。逆算の出発点となる重要なステップです。
   </div>
 
 </div>

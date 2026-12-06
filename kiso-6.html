@@ -7,163 +7,360 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
 
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
-  .sheet-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin-bottom:12px;
-  }
-  .sheet-card .sc-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
-  .sheet-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0e9d6;font-size:12.5px;color:#4a4536;}
+  .sheet-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(30,45,77,.06);}
+  .sheet-card .sc-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;display:flex;align-items:center;gap:6px;}
+  .sheet-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f7f3ea;font-size:12.5px;color:#4a4536;gap:8px;}
   .sheet-row:last-child{border-bottom:none;}
-  .sheet-row .fill{color:#9a9282;font-size:11.5px;}
+  .sheet-row .sr-label{flex:1;line-height:1.6;}
+  .sheet-row .sr-label small{display:block;font-size:11px;color:#a5791f;margin-top:2px;}
 
-  .warn-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
+  /* テキスト入力（目標・目的など） */
+  .sr-input{
+    flex:1;border:none;border-bottom:1.5px solid #c9a250;background:transparent;
+    font-size:13px;color:#1e2d4d;font-family:'Hiragino Sans',sans-serif;
+    text-align:right;padding:3px 4px;outline:none;min-width:0;max-width:140px;
   }
+  .sr-input::placeholder{color:#c9b88a;font-size:11px;}
+  .sr-input:focus{border-bottom-color:#a5791f;}
+
+  /* 数値入力 */
+  .sr-num{
+    width:100px;border:none;border-bottom:1.5px solid #c9a250;background:transparent;
+    font-size:13px;color:#1e2d4d;font-family:'Hiragino Sans',sans-serif;
+    text-align:right;padding:3px 4px;outline:none;
+    -moz-appearance:textfield;
+  }
+  .sr-num::-webkit-inner-spin-button,.sr-num::-webkit-outer-spin-button{-webkit-appearance:none;}
+  .sr-num::placeholder{color:#c9b88a;font-size:11px;}
+  .sr-num:focus{border-bottom-color:#a5791f;}
+  .sr-unit{font-size:12px;color:#9a9282;white-space:nowrap;margin-left:3px;}
+
+  /* 自動計算結果行 */
+  .sheet-row.calc-row{background:#f7f3ea;border-radius:8px;padding:10px 10px;margin:4px 0;border-bottom:none;}
+  .calc-val{font-size:14px;font-weight:900;color:#1e2d4d;white-space:nowrap;}
+  .calc-val.gold{color:#a5791f;}
+  .calc-val.red{color:#c0392b;}
+  .calc-val.green{color:#1a7a4a;}
+
+  .guide-card{background:#fbf3e3;border:1px solid #c9a250;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:12px;color:#4a4536;line-height:1.85;}
+  .guide-card b{color:#a5791f;display:block;margin-bottom:4px;}
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
+  .point-box{background:#eef7ee;border-left:3px solid #22a05e;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#2f4a35;}
+  .point-box .p-label{font-weight:900;color:#1a7a4a;margin-bottom:4px;display:block;}
 
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
+  /* 診断結果 */
+  .diag-box{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:13px;font-weight:700;display:none;line-height:1.75;}
+  .diag-box.show{display:block;}
+  .diag-box.ok{background:#eef7ee;color:#1a7a4a;border:1px solid #a8d8a8;}
+  .diag-box.warn{background:#fbf3e3;color:#a5791f;border:1px solid #c9a250;}
+  .diag-box.bad{background:#fbe9e9;color:#8a3a35;border:1px solid #e8b0a8;}
+  .diag-box .diag-title{font-size:14px;margin-bottom:6px;}
+  .diag-box p{font-size:12px;font-weight:400;line-height:1.75;margin-top:6px;}
 
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
+  .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=kiso">← 基礎編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📗 基礎編 ⑥</div>
   <h1>自己分析シート</h1>
-  <p>あなたのお金を全部見える化する</p>
+  <p>収入・支出・資産・負債を書き出して<br>「今すぐやるべきこと」を明確にする</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ あなたのお金事情が丸裸に！？まずは自分を分析するために必要な分析シート。「あなたのお金を全部見える化」します。</div>
-    <p>考え方の次は「自己分析」であなたのお金を見える化していきます。ここでは「具体的な目標資産額」「貯めた先で何がしたいのか」などの目標設定。あなたの「収入」「口座」などの資産額。「家賃」「光熱費」などの支出額。これを全部書き出してあなたの家計を見える化していきます。</p>
+    <div class="q">📝 まず「現在地」を知ることが、すべての出発点</div>
+    <p>目標を立てる前に、今の自分のお金の状態を正確に把握することが必要です。「何となく足りない気がする」ではなく、数字で「今月は収入25万円・支出22万円・余剰3万円」と把握することで、初めて「月いくら積み立てられるか」が見えてきます。<br><br>各項目に数字を入力してください。自動で合計・余剰が計算されます。</p>
   </div>
-
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">収入・支出・資産・負債を洗い出す様式</div>
+    <div class="text">目標 → 収入 → 支出 → 資産 → 負債の順に記入。最後に「月いくら積み立てられるか」が自動で出る。</div>
   </div>
 
+  <!-- 1. 目標設定シート -->
   <div class="section-title"><span class="num">1</span>目標設定シート</div>
   <div class="sheet-card">
     <div class="sc-title">🎯 目標</div>
-    <div class="sheet-row"><span>目標資産額</span><span class="fill">＿＿＿＿万円</span></div>
-    <div class="sheet-row"><span>いつまでに</span><span class="fill">＿＿＿＿年後</span></div>
-    <div class="sheet-row"><span>貯めた先で何がしたいか</span><span class="fill">＿＿＿＿＿＿＿＿</span></div>
+    <div class="sheet-row">
+      <span class="sr-label">目標資産額<small>老後2,000万・マイホーム頭金500万など</small></span>
+      <input class="sr-num" type="number" id="goal-amount" placeholder="2000" oninput="calcGoal()"><span class="sr-unit">万円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">いつまでに<small>30歳まで・退職まで、など</small></span>
+      <input class="sr-num" type="number" id="goal-year" placeholder="30" oninput="calcGoal()"><span class="sr-unit">年後</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">貯めた先で何がしたいか<small>FIRE・子どもの教育費・老後の安心など</small></span>
+      <input class="sr-input" type="text" id="goal-purpose" placeholder="老後の安心のため">
+    </div>
+    <div class="sheet-row calc-row">
+      <span class="sr-label"><b>必要な月積立額（年利5%・逆算）</b></span>
+      <span class="calc-val gold" id="goal-monthly">— 万円/月</span>
+    </div>
+  </div>
+  <div class="guide-card">
+    <b>💡 目標金額の目安（わからない人はここから）</b>
+    老後資金：2,000〜3,000万円 ／ 子どもの教育費：1人あたり約800万円 ／ マイホーム頭金：500〜1,000万円 ／ FIRE：年間生活費×25倍
   </div>
 
-  <div class="section-title"><span class="num">2</span>資産シート（収入・口座）</div>
+  <!-- 2. 収入シート -->
+  <div class="section-title"><span class="num">2</span>収入シート</div>
   <div class="sheet-card">
-    <div class="sc-title">💰 資産</div>
-    <div class="sheet-row"><span>月の収入（本業）</span><span class="fill">＿＿＿＿円</span></div>
-    <div class="sheet-row"><span>月の収入（副業・その他）</span><span class="fill">＿＿＿＿円</span></div>
-    <div class="sheet-row"><span>銀行口座の残高（全口座合計）</span><span class="fill">＿＿＿＿円</span></div>
-    <div class="sheet-row"><span>証券口座・投資資産</span><span class="fill">＿＿＿＿円</span></div>
+    <div class="sc-title">💰 収入（月）</div>
+    <div class="sheet-row">
+      <span class="sr-label">本業・手取り</span>
+      <input class="sr-num" type="number" id="inc-main" placeholder="250000" oninput="calcAll()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">副業・その他</span>
+      <input class="sr-num" type="number" id="inc-sub" placeholder="0" oninput="calcAll()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row calc-row">
+      <span class="sr-label"><b>月収入合計</b></span>
+      <span class="calc-val gold" id="inc-total">— 円</span>
+    </div>
   </div>
 
+  <!-- 3. 支出シート -->
   <div class="section-title"><span class="num">3</span>支出シート（固定費・変動費）</div>
   <div class="sheet-card">
-    <div class="sc-title">🏠 固定費</div>
-    <div class="sheet-row"><span>住居費（家賃・ローン）</span><span class="fill">＿＿＿＿円</span></div>
-    <div class="sheet-row"><span>通信費</span><span class="fill">＿＿＿＿円</span></div>
-    <div class="sheet-row"><span>光熱費</span><span class="fill">＿＿＿＿円</span></div>
-    <div class="sheet-row"><span>保険料</span><span class="fill">＿＿＿＿円</span></div>
-    <div class="sheet-row"><span>car・税金関連</span><span class="fill">＿＿＿＿円</span></div>
+    <div class="sc-title">📋 支出（月）</div>
+    <div class="sheet-row">
+      <span class="sr-label">家賃・住宅ローン</span>
+      <input class="sr-num" type="number" id="exp-rent" placeholder="80000" oninput="calcAll()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">光熱費（電気・ガス・水道）</span>
+      <input class="sr-num" type="number" id="exp-util" placeholder="12000" oninput="calcAll()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">通信費（スマホ・ネット）</span>
+      <input class="sr-num" type="number" id="exp-tel" placeholder="5000" oninput="calcAll()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">保険料（生命・医療・火災等）</span>
+      <input class="sr-num" type="number" id="exp-ins" placeholder="10000" oninput="calcAll()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">サブスク（動画・音楽・ジム等）</span>
+      <input class="sr-num" type="number" id="exp-sub" placeholder="5000" oninput="calcAll()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">食費（食材・外食）</span>
+      <input class="sr-num" type="number" id="exp-food" placeholder="40000" oninput="calcAll()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">交際費・娯楽費</span>
+      <input class="sr-num" type="number" id="exp-misc" placeholder="20000" oninput="calcAll()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">その他</span>
+      <input class="sr-num" type="number" id="exp-other" placeholder="0" oninput="calcAll()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row calc-row">
+      <span class="sr-label"><b>月支出合計</b></span>
+      <span class="calc-val" id="exp-total">— 円</span>
+    </div>
   </div>
+
+  <!-- 4. 資産シート -->
+  <div class="section-title"><span class="num">4</span>資産シート</div>
   <div class="sheet-card">
-    <div class="sc-title">🛍️ 変動費</div>
-    <div class="sheet-row"><span>食費</span><span class="fill">＿＿＿＿円</span></div>
-    <div class="sheet-row"><span>日用品・その他</span><span class="fill">＿＿＿＿円</span></div>
-    <div class="sheet-row"><span>娯楽・交際費</span><span class="fill">＿＿＿＿円</span></div>
+    <div class="sc-title">🏦 資産</div>
+    <div class="sheet-row">
+      <span class="sr-label">銀行口座の残高（全口座合計）</span>
+      <input class="sr-num" type="number" id="asset-bank" placeholder="500000" oninput="calcAsset()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">証券口座・NISA<small>現在の評価額</small></span>
+      <input class="sr-num" type="number" id="asset-nisa" placeholder="0" oninput="calcAsset()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">iDeCo・その他投資</span>
+      <input class="sr-num" type="number" id="asset-ideco" placeholder="0" oninput="calcAsset()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row calc-row">
+      <span class="sr-label"><b>総資産合計</b></span>
+      <span class="calc-val gold" id="asset-total">— 円</span>
+    </div>
+  </div>
+  <div class="guide-card">
+    <b>💡 生活防衛資金の確認（月支出を入力後に確認）</b>
+    月の生活費×3〜6ヶ月分が「生活防衛資金」の目安。月20万円なら60〜120万円が目安。口座残高からこれを引いた残りが「今すぐ動かせるお金」。
   </div>
 
+  <!-- 5. 負債シート -->
+  <div class="section-title"><span class="num">5</span>負債シート</div>
+  <div class="sheet-card">
+    <div class="sc-title">💳 負債（残高）</div>
+    <div class="sheet-row">
+      <span class="sr-label">住宅ローン残高</span>
+      <input class="sr-num" type="number" id="debt-home" placeholder="0" oninput="calcDebt()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">カーローン残高</span>
+      <input class="sr-num" type="number" id="debt-car" placeholder="0" oninput="calcDebt()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">奨学金残高</span>
+      <input class="sr-num" type="number" id="debt-edu" placeholder="0" oninput="calcDebt()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row">
+      <span class="sr-label">カードローン・消費者金融</span>
+      <input class="sr-num" type="number" id="debt-card" placeholder="0" oninput="calcDebt()"><span class="sr-unit">円</span>
+    </div>
+    <div class="sheet-row calc-row">
+      <span class="sr-label"><b>負債合計</b></span>
+      <span class="calc-val red" id="debt-total">— 円</span>
+    </div>
+  </div>
   <div class="warn-box">
-    <span class="w-label">💡 まずは「現状」を全部書き出す</span>
-    細かい金額が分からなくても大丈夫です。おおよその数字でOK。まずは全体像を見える化することが目的です。
+    <span class="w-label">💡 負債の「金利」を必ず確認する</span>
+    消費者金融・カードローンは金利15〜20%。これは投資の期待リターン（年5%）を大きく上回る。高金利の負債は投資より先に返済を優先することが多い。住宅ローン（1〜2%）は例外で投資と並行でも可。
   </div>
 
-  <div class="divider-note">収入・支出・資産・負債を洗い出す</div>
-
-  <div class="key-line">
-    あなたのお金を<br>
-    <span class="hl">全部見える化する</span>
+  <!-- 6. 収支診断 -->
+  <div class="section-title"><span class="num">6</span>収支診断（入力した数値から自動計算）</div>
+  <div class="sheet-card">
+    <div class="sc-title">📊 収支バランス</div>
+    <div class="sheet-row calc-row">
+      <span class="sr-label">月収入 − 月支出 ＝ 月の余剰</span>
+      <span class="calc-val" id="surplus">— 円</span>
+    </div>
+    <div class="sheet-row calc-row">
+      <span class="sr-label">月収入の10%（NISA積立の目安）</span>
+      <span class="calc-val gold" id="nisa-ref">— 円/月</span>
+    </div>
+    <div class="sheet-row calc-row">
+      <span class="sr-label">月収入の65%（生活費の目安上限）</span>
+      <span class="calc-val" id="living-ref">— 円</span>
+    </div>
+    <div class="sheet-row calc-row">
+      <span class="sr-label">純資産（総資産 − 負債）</span>
+      <span class="calc-val" id="net-asset">— 円</span>
+    </div>
   </div>
 
-  <div class="next-box">
-    <b>次に進むには：</b> 上のシートの具体的な書き方・記入手順は基礎編⑦「自己分析の書き方」で初心者向けに解説します。
+  <!-- 診断結果 -->
+  <div class="diag-box ok" id="diag-ok">
+    <div class="diag-title">✅ 収支プラスです！積立を始められる状態</div>
+    <p>月の余剰がプラスなので、今すぐNISA積立を設定できます。余剰金のうち少なくとも半分を積立に回すことを目標にしましょう。</p>
+  </div>
+  <div class="diag-box warn" id="diag-warn">
+    <div class="diag-title">⚠️ 余剰は少なめ。固定費の見直しが先決</div>
+    <p>収支がほぼ±ゼロです。まずは固定費（通信費・保険・サブスク）を1項目だけ削減して、積立の原資を作りましょう。月3,000円の削減でも積立は始められます。</p>
+  </div>
+  <div class="diag-box bad" id="diag-bad">
+    <div class="diag-title">🚨 支出が収入を超えています。まず家計の立て直しを</div>
+    <p>このまま投資を始めても積立を続けられません。まず支出の削減から始めましょう。固定費（家賃・保険・通信費）の見直しが最優先です。</p>
   </div>
 
+  <div class="divider-note">書き出すだけで「何を変えればいいか」が自動的に見えてくる</div>
+  <div class="key-line">「知らなかった」から<br><span class="hl">「わかった」に変わるだけで行動が変わる</span></div>
+  <div class="next-box"><b>次に進むには：</b> このシートを埋めたら基礎編⑦「自己分析の書き方」へ。各項目の読み解き方・改善の優先順位を解説します。</div>
 </div>
 
 <a href="index.html?open=kiso" class="nav-btn">👆 基礎編に戻る</a>
 
+<script>
+  function v(id){ return parseFloat(document.getElementById(id).value)||0; }
+  function fmt(n){ return Math.round(n).toLocaleString(); }
+
+  function calcGoal(){
+    const G = v('goal-amount') * 10000;
+    const n = v('goal-year') * 12;
+    if(G<=0||n<=0){ document.getElementById('goal-monthly').textContent='— 万円/月'; return; }
+    const r = 0.05/12;
+    const pmt = G * r / (Math.pow(1+r, n) - 1);
+    document.getElementById('goal-monthly').textContent = (Math.ceil(pmt/1000)/10).toFixed(1) + ' 万円/月';
+  }
+
+  function calcAll(){
+    const inc = v('inc-main') + v('inc-sub');
+    const exp = v('exp-rent')+v('exp-util')+v('exp-tel')+v('exp-ins')+v('exp-sub')+v('exp-food')+v('exp-misc')+v('exp-other');
+    const sur = inc - exp;
+
+    document.getElementById('inc-total').textContent = inc>0 ? fmt(inc)+' 円' : '— 円';
+    const expEl = document.getElementById('exp-total');
+    expEl.textContent = exp>0 ? fmt(exp)+' 円' : '— 円';
+    expEl.className = 'calc-val';
+
+    const surEl = document.getElementById('surplus');
+    if(inc>0||exp>0){
+      surEl.textContent = (sur>=0?'+':'')+fmt(sur)+' 円';
+      surEl.className = 'calc-val ' + (sur>0?'green':(sur<0?'red':''));
+    } else { surEl.textContent='— 円'; surEl.className='calc-val'; }
+
+    if(inc>0){
+      document.getElementById('nisa-ref').textContent = fmt(inc*0.1)+' 円/月';
+      document.getElementById('living-ref').textContent = fmt(inc*0.65)+' 円';
+    }
+
+    // 診断
+    const diagOk = document.getElementById('diag-ok');
+    const diagWarn = document.getElementById('diag-warn');
+    const diagBad = document.getElementById('diag-bad');
+    diagOk.classList.remove('show'); diagWarn.classList.remove('show'); diagBad.classList.remove('show');
+    if(inc>0 && exp>0){
+      const ratio = sur / inc;
+      if(sur < 0) diagBad.classList.add('show');
+      else if(ratio < 0.08) diagWarn.classList.add('show');
+      else diagOk.classList.add('show');
+    }
+    calcAsset(); calcDebt();
+  }
+
+  function calcAsset(){
+    const total = v('asset-bank')+v('asset-nisa')+v('asset-ideco');
+    const el = document.getElementById('asset-total');
+    el.textContent = total>0 ? fmt(total)+' 円' : '— 円';
+    calcNetAsset();
+  }
+
+  function calcDebt(){
+    const total = v('debt-home')+v('debt-car')+v('debt-edu')+v('debt-card');
+    const el = document.getElementById('debt-total');
+    el.textContent = total>0 ? fmt(total)+' 円' : '— 円';
+    calcNetAsset();
+  }
+
+  function calcNetAsset(){
+    const assets = v('asset-bank')+v('asset-nisa')+v('asset-ideco');
+    const debts = v('debt-home')+v('debt-car')+v('debt-edu')+v('debt-card');
+    const net = assets - debts;
+    const el = document.getElementById('net-asset');
+    if(assets>0||debts>0){
+      el.textContent = (net>=0?'+':'')+fmt(net)+' 円';
+      el.className = 'calc-val ' + (net>=0?'green':'red');
+    } else { el.textContent='— 円'; el.className='calc-val'; }
+  }
+</script>
 </body>
 </html>

@@ -7,153 +7,345 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
 
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
 
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .section-title .num{width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
-  .flow-box{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:16px 0;
-  }
-  .flow-step{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#3c3828;padding:6px 0;}
-  .flow-step .fn{color:#1e2d4d;font-weight:900;flex-shrink:0;}
-  .flow-arrow{text-align:center;color:#c9a250;font-size:14px;padding:2px 0;}
+  .pillar-card{background:#fff;border:1px solid #e3d4ad;border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 4px 16px rgba(30,45,77,.07);}
+  .pillar-head{background:#1e2d4d;padding:14px 18px;display:flex;align-items:center;gap:10px;}
+  .pillar-head .ph-icon{font-size:20px;}
+  .pillar-head .ph-label{font-size:11px;color:#c9a250;font-weight:900;letter-spacing:.06em;}
+  .pillar-head .ph-title{font-size:15px;font-weight:900;color:#fff;}
+  .pillar-body{padding:16px 18px;}
 
-  .warn-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
-  }
+  .info-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(30,45,77,.05);}
+  .info-card .ic-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:8px;}
+  .info-card p{font-size:12.5px;line-height:1.85;color:#4a4536;}
+
+  .compare-row{display:flex;gap:8px;margin:12px 0;}
+  .compare-item{flex:1;border-radius:12px;padding:12px;font-size:12px;line-height:1.65;}
+  .compare-item.bad{background:#fbe9e9;color:#8a3a35;}
+  .compare-item.good{background:#eef7ee;color:#2f6b3a;}
+  .compare-item .ci-label{font-size:11px;font-weight:900;display:block;margin-bottom:6px;}
+
+  .pattern-box{background:#fbe9e9;border:1px solid #e8b0a8;border-radius:12px;padding:14px 16px;margin:10px 0;}
+  .pattern-box .pb-label{font-size:11px;font-weight:900;color:#8a3a35;margin-bottom:8px;}
+  .pattern-item{font-size:12px;color:#8a3a35;padding:5px 0;border-bottom:1px solid rgba(232,176,168,.4);line-height:1.6;}
+  .pattern-item:last-child{border-bottom:none;}
+  .pattern-item b{display:block;}
+
+  .solution-box{background:#eef7ee;border:1px solid #a8d8a8;border-radius:12px;padding:14px 16px;margin:10px 0;}
+  .solution-box .sb-label{font-size:11px;font-weight:900;color:#1a7a4a;margin-bottom:8px;}
+  .solution-item{font-size:12px;color:#2f4a35;padding:5px 0;border-bottom:1px solid rgba(168,216,168,.4);line-height:1.6;}
+  .solution-item:last-child{border-bottom:none;}
+
+  .flow-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin-bottom:12px;}
+  .flow-card .fc-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;}
+  .flow-step{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f7f3ea;}
+  .flow-step:last-child{border-bottom:none;}
+  .flow-step .fs-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;color:#e9d9ad;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+  .flow-step .fs-body{font-size:12.5px;color:#4a4536;line-height:1.7;}
+  .flow-step .fs-body b{color:#1e2d4d;}
+  .flow-step .fs-body .sub{display:block;font-size:11px;color:#9a9282;margin-top:3px;}
+
+  .impact-row{background:#1e2d4d;border-radius:14px;padding:16px;margin:14px 0;}
+  .impact-box{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(201,162,80,.2);}
+  .impact-box:last-child{border-bottom:none;}
+  .impact-box .ib-label{font-size:11px;color:#c9a250;font-weight:900;min-width:90px;line-height:1.4;}
+  .impact-box .ib-arrow{color:#e9d9ad;font-size:14px;flex-shrink:0;}
+  .impact-box .ib-val{font-size:12.5px;font-weight:700;color:#fff;line-height:1.5;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
+  .point-box{background:#eef7ee;border-left:3px solid #22a05e;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0;font-size:12.5px;line-height:1.85;color:#2f4a35;}
+  .point-box .p-label{font-weight:900;color:#1a7a4a;margin-bottom:4px;display:block;}
 
-  .tokuten-link-card{
-    background:#1e2d4d;border-radius:14px;padding:18px;margin:18px 0;color:#fff;
-    box-shadow:0 4px 16px rgba(30,45,77,.2);border:1px solid #c9a250;
-  }
-  .tokuten-link-card .t-label{font-size:11px;color:#c9a250;font-weight:900;letter-spacing:.06em;margin-bottom:6px;}
-  .tokuten-link-card .t-text{font-size:13px;line-height:1.85;}
+  /* インタラクティブ週次チェック */
+  .weekly-check{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;margin:14px 0;}
+  .wc-title{font-size:13px;font-weight:900;color:#1e2d4d;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;}
+  .wc-progress{margin-bottom:14px;}
+  .wc-progress .prog-label{font-size:11px;color:#9a9282;margin-bottom:6px;display:flex;justify-content:space-between;}
+  .prog-bar{background:#f0e9d6;border-radius:99px;height:7px;overflow:hidden;}
+  .prog-fill{background:linear-gradient(90deg,#c9a250,#a5791f);height:100%;width:0%;border-radius:99px;transition:width .4s ease;}
+  .wc-item{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #f0e9d6;cursor:pointer;user-select:none;}
+  .wc-item:last-child{border-bottom:none;}
+  .wc-box{flex-shrink:0;width:20px;height:20px;border:2px solid #c9a250;border-radius:5px;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+  .wc-item.checked .wc-box{background:#1e2d4d;border-color:#1e2d4d;}
+  .wc-item.checked .wc-box::after{content:'✓';font-size:12px;font-weight:900;color:#e9d9ad;}
+  .wc-item.checked .wc-text{text-decoration:line-through;color:#9a9282;}
+  .wc-text{font-size:12.5px;color:#4a4536;line-height:1.7;}
+  .wc-text b{color:#1e2d4d;display:block;margin-bottom:2px;}
+  .wc-text span{font-size:11px;color:#9a9282;}
+  .wc-result{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:12.5px;font-weight:700;display:none;text-align:center;line-height:1.6;}
+  .wc-result.show{display:block;}
+  .wc-result.done{background:#eef7ee;color:#1a7a4a;border:1px solid #a8d8a8;}
+  .wc-result.partial{background:#fbf3e3;color:#a5791f;border:1px solid #c9a250;}
 
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
+  .tokuten-card{background:#1e2d4d;border-radius:14px;padding:18px;margin:18px 0;color:#fff;border:1px solid #c9a250;box-shadow:0 4px 16px rgba(30,45,77,.2);}
+  .tokuten-card .tc-label{font-size:11px;color:#c9a250;font-weight:900;letter-spacing:.06em;margin-bottom:6px;}
+  .tokuten-card p{font-size:12.5px;line-height:1.85;}
 
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
+  .next-box{margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;font-size:12px;color:#5c5748;line-height:1.85;}
   .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=kiso">← 基礎編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📗 基礎編 ⑤</div>
   <h1>目標達成に必須の力</h1>
-  <p>正しい方向に、正しく努力し続けるために</p>
+  <p>知識があるのに結果が出ない人と出る人の違いは、<br>「続けられる仕組みを持っているか」だけ</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ 目標資産額を達成するために必ず持っておかないといけない「必須の力」とは？</div>
-    <p>一番大事なのは正しい方向に向かって正しく努力すること。この仕組みさえ身につけて実践していけば、あなたの目標資産額を達成すること間違いなしです！</p>
+    <div class="q">❓ 「正しい知識があればあとはやるだけ」は本当か？</div>
+    <p>NISAの仕組みを理解している人が全員資産形成に成功しているわけではありません。多くの人が「途中でやめる」「暴落時に売ってしまう」「積立を一時停止したまま再開できない」という形で失敗します。<br><br>原因は知識不足ではなく、<b>「続けられる仕組み」と「軌道修正の方法」と「孤独にならない環境」がないこと</b>です。</p>
   </div>
 
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">正しい方向に努力し続けるために持つべき軸</div>
+    <div class="text">① 継続力（やめない仕組み）→ ② 修正力（正しい方向に戻す）→ ③ 外部サポート（一人にならない）。3つが揃えば目標達成は「時間の問題」になる。</div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>成功までのプロセス</div>
+  <!-- 継続力 -->
+  <div class="pillar-card">
+    <div class="pillar-head">
+      <span class="ph-icon">🔁</span>
+      <div>
+        <div class="ph-label">力①</div>
+        <div class="ph-title">継続力 — 「やめない」が最強の戦略</div>
+      </div>
+    </div>
+    <div class="pillar-body">
 
-  <div class="flow-box">
-    <div class="flow-step"><span class="fn">①</span> 実践する</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">②</span> 失敗する</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">③</span> 成長する</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">④</span> この繰り返しの後に「成功」がある</div>
+      <div class="info-card">
+        <div class="ic-title">なぜ99%の人は途中でやめるのか</div>
+        <p>資産形成は数十年単位の作業です。その間に必ず「本当にこれでいいのか」という不安が訪れます。特に<b>暴落</b>が起きたとき。</p>
+      </div>
+
+      <div class="pattern-box">
+        <div class="pb-label">❌ やめてしまう人のパターン</div>
+        <div class="pattern-item"><b>暴落時（例：コロナショックで-30%）</b>「このまま持ち続けても意味がない」と感じて全部売る</div>
+        <div class="pattern-item"><b>含み益が出てきたとき</b>「今が利確のタイミングでは」と焦って売る</div>
+        <div class="pattern-item"><b>急な出費が重なったとき</b>「今月だけ積立を止める」→そのまま再開しない</div>
+        <div class="pattern-item"><b>相場が上がり続けるとき</b>「もっと積立額を増やすべき？」と判断を迷って混乱する</div>
+      </div>
+
+      <div class="solution-box">
+        <div class="sb-label">✅ 継続できる人がやっていること</div>
+        <div class="solution-item">📅 月1回だけ「積立が設定通り実行されたか」を確認する</div>
+        <div class="solution-item">📱 残高・評価額は毎日見ない（見るほど感情が揺れる）</div>
+        <div class="solution-item">🤝 暴落時に「今が買い増しのチャンス」と声かけしてもらえる環境に身を置く</div>
+        <div class="solution-item">🔒 「暴落時に売らない」というルールを事前に自分の中で決めておく</div>
+      </div>
+
+      <div class="impact-row">
+        <div class="impact-box">
+          <span class="ib-label">30年間続けた場合<br>（月3万・年利5%）</span>
+          <span class="ib-arrow">→</span>
+          <span class="ib-val">約2,497万円（元本1,080万円の2.3倍）</span>
+        </div>
+        <div class="impact-box">
+          <span class="ib-label">10年でやめた場合</span>
+          <span class="ib-arrow">→</span>
+          <span class="ib-val">約465万円（元本360万円・複利効果が出る前に終了）</span>
+        </div>
+        <div class="impact-box">
+          <span class="ib-label">差</span>
+          <span class="ib-arrow">→</span>
+          <span class="ib-val">約2,032万円。「続けたかどうか」だけで2,000万円の差が生まれる</span>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <span class="w-label">💡 「ほったらかし」が正解の理由</span>
+        投資信託（オルカン等）を毎日見て感情的に動いてしまう人ほど損をします。長期積立は「見ない・触らない・止めない」が最強。自動化した後は意識から外すくらいでちょうどいい。
+      </div>
+    </div>
   </div>
 
-  <div class="warn-box">
-    <span class="w-label">⚠️ 一人で判断してはいけない</span>
-    失敗して修正する過程で、人に見てもらって向かう方向が正しいかチェックしてもらうことが大事です。じゃないと、間違った方向に進んでいる可能性があります。
+  <!-- 修正力 -->
+  <div class="pillar-card">
+    <div class="pillar-head">
+      <span class="ph-icon">🧭</span>
+      <div>
+        <div class="ph-label">力②</div>
+        <div class="ph-title">修正力 — 間違った方向に「正しく戻す」</div>
+      </div>
+    </div>
+    <div class="pillar-body">
+
+      <div class="info-card">
+        <div class="ic-title">「修正が必要なとき」と「修正してはいけないとき」がある</div>
+        <p>何でも修正すればいいわけではありません。<b>間違った修正（感情に任せた判断）</b>が、むしろ資産形成を壊します。</p>
+      </div>
+
+      <div class="compare-row">
+        <div class="compare-item bad">
+          <span class="ci-label">❌ 間違った修正の例</span>
+          暴落 → 積立を止める or 売る<br><br>
+          相場上昇 → 積立額を大幅に増やす<br><br>
+          評価額が増えた → 利確する<br><br>
+          → いずれも「感情」に基づく修正
+        </div>
+        <div class="compare-item good">
+          <span class="ci-label">✅ 正しい修正の例</span>
+          収入が増えた → 積立額を少し増やす<br><br>
+          固定費削減できた → 増やした分を積立に回す<br><br>
+          ライフイベント変化 → 防衛資金目標を見直す<br><br>
+          → いずれも「計画」に基づく修正
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="fc-title">📋 正しい修正のサイクル（PDCA）</div>
+        <div class="flow-step">
+          <span class="fs-num">P</span>
+          <div class="fs-body"><b>計画する</b> — 月いくら積み立てるか・防衛資金の目標を設定する<span class="sub">最初に「計画」が定まっていれば、ズレたときに戻す基準ができる</span></div>
+        </div>
+        <div class="flow-step">
+          <span class="fs-num">D</span>
+          <div class="fs-body"><b>実行する</b> — 自動積立を設定し、動かし始める<span class="sub">完璧にわからなくていい。まず動かすことが大事</span></div>
+        </div>
+        <div class="flow-step">
+          <span class="fs-num">C</span>
+          <div class="fs-body"><b>月1回確認する</b> — 計画通りに積立できているかだけチェック<span class="sub">資産残高の増減は「確認」しない。「積立実行されたか」だけ確認する</span></div>
+        </div>
+        <div class="flow-step">
+          <span class="fs-num">A</span>
+          <div class="fs-body"><b>必要なら1つだけ修正する</b> — 全部直そうとしない<span class="sub">「積立額が払えなかった」なら原因を1つ特定して、そこだけ直す</span></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <span class="w-label">⚠️ 「修正の方向性」は一人で判断しない</span>
+        「今の方向で合ってるか」は自分だけでは判断できません。特に暴落時・大きな支出があったとき・積立を変えたいと思ったときは、誰かに「今の判断は合ってる？」と確認する環境が重要です。
+      </div>
+    </div>
   </div>
 
-  <div class="tokuten-link-card">
-    <div class="t-label">🎁 特典③と直結する考え方</div>
-    <div class="t-text">一人で判断せず、人に見てもらうことが必須の力。その「見てもらう場」を特典③「週一回の振り返り添削」で実際に提供します。</div>
+  <!-- 外部サポート -->
+  <div class="pillar-card">
+    <div class="pillar-head">
+      <span class="ph-icon">🤝</span>
+      <div>
+        <div class="ph-label">力③</div>
+        <div class="ph-title">外部サポート — 一人でやらない</div>
+      </div>
+    </div>
+    <div class="pillar-body">
+
+      <div class="info-card">
+        <div class="ic-title">「一人でやる」と挫折する2大理由</div>
+        <p>資産形成の挫折理由を整理すると、ほぼ2つに集約されます。</p>
+      </div>
+
+      <div class="pattern-box">
+        <div class="pb-label">挫折理由 TOP2</div>
+        <div class="pattern-item"><b>① 「正しいのか不安になった」（情報の孤独）</b>SNSや周りから矛盾する情報が入ってきて「自分のやり方は間違ってるのか」と感じる。正解を確認できる場所がない。</div>
+        <div class="pattern-item"><b>② 「暴落時に怖くなって売ってしまった」（感情の孤独）</b>-20%・-30%になったとき、「早く売ったほうがいいのか」という感情を一人で抱える。止めてくれる人が周りにいない。</div>
+      </div>
+
+      <div class="solution-box">
+        <div class="sb-label">✅ 外部サポートがあると何が変わるか</div>
+        <div class="solution-item">暴落時に「今は売るタイミングではない」という声をもらえる</div>
+        <div class="solution-item">「積立額を増やすべきか」という判断を一人で抱えなくていい</div>
+        <div class="solution-item">「自分のペースで合ってるか」を定期的に確認できる場がある</div>
+        <div class="solution-item">同じ目標を持つ人と繋がることで「自分だけじゃない」と思える</div>
+      </div>
+
+      <div class="tokuten-card">
+        <div class="tc-label">🎁 特典③と直結する内容</div>
+        <p>「週一振り返り添削」で毎週そうたが確認します。方向が合っているか・積立は継続できているか・修正が必要かを一緒にチェックする場を提供します。一人で判断しなくていい環境を作ります。</p>
+      </div>
+    </div>
   </div>
 
-  <div class="divider-note">一人で判断せず、人に見てもらうことが必須の力</div>
+  <!-- 週次チェックリスト（インタラクティブ） -->
+  <div class="section-title"><span class="num">4</span>週次チェックリスト（タップしてチェック）</div>
+  <div class="weekly-check">
+    <div class="wc-title">📋 毎週確認する5項目</div>
+    <div class="wc-progress">
+      <div class="prog-label"><span>進捗</span><span id="prog-txt">0 / 5</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-box"></div>
+      <div class="wc-text"><b>今週の積立・自動振替は実行されたか</b><span>設定が自動化されていれば確認するだけでOK</span></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-box"></div>
+      <div class="wc-text"><b>想定外の大きな支出はなかったか</b><span>あった場合、翌月の積立額に影響しないか確認する</span></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-box"></div>
+      <div class="wc-text"><b>「積立をやめたい」という気持ちが出ていないか</b><span>出てきたら原因を言語化して、サポートに相談する</span></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-box"></div>
+      <div class="wc-text"><b>感情的に「売りたい / 買い増したい」と思っていないか</b><span>感情に任せた判断は一度立ち止まる。計画に戻る</span></div>
+    </div>
+    <div class="wc-item" onclick="toggle(this)">
+      <div class="wc-box"></div>
+      <div class="wc-text"><b>今週1つ、家計を改善できたことがあるか</b><span>サブスク解約・外食1回減・固定費の見直しなど何でもOK</span></div>
+    </div>
+    <div class="wc-result" id="result-done">🎉 完璧！今週も正しい方向に向かっています。この調子で続けましょう。</div>
+    <div class="wc-result" id="result-partial">👍 チェックが入ってないところを確認してみよう。全部クリアを目指して！</div>
+  </div>
+
+  <div class="divider-note">継続 × 修正 × サポートが揃って、目標達成は「時間の問題」になる</div>
 
   <div class="key-line">
-    正しい方向に向かって<br>
-    <span class="hl">正しく努力すること</span>
+    知識があっても続けられなければ意味がない<br>
+    <span class="hl">仕組みを作って、一人にならないこと</span>
   </div>
 
   <div class="next-box">
-    <b>次に進むには：</b> 「人に見てもらう」環境は特典③「週一回の振り返り添削」で用意しています。
+    <b>次に進むには：</b> 自分の現在地を正確に把握する「自己分析シート」は基礎編⑥で記入します。今の収支・資産・目標を書き出して、GROW全体の土台を固めます。
   </div>
-
 </div>
 
 <a href="index.html?open=kiso" class="nav-btn">👆 基礎編に戻る</a>
 
+<script>
+  const total = 5;
+  function toggle(el) {
+    el.classList.toggle('checked');
+    update();
+  }
+  function update() {
+    const checked = document.querySelectorAll('.wc-item.checked').length;
+    document.getElementById('prog-fill').style.width = (checked / total * 100) + '%';
+    document.getElementById('prog-txt').textContent = checked + ' / ' + total;
+    const done = document.getElementById('result-done');
+    const partial = document.getElementById('result-partial');
+    done.classList.remove('show'); partial.classList.remove('show');
+    if (checked === 0) return;
+    if (checked === total) done.classList.add('show');
+    else partial.classList.add('show');
+  }
+</script>
 </body>
 </html>

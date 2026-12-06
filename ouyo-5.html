@@ -7,140 +7,296 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;
+    background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
-
   .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
-
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
-
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
+  .summary-box{background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.15);}
   .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
   .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  .jingi-card{background:#fff;border:1px solid #e3d4ad;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
+  .jingi-card .jc-num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#1e2d4d;border:1.5px solid #c9a250;color:#f3d98a;font-size:14px;font-weight:900;margin-bottom:12px;}
+  .jingi-card .jc-title{font-size:15px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
+  .jingi-card .jc-sub{font-size:12px;color:#9a9282;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f0e9d6;}
+  .jingi-card .jc-tips{list-style:none;padding:0;margin:0;}
+  .jingi-card .jc-tips li{font-size:12.5px;line-height:1.85;color:#4a4536;padding:6px 0;border-bottom:1px solid #f7f3ea;display:flex;gap:8px;}
+  .jingi-card .jc-tips li:last-child{border-bottom:none;}
+  .jingi-card .jc-tips li::before{content:"✅";flex-shrink:0;}
 
-  .power-card{
-    background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;
-    padding:16px;margin-bottom:10px;
-  }
-  .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
-  .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
+  /* 共通シミュレーター入力 */
+  .sim-card{background:#1e2d4d;border-radius:12px;padding:16px;margin-top:14px;}
+  .sim-card .sc-title{font-size:12px;font-weight:900;color:#c9a250;margin-bottom:10px;}
+  .sim-input-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(201,162,80,.15);}
+  .sim-input-row:last-of-type{border-bottom:none;margin-bottom:10px;}
+  .sim-label{font-size:12px;color:#cdd3e0;flex:1;}
+  .sim-num{width:90px;border:none;border-bottom:1.5px solid #c9a250;background:transparent;font-size:14px;font-weight:900;color:#fff;font-family:'Hiragino Sans',sans-serif;text-align:right;padding:3px 4px;outline:none;-moz-appearance:textfield;}
+  .sim-num::-webkit-inner-spin-button,.sim-num::-webkit-outer-spin-button{-webkit-appearance:none;}
+  .sim-num::placeholder{color:#6a7a9a;font-size:12px;font-weight:400;}
+  .sim-unit{font-size:12px;color:#9fa8c0;white-space:nowrap;}
+  .sim-result-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(201,162,80,.15);}
+  .sim-result-row:last-child{border-bottom:none;}
+  .sim-result-row .sr-label{font-size:12px;color:#c9a250;}
+  .sim-result-row .sr-val{font-size:14px;font-weight:900;color:#fff;}
+  .sim-result-row .sr-val.big{font-size:17px;color:#f3d98a;}
+  .sim-placeholder{font-size:12px;color:#6a7a9a;text-align:center;padding:8px 0;}
 
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
+  /* ふるさと納税控除額シミュ */
+  .furusato-results{margin-top:4px;}
+  .ft-detail{font-size:11px;color:#9fa8c0;margin-top:8px;line-height:1.65;}
 
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  /* トータルお得額計算 */
+  .total-card{background:#fff;border:1.5px solid #c9a250;border-radius:14px;padding:18px;margin:20px 0;box-shadow:0 4px 16px rgba(30,45,77,.1);}
+  .total-card .tc-title{font-size:14px;font-weight:900;color:#1e2d4d;margin-bottom:3px;}
+  .total-card .tc-sub{font-size:11px;color:#9a9282;margin-bottom:14px;}
+  .total-breakdown{margin-bottom:12px;}
+  .tb-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f0e9d6;font-size:12.5px;}
+  .tb-row:last-child{border-bottom:1px solid #c9a250;padding-bottom:10px;margin-bottom:4px;}
+  .tb-row .tb-label{color:#5c5748;}
+  .tb-row .tb-val{font-weight:900;color:#1e2d4d;}
+  .total-result{background:#1e2d4d;border-radius:12px;padding:14px;text-align:center;}
+  .total-result .tr-label{font-size:11px;color:#c9a250;font-weight:900;margin-bottom:4px;}
+  .total-result .tr-val{font-size:28px;font-weight:900;color:#fff;}
+  .total-result .tr-unit{font-size:14px;color:#e9d9ad;margin-left:4px;}
+  .total-result .tr-note{font-size:11px;color:#cdd3e0;margin-top:8px;line-height:1.65;}
+  .total-placeholder{background:#f0f2f8;border-radius:12px;padding:14px;text-align:center;font-size:12px;color:#9a9282;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
+  .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
+  .divider-note{text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;}
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
-  .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .complete-box{margin-top:28px;background:#1e2d4d;border-radius:14px;padding:20px;text-align:center;box-shadow:0 4px 16px rgba(30,45,77,.2);}
+  .complete-box .cb-title{font-size:16px;font-weight:900;color:#f3d98a;margin-bottom:8px;}
+  .complete-box .cb-desc{font-size:12.5px;color:#cdd3e0;line-height:1.85;}
+  .nav-btn{display:block;margin:16px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
+  .nav-btn.line{background:#06c755;border-color:#06c755;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=ouyo">← 応用編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📙 応用編 ⑤</div>
   <h1>隠れ神器3選</h1>
-  <p>知らないと損する、お金を増やす3種の神器</p>
+  <p>知っているだけで、同じ行動でも手元に残るお金が変わる<br>3つ全部使えば年間数万〜十数万円の差が生まれる</p>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
     <div class="q">✅ 知らないと損する！お金を増やす"隠れ神器"3選を大公開！</div>
-    <p>NISAだけが資産形成の武器ではありません。実は高金利のネット銀行、ポイント還元率の高いクレジットカード、そしてふるさと納税を組み合わせるだけで、同じ行動をしていても手元に残るお金は大きく変わります。ここでは、知っているだけで得をする「資産形成3種の神器」をあなただけに公開します。</p>
+    <p>NISAだけが資産形成の武器ではありません。高金利のネット銀行、ポイント還元率の高いクレジットカード、ふるさと納税を組み合わせるだけで、同じ行動をしていても手元に残るお金は毎年数万円〜十数万円変わります。</p>
   </div>
-
   <div class="summary-box">
     <div class="label">SUMMARY</div>
-    <div class="text">ネット銀行・クレカ・ふるさと納税の組み合わせ活用</div>
+    <div class="text">ネット銀行・クレカ・ふるさと納税の3つを組み合わせるだけで年間十数万円以上の差が生まれる</div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>高金利のネット銀行</div>
-
-  <div class="power-card">
-    <div class="p-title">普通の銀行より金利が高い</div>
-    <div class="p-desc">生活防衛資金や先取り貯金の置き場所として、高金利のネット銀行を活用します。同じ預金でも金利次第で増え方が変わります。</div>
+  <!-- 神器1: ネット銀行 -->
+  <div class="jingi-card">
+    <div class="jc-num">1</div>
+    <div class="jc-title">🏦 高金利ネット銀行</div>
+    <div class="jc-sub">生活防衛資金・先取り貯金の置き場所はここ一択</div>
+    <ul class="jc-tips">
+      <li><b>楽天銀行・SBI新生銀行・あおぞら銀行BANK支店</b>などは普通預金金利が大手銀行の数十〜数百倍。同じ金額を置いておくだけで増え方が変わる。</li>
+      <li>先取り貯金の口座をネット銀行に設定することで「貯まりながら増えている」状態を作れる。</li>
+      <li>生活防衛資金はすぐ引き出せる普通預金で保管することが原則。ネット銀行でも引き出しは簡単にできる。</li>
+    </ul>
+    <div class="sim-card">
+      <div class="sc-title">📊 預金金利シミュレーター（1年後の金利収入）</div>
+      <div class="sim-input-row">
+        <span class="sim-label">預金額</span>
+        <input class="sim-num" type="number" id="dep-amount" placeholder="100" oninput="calcDeposit()">
+        <span class="sim-unit">万円</span>
+      </div>
+      <div id="dep-results">
+        <div class="sim-placeholder">預金額を入力してください</div>
+      </div>
+    </div>
   </div>
 
-  <div class="section-title"><span class="num">2</span>ポイント還元率の高いクレジットカード</div>
-
-  <div class="power-card">
-    <div class="p-title">固定費・日々の支払いをクレカに集約する</div>
-    <div class="p-desc">同じ金額を払うなら、還元率の高いクレジットカードに集約するだけで、実質的に手元に残るお金が増えます。</div>
+  <!-- 神器2: クレジットカード -->
+  <div class="jingi-card">
+    <div class="jc-num">2</div>
+    <div class="jc-title">💳 高還元クレジットカード</div>
+    <div class="jc-sub">固定費・日々の支払いを全て集約するだけでポイントが貯まる</div>
+    <ul class="jc-tips">
+      <li><b>楽天カード（年会費無料・還元率1%）</b>が入門として最適。日々の支出を全て楽天カードに集約するだけでポイントが自動的に貯まる。</li>
+      <li>貯まったポイントは楽天証券でそのまま投資信託の購入に使える（楽天ポイント投資）。ポイントを現金と同じ感覚で使える。</li>
+      <li>光熱費・通信費・サブスクなど固定費も全てカード払いに変えると還元率はさらにアップ。</li>
+    </ul>
+    <div class="sim-card">
+      <div class="sc-title">📊 カード還元シミュレーター（年間ポイント）</div>
+      <div class="sim-input-row">
+        <span class="sim-label">月の支出額（カード払い分）</span>
+        <input class="sim-num" type="number" id="card-monthly" placeholder="10" oninput="calcCard()">
+        <span class="sim-unit">万円/月</span>
+      </div>
+      <div id="card-results">
+        <div class="sim-placeholder">月の支出額を入力してください</div>
+      </div>
+    </div>
   </div>
 
-  <div class="section-title"><span class="num">3</span>ふるさと納税</div>
-
-  <div class="power-card">
-    <div class="p-title">どうせ払う税金を、返礼品付きで払う</div>
-    <div class="p-desc">本来払う税金を前払いする仕組みを使いながら、返礼品という形でリターンを受け取れます。</div>
+  <!-- 神器3: ふるさと納税 -->
+  <div class="jingi-card">
+    <div class="jc-num">3</div>
+    <div class="jc-title">🎁 ふるさと納税</div>
+    <div class="jc-sub">どうせ払う税金を、返礼品付きで前払いする</div>
+    <ul class="jc-tips">
+      <li>ふるさと納税は「今年払う税金を、好きな自治体に先払いする」制度。自己負担は実質2,000円だけで、返礼品（食品・日用品等）がもらえる。</li>
+      <li><b>ワンストップ特例制度</b>を使えば、確定申告不要で控除が自動的に適用される（寄附先が5自治体以内の場合）。</li>
+      <li>返礼品はお米・お肉・海産物などの食品が人気。毎年使えば食費が実質大幅削減できる。</li>
+    </ul>
+    <div class="sim-card">
+      <div class="sc-title">📊 ふるさと納税 控除上限額シミュレーター</div>
+      <div class="sim-input-row">
+        <span class="sim-label">年収（給与収入）</span>
+        <input class="sim-num" type="number" id="furusato-income" placeholder="400" oninput="calcFurusato()">
+        <span class="sim-unit">万円</span>
+      </div>
+      <div id="furusato-results">
+        <div class="sim-placeholder">年収を入力してください</div>
+      </div>
+    </div>
   </div>
 
-  <div class="divider-note">同じ行動をしていても、手元に残るお金は大きく変わる</div>
-
-  <div class="key-line">
-    知っているだけで得をする<br>
-    <span class="hl">資産形成3種の神器</span>
+  <!-- 3神器トータル計算 -->
+  <div class="total-card">
+    <div class="tc-title">💰 3神器を全部使ったときの年間お得額</div>
+    <div class="tc-sub">上の3つを入力済みの場合、自動で合計を計算します</div>
+    <div id="total-results">
+      <div class="total-placeholder">3つのシミュレーターをすべて入力すると合計が表示されます</div>
+    </div>
   </div>
 
-  <div class="next-box">
-    <b>これでGROWの全カリキュラムは完了です。</b> 基礎編①〜⑧、実践編①〜⑧、応用編①〜⑤で学んだことを実践しながら、分からないことがあればいつでも連絡してください。
+  <div class="warn-box">
+    <span class="w-label">💡 組み合わせると効果が大きくなる</span>
+    この3つを全て使うと、年間で数万円〜十数万円以上手元に残るお金が変わります。これを全て投資に回せば、さらに複利で増えていきます。知っているかどうかだけの差です。
   </div>
+  <div class="divider-note">同じ行動をしているだけで、手元に残るお金は大きく変わる</div>
+  <div class="key-line">知っているだけで得をする<br><span class="hl">資産形成3種の神器を使い倒す</span></div>
 
+  <div class="complete-box">
+    <div class="cb-title">🎉 GROWの全カリキュラム完了！</div>
+    <div class="cb-desc">基礎編①〜⑧、実践編①〜⑧、応用編①〜⑤で学んだことを実践しながら、分からないことがあればいつでも連絡してください。一人で抱え込まず、まずは動き始めることが大切です。</div>
+  </div>
 </div>
 
-<a href="https://lin.ee/tXRnQHW" class="nav-btn">💬 そうたに聞いてみる</a>
+<a href="https://lin.ee/tXRnQHW" class="nav-btn line" style="margin-top:28px;">💬 そうたに聞いてみる</a>
 <a href="index.html?open=ouyo" class="nav-btn" style="margin-top:12px;">👆 応用編に戻る</a>
 
+<script>
+  function fmt(n){ return Math.round(n).toLocaleString(); }
+
+  // 預金シミュ
+  let depResult = 0;
+  function calcDeposit(){
+    const a = parseFloat(document.getElementById('dep-amount').value)||0;
+    const el = document.getElementById('dep-results');
+    if(a<=0){ el.innerHTML='<div class="sim-placeholder">預金額を入力してください</div>'; depResult=0; calcTotal(); return; }
+    const p = a*10000;
+    const big = Math.round(p*0.001);
+    const net1 = Math.round(p*0.001);
+    const net3 = Math.round(p*0.003);
+    depResult = net1; // 0.1%ベース
+    el.innerHTML=`
+      <div class="sim-result-row"><span class="sr-label">大手銀行（0.001%）</span><span class="sr-val">+${fmt(Math.round(p*0.00001))}円/年</span></div>
+      <div class="sim-result-row"><span class="sr-label">楽天銀行等（0.1%）</span><span class="sr-val big">+${fmt(net1)}円/年</span></div>
+      <div class="sim-result-row"><span class="sr-label">高金利条件達成時（0.3%）</span><span class="sr-val big">+${fmt(net3)}円/年</span></div>
+      <div class="sim-result-row"><span class="sr-label">大手銀行との差（0.1%時）</span><span class="sr-val" style="color:#a8d8a8;">+${fmt(net1 - Math.round(p*0.00001))}円の差</span></div>
+    `;
+    calcTotal();
+  }
+
+  // クレカシミュ
+  let cardResult = 0;
+  function calcCard(){
+    const m = parseFloat(document.getElementById('card-monthly').value)||0;
+    const el = document.getElementById('card-results');
+    if(m<=0){ el.innerHTML='<div class="sim-placeholder">月の支出額を入力してください</div>'; cardResult=0; calcTotal(); return; }
+    const annual = m*12*10000;
+    const p1 = Math.round(annual*0.01);
+    const p15 = Math.round(annual*0.015);
+    cardResult = p1;
+    el.innerHTML=`
+      <div class="sim-result-row"><span class="sr-label">楽天カード（1%還元）</span><span class="sr-val big">+${fmt(p1)}ポイント/年</span></div>
+      <div class="sim-result-row"><span class="sr-label">楽天カードゴールド等（1.5%）</span><span class="sr-val">+${fmt(p15)}ポイント/年</span></div>
+      <div class="sim-result-row"><span class="sr-label">月${fmt(m)}万円 × 12ヶ月 × 1%</span><span class="sr-val" style="color:#a8d8a8;">そのまま投資信託に使える</span></div>
+    `;
+    calcTotal();
+  }
+
+  // ふるさと納税シミュ（給与収入から控除上限額の概算）
+  // 目安テーブル（独身・扶養なし・社会保険料控除15%想定）
+  const ftTable = [
+    [200,12000],[250,15000],[300,19000],[350,24000],[400,42000],
+    [450,52000],[500,61000],[550,69000],[600,77000],[700,108000],
+    [750,118000],[800,129000],[900,151000],[1000,176000],[1200,214000],[1500,286000]
+  ];
+  let ftResult = 0;
+  function calcFurusato(){
+    const inc = parseFloat(document.getElementById('furusato-income').value)||0;
+    const el = document.getElementById('furusato-results');
+    if(inc<=0||inc<150){ el.innerHTML='<div class="sim-placeholder">年収を入力してください</div>'; ftResult=0; calcTotal(); return; }
+    // 補間
+    let limit = 0;
+    if(inc <= ftTable[0][0]){ limit = ftTable[0][1]; }
+    else if(inc >= ftTable[ftTable.length-1][0]){ limit = ftTable[ftTable.length-1][1]; }
+    else {
+      for(let i=0;i<ftTable.length-1;i++){
+        if(inc>=ftTable[i][0]&&inc<ftTable[i+1][0]){
+          const r=(inc-ftTable[i][0])/(ftTable[i+1][0]-ftTable[i][0]);
+          limit=Math.round(ftTable[i][1]+(ftTable[i+1][1]-ftTable[i][1])*r);
+          break;
+        }
+      }
+    }
+    const selfPay = 2000;
+    const benefit = Math.round(limit * 0.3); // 返礼品上限30%
+    const net = benefit - selfPay;
+    ftResult = Math.max(0, net);
+    el.innerHTML=`
+      <div class="sim-result-row"><span class="sr-label">寄付上限額の目安</span><span class="sr-val big">約${fmt(limit)}円</span></div>
+      <div class="sim-result-row"><span class="sr-label">自己負担</span><span class="sr-val">${fmt(selfPay)}円のみ</span></div>
+      <div class="sim-result-row"><span class="sr-label">返礼品の価値目安（上限30%）</span><span class="sr-val" style="color:#a8d8a8;">約${fmt(benefit)}円相当</span></div>
+      <div class="sim-result-row"><span class="sr-label">実質お得額（返礼品 - 自己負担）</span><span class="sr-val big">約${fmt(net)}円</span></div>
+      <div class="ft-detail">※独身・扶養なし・給与収入のみの概算。正確な上限額はふるさと納税サイトの計算ツールで確認してください。</div>
+    `;
+    calcTotal();
+  }
+
+  function calcTotal(){
+    const el = document.getElementById('total-results');
+    if(depResult===0 && cardResult===0 && ftResult===0){
+      el.innerHTML='<div class="total-placeholder">3つのシミュレーターをすべて入力すると合計が表示されます</div>';
+      return;
+    }
+    const total = depResult + cardResult + ftResult;
+    const r = 0.05/12;
+    // 年間お得額を毎月積み立てした場合の30年後
+    const monthly = Math.round(total/12);
+    const fv30 = Math.round(monthly * ((Math.pow(1+r,360)-1)/r)/10000);
+    el.innerHTML=`
+      <div class="total-breakdown">
+        ${depResult>0?`<div class="tb-row"><span class="tb-label">🏦 ネット銀行 金利収入（0.1%）</span><span class="tb-val">+${fmt(depResult)}円</span></div>`:''}
+        ${cardResult>0?`<div class="tb-row"><span class="tb-label">💳 クレカ還元ポイント（1%）</span><span class="tb-val">+${fmt(cardResult)}円相当</span></div>`:''}
+        ${ftResult>0?`<div class="tb-row"><span class="tb-label">🎁 ふるさと納税 実質お得額</span><span class="tb-val">+${fmt(ftResult)}円</span></div>`:''}
+      </div>
+      <div class="total-result">
+        <div class="tr-label">3神器合計・年間お得額</div>
+        <div class="tr-val">${fmt(total)}<span class="tr-unit">円/年</span></div>
+        <div class="tr-note">これを全額投資に回すと月約${fmt(monthly)}円の追加積み立て→<br>年利5%複利で30年後に約<b>${fmt(fv30)}万円</b>の追加資産に</div>
+      </div>
+    `;
+  }
+</script>
 </body>
 </html>

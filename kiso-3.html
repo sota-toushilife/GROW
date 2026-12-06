@@ -7,167 +7,408 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   html,body{background:#f7f3ea;}
-  body{
-    font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;
-    min-height:100vh;padding-bottom:40px;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),
-      #f7f3ea;
-  }
-
+  body{font-family:'Hiragino Sans',sans-serif;color:#1e2d4d;min-height:100vh;padding-bottom:48px;background:radial-gradient(circle at 15% 0%, rgba(201,162,80,.08), transparent 45%),#f7f3ea;}
   .back-nav{padding:14px 16px;background:#fff;border-bottom:1px solid #e3d4ad;}
   .back-nav a{color:#1e2d4d;font-size:13px;font-weight:700;text-decoration:none;}
-
-  .hero{
-    position:relative;background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;
-    border-bottom:3px solid #c9a250;
-  }
-  .chapter-badge{
-    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;
-    color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;
-  }
-  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;color:#fff;}
+  .hero{background:#1e2d4d;color:#fff;padding:36px 20px 30px;text-align:center;border-bottom:3px solid #c9a250;}
+  .chapter-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1e2d4d;background:#e9d9ad;padding:4px 16px;border-radius:99px;margin-bottom:14px;}
+  .hero h1{font-size:22px;font-weight:900;line-height:1.6;margin-bottom:10px;}
   .hero p{font-size:12.5px;color:#cdd3e0;line-height:1.7;}
 
-  .section-wrap{padding:22px 16px 0;max-width:720px;margin:0 auto;}
+  /* 進捗バー */
+  .progress-wrap{background:#fff;padding:14px 16px;border-bottom:1px solid #e3d4ad;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(30,45,77,.06);}
+  .progress-label{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#1e2d4d;margin-bottom:6px;}
+  .progress-label .pct{color:#c9a250;}
+  .progress-bar{background:#e3d4ad;border-radius:99px;height:8px;overflow:hidden;}
+  .progress-fill{background:linear-gradient(90deg,#c9a250,#a5791f);height:100%;border-radius:99px;transition:width .4s ease;width:0%;}
+  .progress-count{font-size:11px;color:#9a9282;margin-top:5px;text-align:center;}
 
-  .intro-card{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;
-    box-shadow:0 4px 16px rgba(30,45,77,.08);
-  }
+  .section-wrap{padding:20px 16px 0;max-width:720px;margin:0 auto;}
+
+  /* イントロカード */
+  .intro-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(30,45,77,.08);}
   .intro-card .q{color:#1e2d4d;font-weight:900;font-size:14px;margin-bottom:10px;line-height:1.7;}
   .intro-card p{font-size:13px;line-height:1.9;color:#4a4536;}
 
-  .summary-box{
-    background:#1e2d4d;border-radius:14px;padding:16px 18px;margin:18px 0;
-    box-shadow:0 4px 16px rgba(30,45,77,.15);
-  }
-  .summary-box .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:6px;}
-  .summary-box .text{font-size:13.5px;font-weight:700;color:#fff;line-height:1.8;}
+  /* 複利コスト可視化 */
+  .cost-card{background:#1e2d4d;border-radius:14px;padding:18px;margin:18px 0;box-shadow:0 4px 16px rgba(30,45,77,.2);}
+  .cost-card .label{font-size:11px;font-weight:900;color:#c9a250;letter-spacing:.08em;margin-bottom:12px;}
+  .cost-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(201,162,80,.15);}
+  .cost-row:last-child{border-bottom:none;}
+  .cost-amt{flex-shrink:0;font-size:11px;color:#e9d9ad;font-weight:700;min-width:72px;}
+  .cost-arrow{color:#c9a250;font-size:12px;flex-shrink:0;}
+  .cost-val{font-size:14px;font-weight:900;color:#fff;}
+  .cost-note{font-size:10px;color:#9aaccc;margin-top:2px;display:block;}
 
-  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 12px;display:flex;align-items:center;gap:8px;}
-  .section-title .num{
-    width:22px;height:22px;border-radius:50%;background:#1e2d4d;border:1px solid #c9a250;
-    color:#e9d9ad;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  }
+  /* チェックリストセクション */
+  .section-title{font-size:14px;font-weight:900;color:#1e2d4d;margin:26px 0 10px;display:flex;align-items:center;gap:8px;}
+  .section-title .stag{background:#c9a250;color:#1e2d4d;font-size:10px;font-weight:900;padding:3px 10px;border-radius:99px;letter-spacing:.05em;}
+  .section-hint{font-size:11.5px;color:#9a9282;margin-bottom:14px;line-height:1.6;}
 
-  .power-card{
-    background:#fff;border:1px solid #e3d4ad;border-left:3px solid #c9a250;border-radius:10px;
-    padding:16px;margin-bottom:10px;
-  }
-  .power-card .p-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:6px;}
-  .power-card .p-desc{font-size:12.5px;line-height:1.8;color:#5c5748;}
+  /* チェックアイテム */
+  .check-item{background:#fff;border:1.5px solid #e3d4ad;border-radius:14px;padding:0;margin-bottom:10px;overflow:hidden;transition:border-color .2s;cursor:pointer;box-shadow:0 2px 8px rgba(30,45,77,.05);}
+  .check-item.checked{border-color:#c9a250;background:#fffbf3;}
+  .check-row{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;}
+  .check-icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:2px solid #c9a250;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s;background:#fff;}
+  .check-item.checked .check-icon{background:#c9a250;border-color:#c9a250;color:#fff;}
+  .check-icon::before{content:'○';color:#c9a250;font-size:14px;font-weight:900;}
+  .check-item.checked .check-icon::before{content:'✓';color:#fff;}
+  .check-text{flex:1;}
+  .check-text .ct-main{font-size:13.5px;font-weight:700;color:#1e2d4d;line-height:1.5;display:block;}
+  .check-text .ct-sub{font-size:11px;color:#9a9282;margin-top:3px;display:block;line-height:1.5;}
+  .check-item.checked .ct-main{color:#a5791f;}
 
-  .warn-box{
-    background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;
-    padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;
-  }
+  /* チェック後に開くコスト表示 */
+  .check-detail{max-height:0;overflow:hidden;transition:max-height .35s ease;background:#fbf3e3;border-top:0px solid #c9a250;}
+  .check-item.checked .check-detail{max-height:200px;border-top:1px solid #e9d9ad;}
+  .check-detail-inner{padding:12px 16px;font-size:12px;color:#4a4536;line-height:1.85;}
+  .check-detail-inner .cd-cost{color:#a5791f;font-weight:900;}
+
+  /* 判定結果 */
+  .result-box{margin:28px 0 0;border-radius:16px;padding:22px;text-align:center;display:none;}
+  .result-box.show{display:block;}
+  .result-box.safe{background:#f0faf4;border:2px solid #22a05e;}
+  .result-box.warn{background:#fffbf0;border:2px solid #c9a250;}
+  .result-box.danger{background:#fff3f3;border:2px solid #e05c5c;}
+  .result-emoji{font-size:36px;margin-bottom:8px;display:block;}
+  .result-title{font-size:16px;font-weight:900;color:#1e2d4d;margin-bottom:8px;}
+  .result-title.safe-txt{color:#1a7a4a;}
+  .result-title.warn-txt{color:#a5791f;}
+  .result-title.danger-txt{color:#c0392b;}
+  .result-desc{font-size:12.5px;color:#4a4536;line-height:1.85;}
+
+  /* 対策まとめ */
+  .tips-card{background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:20px 0;box-shadow:0 2px 10px rgba(30,45,77,.06);}
+  .tips-card .tc-title{font-size:13.5px;font-weight:900;color:#1e2d4d;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #f0e9d6;}
+  .tip-row{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #f7f3ea;align-items:flex-start;}
+  .tip-row:last-child{border-bottom:none;}
+  .tip-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#1e2d4d;color:#e9d9ad;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+  .tip-text{font-size:12.5px;color:#4a4536;line-height:1.75;}
+  .tip-text b{color:#1e2d4d;}
+
+  .warn-box{background:#fbf3e3;border-left:3px solid #c9a250;border-radius:0 10px 10px 0;padding:14px 16px;margin:16px 0;font-size:12.5px;line-height:1.85;color:#4a4536;}
   .warn-box .w-label{font-weight:900;color:#a5791f;margin-bottom:4px;display:block;}
-
-  .flow-box{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:16px 0;
-  }
-  .flow-step{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#3c3828;padding:6px 0;}
-  .flow-step .fn{color:#1e2d4d;font-weight:900;flex-shrink:0;}
-  .flow-arrow{text-align:center;color:#c9a250;font-size:14px;padding:2px 0;}
-
-  .divider-note{
-    text-align:center;font-size:11px;color:#9a9282;margin:22px 0;padding:14px 0;
-    border-top:1px dashed #c9a250;border-bottom:1px dashed #c9a250;
-  }
-
-  .story-box{
-    background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:18px;margin:16px 0;
-    font-size:12.5px;line-height:1.9;color:#4a4536;
-  }
-  .story-box .s-label{font-weight:900;color:#1e2d4d;margin-bottom:8px;display:block;font-size:13px;}
-
-  .key-line{
-    text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:18px 0;line-height:1.8;
-    padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;
-  }
+  .key-line{text-align:center;font-size:14px;font-weight:900;color:#1e2d4d;margin:22px 0;line-height:1.8;padding:18px;background:#fbf3e3;border-radius:12px;border:1px solid #c9a250;}
   .key-line .hl{color:#a5791f;}
-
-  .next-box{
-    margin-top:28px;background:#fff;border:1px solid #e3d4ad;border-radius:14px;padding:16px;
-    font-size:12px;color:#5c5748;line-height:1.85;
-  }
-  .next-box b{color:#1e2d4d;}
-
-  .nav-btn{
-    display:block;margin:24px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;
-    color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;
-    text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);
-    box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;
-  }
+  .nav-btn{display:block;margin:28px 16px 0;max-width:720px;margin-left:auto;margin-right:auto;color:#fff;font-size:14px;font-weight:900;text-align:center;padding:16px;border-radius:14px;text-decoration:none;background:linear-gradient(90deg,#1e2d4d,#2d4270);box-shadow:0 4px 16px rgba(30,45,77,.25);border:1px solid #c9a250;}
 </style>
 </head>
 <body>
-
 <div class="back-nav"><a href="index.html?open=kiso">← 基礎編に戻る</a></div>
-
 <div class="hero">
   <div class="chapter-badge">📗 基礎編 ③</div>
   <h1>浪費習慣を断つ方法</h1>
-  <p>無意識の浪費トリガーを特定し、断ち切る</p>
+  <p>コンビニ・サブスク・SNS・見えない浪費の4カテゴリを攻略する<br>「知らないうちに使ってしまう」パターンを仕組みで断ち切る</p>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>浪費チェック進捗</span>
+    <span class="pct" id="pct">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+  <div class="progress-count" id="count">0 / 15 チェック済み</div>
 </div>
 
 <div class="section-wrap">
-
   <div class="intro-card">
-    <div class="q">✅ 無駄な出費が激減！あなたが気付いていない浪費習慣に"終止符"を打つ「魔法の方法」とは！？</div>
-    <p>資産形成初心者の多くが陥る危険な習慣。この習慣を変えれば、あなたが無意識に無駄遣いしていたあの日々とお別れすることができ、資産形成を加速させることができます。</p>
+    <div class="q">✅ 浪費は「カテゴリ別に仕組みを変える」だけでほぼ解決できる</div>
+    <p>浪費の原因は「意志の弱さ」ではありません。コンビニ・サブスク・SNS広告・ポイントカードは、すべて「気づかずにお金を使わせるために設計」されています。まず①コンビニ・外食、②サブスク・固定費、③SNS・衝動買い、④見えない浪費の4カテゴリごとに「どこで漏れているか」を把握することが第一歩です。</p>
   </div>
 
-  <div class="summary-box">
-    <div class="label">SUMMARY</div>
-    <div class="text">無意識の浪費トリガーの特定と対処</div>
+  <!-- 複利コスト可視化 -->
+  <div class="cost-card">
+    <div class="label">💸 小さな浪費の「見えないコスト」</div>
+    <div class="cost-row">
+      <span class="cost-amt">毎日コンビニ<br>500円</span>
+      <span class="cost-arrow">→</span>
+      <div>
+        <span class="cost-val">年間 18万円</span>
+        <span class="cost-note">30年NISAで運用していたら → 約800万円</span>
+      </div>
+    </div>
+    <div class="cost-row">
+      <span class="cost-amt">月2,000円の<br>使わないサブスク</span>
+      <span class="cost-arrow">→</span>
+      <div>
+        <span class="cost-val">年間 2.4万円</span>
+        <span class="cost-note">30年複利（年5%）→ 約200万円の機会損失</span>
+      </div>
+    </div>
+    <div class="cost-row">
+      <span class="cost-amt">月1万円の<br>衝動買い</span>
+      <span class="cost-arrow">→</span>
+      <div>
+        <span class="cost-val">30年で 約832万円</span>
+        <span class="cost-note">元本360万円が運用で2.3倍に（年利5%）</span>
+      </div>
+    </div>
   </div>
 
-  <div class="section-title"><span class="num">1</span>「今日くらいはいいか」が一番やばい</div>
+  <!-- チェックリスト1：コンビニ・外食系 -->
+  <div class="section-title"><span class="stag">カテゴリ①</span> コンビニ・外食</div>
+  <p class="section-hint">タップしてチェック。当てはまるものを全部選んでください。</p>
 
-  <div class="power-card">
-    <div class="p-title">毎日の習慣になっている小さな出費</div>
-    <div class="p-desc">自販機で水を買う、コンビニでご飯を買う。「必要だ」と思っているものが、実は大きな出費になっています。</div>
+  <div class="check-item" onclick="toggle(this)">
+    <div class="check-row">
+      <div class="check-icon"></div>
+      <div class="check-text">
+        <span class="ct-main">コンビニに「何となく」立ち寄る習慣がある</span>
+        <span class="ct-sub">明確な目的なく入って、ついレジへ……</span>
+      </div>
+    </div>
+    <div class="check-detail"><div class="check-detail-inner">
+      コンビニの「ついで買い」は平均500〜800円。月20回で<span class="cd-cost">月1〜1.6万円</span>。コンビニには「入口から奥まで歩かせる」設計がある。入る前に「何を買うか」を決める習慣だけで激減する。
+    </div></div>
   </div>
 
-  <div class="flow-box">
-    <div class="flow-step"><span class="fn">①</span> この毎日の出費が月なら何円、年なら何円、数年なら何円無駄にしているかを計算する</div>
-    <div class="flow-arrow">↓</div>
-    <div class="flow-step"><span class="fn">②</span> この金額を投資に回していたらどうなるかを考える</div>
+  <div class="check-item" onclick="toggle(this)">
+    <div class="check-row">
+      <div class="check-icon"></div>
+      <div class="check-text">
+        <span class="ct-main">昼食を毎日外食・コンビニ飯で済ませている</span>
+        <span class="ct-sub">手作り弁当との差は1食300〜500円</span>
+      </div>
+    </div>
+    <div class="check-detail"><div class="check-detail-inner">
+      外食ランチ800円 vs 弁当300円 = 1食500円差。月20日働くと<span class="cd-cost">月1万円の差</span>。年間12万円。週1〜2回弁当に変えるだけでも効果大。
+    </div></div>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <div class="check-row">
+      <div class="check-icon"></div>
+      <div class="check-text">
+        <span class="ct-main">カフェで毎日コーヒーを買っている</span>
+        <span class="ct-sub">スタバ700円 × 月20日 = 月1.4万円</span>
+      </div>
+    </div>
+    <div class="check-detail"><div class="check-detail-inner">
+      コーヒー代を半分でも減らせると<span class="cd-cost">年間8万円以上</span>の節約。職場でドリップコーヒーを用意するだけでも、満足感を保ちながら大幅削減できる。
+    </div></div>
+  </div>
+
+  <!-- チェックリスト2：サブスク・固定費系 -->
+  <div class="section-title"><span class="stag">カテゴリ②</span> サブスク・固定費</div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <div class="check-row">
+      <div class="check-icon"></div>
+      <div class="check-text">
+        <span class="ct-main">1ヶ月以上使っていないサブスクがある</span>
+        <span class="ct-sub">動画・音楽・ジム・アプリ……無意識の自動課金</span>
+      </div>
+    </div>
+    <div class="check-detail"><div class="check-detail-inner">
+      日本人の平均サブスク契約数は約6〜8個。うち半分は「ほぼ使っていない」という調査もある。クレカ明細を今すぐ確認して、<span class="cd-cost">月2,000〜5,000円</span>は節約できる可能性大。
+    </div></div>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <div class="check-row">
+      <div class="check-icon"></div>
+      <div class="check-text">
+        <span class="ct-main">スマホプランを見直したことがない（2年以上）</span>
+        <span class="ct-sub">大手キャリアのまま放置してませんか？</span>
+      </div>
+    </div>
+    <div class="check-detail"><div class="check-detail-inner">
+      大手3キャリア（月7,000〜8,000円）→格安SIM（月2,000〜3,000円）に変えると<span class="cd-cost">年間6万円前後</span>の節約になるケースが多い。通信品質が気になる場合はサブブランド（ahamo・UQモバイル等）という選択肢もある。
+    </div></div>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <div class="check-row">
+      <div class="check-icon"></div>
+      <div class="check-text">
+        <span class="ct-main">保険料を「なんとなく」で払い続けている</span>
+        <span class="ct-sub">必要以上の保険に加入している可能性</span>
+      </div>
+    </div>
+    <div class="check-detail"><div class="check-detail-inner">
+      日本は公的保険（健康保険・高額療養費制度）が充実しているため、過剰な民間保険は不要な場合が多い。独身・20〜30代なら終身保険・医療保険を見直すだけで<span class="cd-cost">月5,000〜2万円</span>の削減事例あり。
+    </div></div>
+  </div>
+
+  <!-- チェックリスト3：SNS・衝動買い系 -->
+  <div class="section-title"><span class="stag">カテゴリ③</span> SNS・衝動買い</div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <div class="check-row">
+      <div class="check-icon"></div>
+      <div class="check-text">
+        <span class="ct-main">SNSを見ていて衝動的に商品を購入したことがある</span>
+        <span class="ct-sub">「これ欲しい！」と思った5秒後に購入ボタン</span>
+      </div>
+    </div>
+    <div class="check-detail"><div class="check-detail-inner">
+      SNSのアルゴリズムは「今すぐ買いたい」感情をピークに持っていく設計。<span class="cd-cost">1週間待つ</span>だけで「あれ、そんなに欲しくなかった」と気づくケースが9割以上という研究がある。ウィッシュリストに入れておく習慣が効果的。
+    </div></div>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <div class="check-row">
+      <div class="check-icon"></div>
+      <div class="check-text">
+        <span class="ct-main">「セール」「期間限定」に弱く、使わないものを買う</span>
+        <span class="ct-sub">「安い！」と「必要」は別物</span>
+      </div>
+    </div>
+    <div class="check-detail"><div class="check-detail-inner">
+      50%オフでも使わなければ100%の損失。「割引率」より「使う頻度」で判断する。買う前に「これ定価でも買うか？」と自問するだけで衝動セール買いはほぼ防げる。
+    </div></div>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <div class="check-row">
+      <div class="check-icon"></div>
+      <div class="check-text">
+        <span class="ct-main">財布・クレカにお金があると使い切る傾向がある</span>
+        <span class="ct-sub">「残高 = 使えるお金」と無意識に思っている</span>
+      </div>
+    </div>
+    <div class="check-detail"><div class="check-detail-inner">
+      これは「精神的会計（メンタルアカウンティング）」の罠。先に積立・貯蓄を引き落として、<span class="cd-cost">残った分だけ使う口座</span>を分けると解決する。自動積立がもっとも効果的な対策。
+    </div></div>
+  </div>
+
+  <!-- チェックリスト4：見えない浪費 -->
+  <div class="section-title"><span class="stag">カテゴリ④</span> 見えない浪費</div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <div class="check-row">
+      <div class="check-icon"></div>
+      <div class="check-text">
+        <span class="ct-main">家計簿・支出記録を一度もつけたことがない</span>
+        <span class="ct-sub">「何にいくら使ったか」が把握できていない</span>
+      </div>
+    </div>
+    <div class="check-detail"><div class="check-detail-inner">
+      支出が見えないと浪費に気づけない。家計簿アプリ（マネーフォワード・Zaim等）で<span class="cd-cost">3ヶ月記録するだけ</span>で「こんなに使ってたのか」という気づきが生まれ、自然と支出が減る。
+    </div></div>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <div class="check-row">
+      <div class="check-icon"></div>
+      <div class="check-text">
+        <span class="ct-main">友人・職場の付き合いで出費が増えがち</span>
+        <span class="ct-sub">断れずに参加して後悔することがある</span>
+      </div>
+    </div>
+    <div class="check-detail"><div class="check-detail-inner">
+      月の交際費上限を自分で決めて（例：月1万円まで）、それを超えたら「予算オーバーなので今月は難しいです」と断る練習を。無理な付き合いを続けることは、お金だけでなく精神的コストも高い。
+    </div></div>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <div class="check-row">
+      <div class="check-icon"></div>
+      <div class="check-text">
+        <span class="ct-main">ポイントを貯めるために余計な買い物をする</span>
+        <span class="ct-sub">「ポイント目当て」で不要なものを買っている</span>
+      </div>
+    </div>
+    <div class="check-detail"><div class="check-detail-inner">
+      1,000円使って10ポイント（1%）を得るために、不要な500円のものを買うのは本末転倒。<span class="cd-cost">ポイントは「おまけ」</span>であって、ポイントのために買い物するのは浪費。必要なものを買ったときだけポイントがつくと考える。
+    </div></div>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <div class="check-row">
+      <div class="check-icon"></div>
+      <div class="check-text">
+        <span class="ct-main">「なんとなく」でタクシーや割高サービスを使う</span>
+        <span class="ct-sub">面倒くさいだけで高い選択肢を選んでいる</span>
+      </div>
+    </div>
+    <div class="check-detail"><div class="check-detail-inner">
+      タクシーと電車の差が月5,000円なら、年間6万円の差。慣れからくる「なんとなく」の選択は習慣になりやすく見えにくい。<span class="cd-cost">週に一度だけ</span>「これ本当に必要か」と振り返る時間を作るだけで改善できる。
+    </div></div>
+  </div>
+
+  <div class="check-item" onclick="toggle(this)">
+    <div class="check-row">
+      <div class="check-icon"></div>
+      <div class="check-text">
+        <span class="ct-main">ストレス発散でお金を使うことが多い</span>
+        <span class="ct-sub">「仕事が嫌だったから」「疲れたから」が購入理由</span>
+      </div>
+    </div>
+    <div class="check-detail"><div class="check-detail-inner">
+      ストレス買いは「今の気持ちを変えたい」欲求。買った後に後悔することが多い。ストレス解消をお金をかけない方法（散歩・読書・入浴等）に置き換える。<span class="cd-cost">感情と購買を切り離す</span>のが浪費を断つ最大のポイント。
+    </div></div>
+  </div>
+
+  <!-- 判定結果 -->
+  <div class="result-box safe" id="result-safe">
+    <span class="result-emoji">🌟</span>
+    <div class="result-title safe-txt">浪費リスク：低</div>
+    <p class="result-desc">チェック数が少ない。浪費習慣はかなり抑えられています。このまま維持しつつ、積立額を増やすステップへ進みましょう。</p>
+  </div>
+  <div class="result-box warn" id="result-warn">
+    <span class="result-emoji">⚠️</span>
+    <div class="result-title warn-txt">浪費リスク：中〜要注意</div>
+    <p class="result-desc">いくつか当てはまる項目があります。チェックした項目を1つずつ対策するだけで、月5,000〜2万円の節約につながる可能性があります。</p>
+  </div>
+  <div class="result-box danger" id="result-danger">
+    <span class="result-emoji">🚨</span>
+    <div class="result-title danger-txt">浪費リスク：高・今すぐ対策を</div>
+    <p class="result-desc">多くの浪費習慣が見つかりました。まずはサブスクの整理と家計簿アプリの導入から始めてみてください。小さな一歩が、大きな変化につながります。</p>
+  </div>
+
+  <!-- 対策まとめ -->
+  <div class="tips-card" style="margin-top:24px;">
+    <div class="tc-title">🛠️ 今日からできる浪費を断つ3ステップ</div>
+    <div class="tip-row">
+      <div class="tip-num">1</div>
+      <div class="tip-text"><b>クレカ明細を確認してサブスクを断捨離する</b><br>使っていないサブスクを全部解約。月2,000〜5,000円は即削減できる場合が多い。</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-num">2</div>
+      <div class="tip-text"><b>先取り積立を設定して「残った分だけ使う」口座管理に変える</b><br>給料日に自動で積立口座へ移動 → 残りが「使えるお金」になる。これだけで浪費が自然と減る。</div>
+    </div>
+    <div class="tip-row">
+      <div class="tip-num">3</div>
+      <div class="tip-text"><b>衝動買いの前に「1週間待つルール」を守る</b><br>欲しいと思ったらメモするだけ。1週間後に見返して、まだ欲しければ買う。ほとんどは「いらなかった」になる。</div>
+    </div>
   </div>
 
   <div class="warn-box">
-    <span class="w-label">💡 ここまで考えると</span>
-    毎日のちょっとした出費を今すぐに辞めたいと思えるようになります。
+    <span class="w-label">💡 浪費を「我慢」で解決しようとしない</span>
+    意志力は有限。仕組みを変えることが先。コンビニに行かない・クレカを財布から出しにくくする・通知をオフにする——環境を変えるだけで、同じ意志力でも浪費は激減する。
   </div>
 
-  <div class="section-title"><span class="num">2</span>資本主義の洗脳について</div>
-
-  <div class="story-box">
-    <span class="s-label">残酷な現実</span>
-    資本主義社会の残酷な現実。もうすでに物的に人間は豊かであるにもかかわらず、経営者、企業が儲けたいがために、我々はものを買わされています。朝ごはんを食べるのが当たり前になったのは、トースターを作った会社がトースターを売りたいから。結婚指輪が給料の3ヶ月分だという常識は、指輪の会社が指輪を高額で売るためにある時期から言い出したことです。最近では、今まで一切言われてなかった新たな「常識」が、企業によって作られようとしています。SNSを見ていると全部そう。美容を流行らせ、美容施術や整形が当たり前になったのも美容業界が儲かりたいからです。
-  </div>
-
-  <div class="story-box">
-    <span class="s-label">広告費にお金を払っている</span>
-    日々僕たちは、さまざまな企業からの洗脳を受けていることを自覚しましょう。広告で見る商品は、広告に起用した俳優・女優さんの給料がもちろん上乗せされており、我々はそれを払っています。商品そのものの価値ではなく、広告費にお金を払っているのです。認知を広げるために莫大な広告費をかけても、企業はそれを上回る利益が出ると思って行っています。
-  </div>
-
-  <div class="divider-note">日々僕たちは、さまざまな企業からの洗脳を受けていることを自覚する</div>
-
-  <div class="key-line">
-    その出費は、本当に<br>
-    <span class="hl">あなたが「必要」だと決めたものか？</span>
-  </div>
-
-  <div class="next-box">
-    <b>次に進むには：</b> 毎日の無駄な出費を「今すぐ辞める」ための実践的な仕組みは、実践編で詳しく扱います。
-  </div>
-
+  <div class="key-line">浪費を「やめる」のではなく<br><span class="hl">浪費が「起きにくい仕組み」をつくる</span></div>
 </div>
 
 <a href="index.html?open=kiso" class="nav-btn">👆 基礎編に戻る</a>
 
+<script>
+  const total = 15;
+  function toggle(el) {
+    el.classList.toggle('checked');
+    update();
+  }
+  function update() {
+    const checked = document.querySelectorAll('.check-item.checked').length;
+    const pct = Math.round(checked / total * 100);
+    document.getElementById('fill').style.width = pct + '%';
+    document.getElementById('pct').textContent = pct + '%';
+    document.getElementById('count').textContent = checked + ' / ' + total + ' チェック済み';
+
+    // 判定表示
+    const safe = document.getElementById('result-safe');
+    const warn = document.getElementById('result-warn');
+    const danger = document.getElementById('result-danger');
+    safe.classList.remove('show');
+    warn.classList.remove('show');
+    danger.classList.remove('show');
+    if (checked === 0) return;
+    if (checked <= 4) safe.classList.add('show');
+    else if (checked <= 9) warn.classList.add('show');
+    else danger.classList.add('show');
+  }
+</script>
 </body>
 </html>
